@@ -97,3 +97,20 @@ def test_extraction_flags_split_and_malformed_identifiers_and_response_labels():
         ("LSM_01", "01", "1"), ("LSM_01", "09", "9"), ("OTHER", "01", "Withheld"),
     }
     assert all(item["cycle"] == "2024" for item in findings)
+
+
+def test_conflicting_labels_cannot_overwrite_or_restore_a_code():
+    diagnostics = []
+    result = parse_codebook_lines([
+        "Variable Name: HEALTH Length:",
+        "Concept: Health",
+        "Answer Categories Code Frequency Weighted Frequency %",
+        "Yes 1 10 20 50.0",
+        "No 1 10 20 50.0",
+        "Yes 1 10 20 50.0",
+        "Other 2 10 20 50.0",
+    ], cycle="2024", diagnostics=diagnostics)
+
+    assert result["HEALTH"]["categories"] == {"2": "Other"}
+    assert diagnostics[0]["code"] == "1"
+    assert diagnostics[0]["resolution"] == "Withheld"
