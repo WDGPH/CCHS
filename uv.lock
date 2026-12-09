@@ -107,7 +107,7 @@ requires-dist = [
     { name = "numpy", specifier = "==2.4.6" },
     { name = "openpyxl", specifier = "==3.1.5" },
     { name = "pandas", specifier = "==3.1.2" },
-    { name = "pyarrow", specifier = "==24.0.0" },
+    { name = "pyarrow", specifier = "==26.0.1" },
     { name = "pypdf", specifier = "==6.21.4" },
     { name = "streamlit", specifier = "==1.68.0" },
 ]
