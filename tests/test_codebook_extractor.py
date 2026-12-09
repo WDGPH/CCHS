@@ -127,3 +127,31 @@ def test_numeric_ranges_and_missing_codes_are_separate():
     assert not numeric_ranges_compatible([inches, {"numeric_ranges": [
         {"lower": "0", "upper": None, "units": "inches"}
     ]}])
+
+
+def test_conflicting_labels_cannot_overwrite_or_restore_a_code():
+    diagnostics = []
+    result = parse_codebook_lines([
+        "Variable Name: HEALTH Length:",
+        "Concept: Health",
+        "Answer Categories Code Frequency Weighted Frequency %",
+        "Yes 1 10 20 50.0",
+        "No 1 10 20 50.0",
+        "Yes 1 10 20 50.0",
+        "Other 2 10 20 50.0",
+    ], cycle="2024", diagnostics=diagnostics)
+
+    assert result["HEALTH"]["categories"] == {"2": "Other"}
+    assert diagnostics[0]["code"] == "1"
+    assert diagnostics[0]["resolution"] == "Withheld"
+
+
+
+def test_numeric_compatibility_preserves_unit_punctuation():
+    from src.data.harmonizer import numeric_ranges_compatible
+
+    def measure(units):
+        return {"numeric_ranges": [{"lower": "0", "upper": "10", "units": units}]}
+
+    assert numeric_ranges_compatible([measure("M/S"), measure("m/s")])
+    assert not numeric_ranges_compatible([measure("m/s"), measure("m s")])
