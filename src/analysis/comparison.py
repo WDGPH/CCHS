@@ -3,6 +3,7 @@
 import pandas as pd
 import numpy as np
 from typing import Optional
+from src.analysis.comparability import STATUS
 from src.analysis.trend_categories import CATEGORY_ID, comparable_trend_rows
 
 
@@ -191,7 +192,17 @@ def create_comparison_summary(results_df: pd.DataFrame) -> pd.DataFrame:
         trend_df = calculate_trend(group)
         trend = trend_df['Trend'].iloc[0] if 'Trend' in trend_df.columns else None
         
+        scope = {}
+        if STATUS in sorted_group:
+            first_row = sorted_group.iloc[0]
+            for field in (
+                "Indicator concept ID", STATUS, "Comparison population",
+                "Comparison geography", "Comparability lookup version",
+            ):
+                scope[field] = first_row[field]
+
         summary_data.append({
+            **scope,
             'Variable': variable,
             **({CATEGORY_ID: value, 'Category': sorted_group['Label'].iloc[0]}
                if has_category_identity else {'Value': value}),

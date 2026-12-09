@@ -32,6 +32,22 @@ variance, harmonization, and completeness checks.
 
 Supported configurations currently include CCHS 2021, 2022, 2023, and 2024.
 
+## Reviewed cross-cycle comparisons
+
+Multi-Cycle Trends shows a comparability decision alongside each indicator. The
+first reviewed indicators are self-rated general and mental health for
+province-wide Ontario adults. The 2023–2024 comparison is approved within this
+scope. Comparisons that include 2022 require a verified adult-only population.
+The review records the 2021 variable renames and withholds comparisons across
+the questionnaire redesign. Census subdivision comparisons are withheld pending
+a reviewed boundary concordance. Per-cycle estimates remain available.
+
+The [indicator comparability lookup](harmonization/indicator_comparability.json)
+records the source variables, editions, restrictions, and rationale. Exports
+include the lookup version and scope. The review uses the [2023 CCHS target
+population](https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&Id=1496481)
+and [Statistics Canada's census geography changes](https://www150.statcan.gc.ca/n1/pub/92f0009x/92f0009x2021001-eng.htm).
+
 ## Combine response categories
 
 In a variable's detailed results, open **Combine response categories**. Select

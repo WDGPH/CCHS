@@ -4,6 +4,7 @@ import unicodedata
 
 import pandas as pd
 
+from src.analysis.comparability import PERMITTED
 from src.data.harmonizer import resolve_response_code
 from src.analysis.domains import is_nonresponse_label
 
@@ -81,7 +82,10 @@ def comparable_trend_rows(results):
     """Return rows keyed by category identity for side-by-side comparisons."""
     if CATEGORY_ID not in results:
         return results
-    comparable = results.loc[results[CATEGORY_ID].notna()].copy()
+    eligible = results[CATEGORY_ID].notna()
+    if PERMITTED in results:
+        eligible &= results[PERMITTED].fillna(False)
+    comparable = results.loc[eligible].copy()
     comparable["Value"] = comparable[CATEGORY_ID]
     comparable["Label"] = comparable[CATEGORY_LABEL]
     return comparable

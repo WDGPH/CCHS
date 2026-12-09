@@ -10,6 +10,7 @@ from src.ui.components import (
 )
 from src.analysis.quality import QUALITY_FLAG_CYCLES
 from src.analysis.domains import is_nonresponse_label
+from src.analysis.comparability import PERMITTED, REASON, STATUS
 from src.analysis.trend_categories import CATEGORY_ID, comparable_trend_rows
 
 
@@ -379,9 +380,19 @@ def display_multi_cycle_results(results_df: pd.DataFrame, variable: str, variabl
     cycles = sorted(var_results['CYCLE'].unique())
     st.info(f"📊 Comparing {len(cycles)} cycle(s): {', '.join(cycles)}")
     
+    if STATUS in var_results:
+        review = var_results.iloc[0]
+        st.caption(
+            f"{review[STATUS]}. {review[REASON]} "
+            f"{review['Comparison population']}. {review['Comparison geography']}. "
+            f"Lookup version {review['Comparability lookup version']}."
+        )
     comparable = comparable_trend_rows(var_results)
     if comparable.empty:
-        st.info("Cycle comparison is unavailable because no response categories were matched across cycles.")
+        if PERMITTED in var_results and not var_results[PERMITTED].any():
+            st.info("The current indicator review withholds cross-cycle comparisons.")
+        else:
+            st.info("Cycle comparison is unavailable because no response categories were matched across cycles.")
     else:
         if len(comparable) < len(var_results):
             st.caption("Unresolved and nonresponse codes are listed in the per-cycle detail and export.")

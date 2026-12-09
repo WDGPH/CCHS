@@ -1,0 +1,44 @@
+{
+  "version": "2026-12-09.1",
+  "sources": {
+    "2021-questionnaire": {"edition": "2021 annual questionnaire", "url": "https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1293153"},
+    "2022-questionnaire": {"edition": "2022 annual questionnaire", "url": "https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1390243"},
+    "2023-questionnaire": {"edition": "2023 annual questionnaire", "url": "https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1496615"},
+    "2024-questionnaire": {"edition": "2024 annual questionnaire", "url": "https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1532313"},
+    "2023-dictionary": {"edition": "2023 master file rounded dictionary, October 2024", "url": "https://communitydata.ca/sites/default/files/CCHS_2023_Data_Dictionary_%28rounded_frequencies%29.pdf"},
+    "2023-methodology": {"edition": "2023 annual methodology, target population", "url": "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&Id=1496481"},
+    "2022-2023-adult-comparison": {"edition": "Health of Canadians, 2024, Chapter 1", "url": "https://www150.statcan.gc.ca/n1/pub/82-570-x/82-570-x2024001-eng.htm"},
+    "census-geography": {"edition": "Statistics Canada, municipal changes between the 2016 and 2021 censuses", "url": "https://www150.statcan.gc.ca/n1/pub/92f0009x/92f0009x2021001-eng.htm"}
+  },
+  "indicators": {
+    "GEN_01": {
+      "concept_id": "self-rated-general-health",
+      "source_variables": {"2021": "GEN_005", "2022": "GEN_01", "2023": "GEN_01", "2024": "GEN_01"},
+      "sections": {"2021-questionnaire": "GEN_Q005", "2022-questionnaire": "GEN_Q01", "2023-questionnaire": "GEN_Q01", "2024-questionnaire": "GEN_Q01", "2023-dictionary": "General health, page 39", "2023-methodology": "Target population", "2022-2023-adult-comparison": "Perceived health and coverage"},
+      "rationale": "The 2021 rename retains the concept and five ordinal responses. The 2022 redesign changed question wording and administration. The 2023 and 2024 instruments use the same item and response scale. The 2022 annual sample additionally includes youth.",
+      "approved_uses": ["trend"],
+      "approved_cycles": ["2023", "2024"],
+      "conditional_cycles": ["2022", "2023", "2024"],
+      "minimum_age": 18,
+      "geography": "Ontario, province-wide"
+    },
+    "GEN_05": {
+      "concept_id": "self-rated-mental-health",
+      "source_variables": {"2021": "GEN_015", "2022": "GEN_05", "2023": "GEN_05", "2024": "GEN_05"},
+      "sections": {"2021-questionnaire": "GEN_Q015", "2022-questionnaire": "GEN_Q05", "2023-questionnaire": "GEN_Q05", "2024-questionnaire": "GEN_Q05", "2023-dictionary": "General health, pages 39–40", "2023-methodology": "Target population"},
+      "rationale": "The 2023 and 2024 instruments ask the same self-rated mental health item using five ordinal responses. The 2021 item uses the earlier wording and design. The 2022 annual sample additionally includes youth.",
+      "approved_uses": ["trend"],
+      "approved_cycles": ["2023", "2024"],
+      "conditional_cycles": ["2022", "2023", "2024"],
+      "minimum_age": 18,
+      "geography": "Ontario, province-wide"
+    },
+    "GEODVCSD": {
+      "concept_id": "census-subdivision",
+      "source_variables": {"2021": "GEODVCSD", "2022": "GEODVCSD", "2023": "GEODVCSD", "2024": "GEODVCSD"},
+      "sections": {"2023-dictionary": "Geography, census subdivision", "census-geography": "Interim list of changes, 2016–2021"},
+      "rationale": "The 2021 and 2022 survey files use 2016 census geography. The 2023 and 2024 files use 2021 census geography. The pilot withholds geography-code comparisons pending a reviewed boundary concordance.",
+      "approved_uses": []
+    }
+  }
+}
