@@ -3,7 +3,7 @@ import pandas as pd
 from streamlit.testing.v1 import AppTest
 
 from src.analysis.domains import is_nonresponse_label, recalculate_response_domain
-from src.analysis.bootstrap import run_cycle_pooled_analysis
+from src.analysis.bootstrap import run_bootstrap_analysis_for_all_values, run_cycle_pooled_analysis
 
 
 @pytest.mark.parametrize("label", [
@@ -102,3 +102,79 @@ display_results(run_cycle_pooled_analysis(data, 'X'), 'X')
     app = AppTest.from_string(source).run()
     assert not app.exception
     assert next(cb for cb in app.checkbox if cb.label == "🔄 Recalculate %").disabled
+
+
+@pytest.mark.parametrize("pooling", [False, True])
+def test_combining_categories_recalculates_uncertainty_and_release_flags(pooling):
+    rows = pd.DataFrame({
+        "X": [1, 2, 3, 9], "WTS_S": [10., 10., 20., 10.],
+        "BSW1": [20., 0., 20., 10.], "BSW2": [0., 20., 10., 20.],
+    })
+    data = pd.concat(
+        [rows.assign(CYCLE=cycle) for cycle in (["2023", "2024"] if pooling else ["2024"])],
+        ignore_index=True,
+    )
+    analyze = run_cycle_pooled_analysis if pooling else run_bootstrap_analysis_for_all_values
+    original = analyze(data, "X", standards_cycle="2024")
+    original["Label"] = ["Daily", "Occasional", "Never", "Valid skip"]
+
+    result = recalculate_response_domain(
+        data, "X", original["Value"], original, pooling=pooling,
+        standards_cycle="2024", combined_values=[1, 2], combined_label="Any smoking",
+    ).set_index("Value")
+
+    assert original.loc[original["Value"].isin([1, 2]), "Variance"].gt(0).all()
+    assert set(result.index) == {3, 9, "Any smoking"}
+    combined = result.loc["Any smoking"]
+    assert combined["Prevalence"] == 40.
+    assert combined["Original Prevalence"] == 40.
+    assert combined["Weighted Population"] == 20.
+    assert combined["Unweighted Numerator"] == (4 if pooling else 2)
+    assert combined["Unweighted Denominator"] == (8 if pooling else 4)
+    assert combined["Variance"] == pytest.approx(0.)
+    assert combined["Release Reason"] == "Confidence interval has zero length"
+    assert combined["Combined Response Codes"] == "[1, 2]"
+    assert data["X"].tolist() == [1, 2, 3, 9] * (2 if pooling else 1)
+
+
+def test_display_combines_codes_and_preserves_denominator_until_recalculation():
+    source = """
+from functools import partial
+import pandas as pd
+from src.analysis.bootstrap import run_bootstrap_analysis_for_all_values
+from src.analysis.domains import recalculate_response_domain
+from src.ui.results import display_results
+
+data = pd.DataFrame({
+    'X': [1, 2, 3, 9], 'WTS_S': [10., 10., 20., 10.],
+    'BSW1': [20., 0., 20., 10.], 'BSW2': [0., 20., 10., 20.],
+})
+original = run_bootstrap_analysis_for_all_values(data, 'X', standards_cycle='2024')
+original['Label'] = ['Daily', 'Occasional', 'Never', 'Valid skip']
+callback = partial(recalculate_response_domain, data, 'X', original_results=original,
+                   standards_cycle='2024')
+display_results(original, 'X', standards_cycle='2024', recalculate=callback)
+"""
+    app = AppTest.from_string(source).run()
+    next(cb for cb in app.checkbox if cb.label == "🎯 Filter skip/missing").check()
+    app.multiselect[0].set_value([1, 2])
+    app.run()
+    app.text_input[0].set_value("Any smoking").run()
+
+    assert not app.exception
+    table = app.dataframe[0].value.set_index("Value")
+    assert set(table.index) == {"Any smoking", "3"}
+    assert table.loc["Any smoking", "Prevalence"] == "40.00%"
+    assert table.loc["Any smoking", "Unweighted Denominator"] == 4
+    assert len(app.get("download_button")) == 1
+
+    next(cb for cb in app.checkbox if cb.label == "🔄 Recalculate %").check().run()
+    assert not app.exception
+    table = app.dataframe[0].value.set_index("Value")
+    assert table.loc["Any smoking", "Prevalence"] == "50.00%"
+    assert table.loc["Any smoking", "Unweighted Denominator"] == 3
+    assert table.loc["Any smoking", "Standard Deviation"] == "11.785"
+
+    app.text_input[0].set_value("Never").run()
+    assert not app.exception
+    assert any("Enter a new label" in error.value for error in app.error)
