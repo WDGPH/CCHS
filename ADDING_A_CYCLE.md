@@ -123,9 +123,10 @@ Expected output:
 harmonization/crosswalk.json
 ```
 
-Review the output and record verified fixes to fuzzy matches in
-`harmonization/crosswalk_overrides.json`
-so they carry forward when the crosswalk is rebuilt. When the reference cycle
+Review the candidate and conflict reports on stderr. Record source-verified
+renames in `harmonization/crosswalk_overrides.json` so they carry forward when
+the crosswalk is rebuilt. Automatic mappings require the same variable code
+and a unique matching description. When the reference cycle
 changes, review the override keys against the new reference cycle and update
 them where variable names or concepts changed. See
 [Crosswalk corrections](CONTRIBUTING.md#crosswalk-corrections).

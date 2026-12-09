@@ -30,6 +30,16 @@ repository also tracks individual reviewed corrections in
 `harmonization/crosswalk_overrides.json`. Include a shareable source and
 rationale for corrections in the PR.
 
+The reviewed overrides keep the 2021 source renames from `GEN_005` and
+`GEN_015` to `GEN_01` and `GEN_05`. The questionnaire sections are
+`GEN_Q005` and `GEN_Q015` in 2021 and `GEN_Q01` and `GEN_Q05` in 2024.
+The local dictionaries confirmed that the previous ice hockey, Pap test, and
+eating-disorder mappings pointed to different survey questions in the flagged
+cycles. Those mappings are cleared. The source rename record supports a
+separate review of questionnaire wording and survey scope.
+[2021 annual questionnaire](https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1293153)
+and [2024 annual questionnaire](https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1532313).
+
 The corrected snapshot repairs the split `ALWDVDLY` identifier using the
 2023 dictionary and the 2023–2024 survey column schemas. The intermediate
 `LSM_01` scale markers are represented by their numeric scores. The numeric
@@ -51,13 +61,10 @@ To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
   `harmonization/CCHS_<year>.json`. PDF text extraction can introduce ligature
   artifacts in descriptions (e.g. "file" rendered as "ﬁle") and is not
   guaranteed to produce perfect category mappings - review output before use.
-- `scripts/build_crosswalk.py` matches the most recent cycle's variables to
-  the closest-matching variable description in each earlier cycle using
-  fuzzy string matching (`difflib`, cutoff 0.6) to produce `crosswalk.json`.
-  This is a heuristic concordance, not an authoritative Statistics Canada
-  mapping - unmatched or ambiguous variables are recorded as `null` and
-  should be verified manually. Reviewed overrides take precedence over fuzzy
-  matches.
+- `scripts/build_crosswalk.py` creates automatic mappings for matching variable
+  codes with a unique matching description. It reports tied descriptions and
+  competing source claims. A renamed variable needs an explicit reviewed
+  override. Unresolved mappings are recorded as `null`.
 - `scripts/harmonize_categories.py` builds `categories.json` on top of
   `crosswalk.json`, normalizing category labels (e.g.
   "Yes"/"No"/"Valid skip"/"Don't know"/"Male"/"Female") across cycles with

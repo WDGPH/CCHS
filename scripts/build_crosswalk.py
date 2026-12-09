@@ -29,7 +29,12 @@ if override_path.exists():
         raise ValueError("Crosswalk overrides must be a JSON object.")
 
 # Use the most recent cycle (last in the list) as reference.
-crosswalk = build_crosswalk(cycles, descriptions, overrides=overrides)
+diagnostics = []
+crosswalk = build_crosswalk(cycles, descriptions, overrides=overrides, diagnostics=diagnostics)
+for finding in diagnostics:
+    print(json.dumps(finding, ensure_ascii=False), file=sys.stderr)
+if diagnostics:
+    print(f"Review {len(diagnostics)} suggested or ambiguous crosswalk matches above.", file=sys.stderr)
 
 # Save crosswalk
 with open(os.path.join(data_dir, "crosswalk.json"), "w", encoding="utf-8") as f:
