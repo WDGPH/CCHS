@@ -236,7 +236,9 @@ def prepare_pooled_variable(
     return result, POOLED_VALUE_COLUMN, True
 
 
-def build_crosswalk(cycles: list, descriptions: dict, cutoff: float = 0.6) -> dict:
+def build_crosswalk(
+    cycles: list, descriptions: dict, cutoff: float = 0.6, *, overrides: Optional[dict] = None
+) -> dict:
     """
     Build a crosswalk mapping reference-cycle variable names to each cycle's
     matching variable name, by fuzzy-matching variable descriptions.
@@ -251,6 +253,8 @@ def build_crosswalk(cycles: list, descriptions: dict, cutoff: float = 0.6) -> di
         cycles: Cycle years in order, with the reference cycle last
         descriptions: Dict mapping cycle -> {variable_name: description}
         cutoff: difflib similarity cutoff (0-1) for a match to count
+        overrides: Reviewed mappings keyed by reference variable and earlier cycle.
+            A value of None explicitly clears a match.
 
     Returns:
         Dict mapping reference_var -> {cycle: cycle_specific_var_or_None}
@@ -271,6 +275,35 @@ def build_crosswalk(cycles: list, descriptions: dict, cutoff: float = 0.6) -> di
                         break
             else:
                 crosswalk[ref_var][cycle] = None
+
+    overrides = overrides or {}
+    for ref_var, mapping in overrides.items():
+        if ref_var not in crosswalk:
+            raise ValueError(f"Unknown reference variable in crosswalk overrides: {ref_var}.")
+        if not isinstance(mapping, dict):
+            raise ValueError(f"Crosswalk overrides for {ref_var} must be a JSON object.")
+        for cycle, variable in mapping.items():
+            if cycle not in cycles[:-1]:
+                raise ValueError(f"Crosswalk override for {ref_var} must target an earlier cycle: {cycle}.")
+            if variable is not None and (
+                not isinstance(variable, str) or variable not in descriptions[cycle]
+            ):
+                raise ValueError(
+                    f"Unknown variable {variable!r} in crosswalk override for {ref_var}, cycle {cycle}."
+                )
+            crosswalk[ref_var][cycle] = variable
+
+    # Check the final mappings so one correction can clear a match claimed by another.
+    for ref_var, mapping in overrides.items():
+        for cycle, variable in mapping.items():
+            if variable is None:
+                continue
+            for other_var, other_mapping in crosswalk.items():
+                if other_var != ref_var and other_mapping.get(cycle) == variable:
+                    raise ValueError(
+                        f"Crosswalk override for {ref_var} in cycle {cycle} maps to {variable}, "
+                        f"which is also mapped to {other_var}. Review both matches."
+                    )
 
     return crosswalk
 

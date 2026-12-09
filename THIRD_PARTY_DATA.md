@@ -19,9 +19,11 @@ mappings extracted or derived from cycle-specific CCHS codebook documentation,
 and the codebook itself is typically supplied to each organization under a
 Statistics Canada or provincial CCHS data-sharing agreement rather than the
 Statistics Canada Open Licence. Rather than resolve that licensing question on
-every organization's behalf, this repository ships only the extraction and
-harmonization **code** - each organization generates its own copies locally
-from its own authorized codebook.
+every organization's behalf, each organization generates its own copies locally
+from its own authorized codebook. The repository tracks individual reviewed
+corrections in `harmonization/crosswalk_overrides.json`. Contributions to that
+file must use variable identifiers and mappings that can be redistributed.
+Include the shareable source and rationale in the PR.
 
 To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
 
@@ -36,7 +38,8 @@ To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
   fuzzy string matching (`difflib`, cutoff 0.6) to produce `crosswalk.json`.
   This is a heuristic concordance, not an authoritative Statistics Canada
   mapping - unmatched or ambiguous variables are recorded as `null` and
-  should be verified manually.
+  should be verified manually. Reviewed overrides take precedence over fuzzy
+  matches.
 - `scripts/harmonize_categories.py` builds `categories.json` on top of
   `crosswalk.json`, normalizing category labels (e.g.
   "Yes"/"No"/"Valid skip"/"Don't know"/"Male"/"Female") across cycles with
