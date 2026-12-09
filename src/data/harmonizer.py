@@ -97,7 +97,8 @@ def numeric_ranges_compatible(infos):
             return False
         definition = set()
         for row in ranges:
-            units = _normalize_metadata_text(row.get("units"))
+            # Unit punctuation carries meaning (e.g. m/s and m s).
+            units = " ".join(unicodedata.normalize("NFKC", row.get("units") or "").casefold().split())
             try:
                 lower = Decimal(str(row.get("lower")))
                 upper = Decimal(str(row.get("upper")))
