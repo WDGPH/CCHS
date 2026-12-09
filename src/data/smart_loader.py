@@ -7,9 +7,8 @@ from src.data.loader import build_harmonization_mapping, restore_geography_alias
 from src.data.precompute import (
     load_precomputed_data,
     load_precomputed_bootstrap,
-    load_precomputed_metadata,
     check_precompute_status,
-    crosswalk_fingerprint,
+    inspect_precomputed_cache,
     precompute_unavailable_reason,
     get_common_variables,
     PRECOMPUTE_DIR
@@ -38,21 +37,18 @@ def smart_load_cycle(
     # Try precomputed first if enabled
     if use_precompute and crosswalk is not None:
         try:
-            status = check_precompute_status([cycle], save_dir, crosswalk=crosswalk)
-            if status.get(cycle, False):
-                data = load_precomputed_data(cycle, save_dir)
-                if data.attrs.get("crosswalk_fingerprint") != crosswalk_fingerprint(crosswalk, cycle):
-                    raise ValueError("Precomputed data does not match the active crosswalk.")
-                data = restore_geography_aliases(data)
+            metadata, reason = inspect_precomputed_cache(cycle, crosswalk, save_dir)
+            if reason is None:
+                data = restore_geography_aliases(load_precomputed_data(cycle, save_dir))
                 bootstrap = load_precomputed_bootstrap(cycle, save_dir)
-                if 'CYCLE' not in bootstrap.columns:
-                    raise ValueError(
-                        f"Precomputed bootstrap data for {cycle} is missing CYCLE. "
-                        "Regenerate precomputed files."
-                    )
-                metadata = load_precomputed_metadata(cycle, save_dir)
-                if metadata.get("crosswalk_fingerprint") != data.attrs["crosswalk_fingerprint"]:
-                    raise ValueError("Precomputed data and metadata have different crosswalk fingerprints.")
+                if "CYCLE" not in bootstrap:
+                    raise ValueError(f"Precomputed bootstrap data for {cycle} is missing CYCLE.")
+                provenance = ("crosswalk_fingerprint", "precompute_generation")
+                if any(
+                    table.attrs.get(key) != metadata[key]
+                    for table in (data, bootstrap) for key in provenance
+                ):
+                    raise ValueError("Precomputed files changed while the cache was being loaded.")
                 is_precomputed = True
                 return data, bootstrap, metadata, is_precomputed
         except Exception as e:
@@ -165,7 +161,9 @@ def get_common_vars_smart(
         if all_precomputed:
             # Fast path - use precomputed metadata
             try:
-                return get_common_variables(cycles, save_dir, crosswalk=crosswalk)
+                common = get_common_variables(cycles, save_dir, crosswalk=crosswalk)
+                if common:
+                    return common
             except Exception as e:
                 print(f"⚠️ Failed to get common vars from precomputed: {e}")
 

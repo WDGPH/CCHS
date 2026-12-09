@@ -52,3 +52,15 @@ def test_publish_preserves_distinct_options_and_reports_shared_labels():
         "concept": "ACTIVITY", "cycle": "2024", "source_variable": "SOURCE",
         "label": "Yes", "codes": ["03", "04"],
     }]
+
+
+
+def test_disambiguation_does_not_shadow_an_existing_label():
+    lookup = build_category_lookup(
+        {"X": {"2024": "X"}},
+        {"2024": {"X": {"categories": {"01": "Yes", "02": "Yes", "03": "Yes [code 01]"}}}},
+        diagnostics=[],
+    )
+    labels = lookup["X"]["mappings"]["2024"]
+    assert labels["03"] == "Yes [code 01]"
+    assert len({label.casefold() for label in labels.values()}) == 3

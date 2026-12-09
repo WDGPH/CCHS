@@ -25,6 +25,7 @@ def build_category_lookup(crosswalk, cycle_variables, *, diagnostics):
             by_label = defaultdict(list)
             for code, label in labels.items():
                 by_label[response_label_key(label)].append(code)
+            occupied = set(by_label)
             for codes in by_label.values():
                 if len(codes) < 2:
                     continue
@@ -33,7 +34,11 @@ def build_category_lookup(crosswalk, cycle_variables, *, diagnostics):
                     "label": labels[codes[0]], "codes": codes,
                 })
                 for code in codes:
-                    labels[code] = f"{labels[code]} [code {code}]"
+                    candidate = f"{labels[code]} [code {code}]"
+                    while response_label_key(candidate) in occupied:
+                        candidate += f" [code {code}]"
+                    labels[code] = candidate
+                    occupied.add(response_label_key(candidate))
             mappings[cycle] = {code: labels[code] for code in categories}
             if missing:
                 missing_codes[cycle] = {code: labels[code] for code in missing}

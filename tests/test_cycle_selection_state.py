@@ -203,3 +203,25 @@ def test_trends_screen_crosswalk_before_loading_data(synthetic_app, monkeypatch)
     assert app.multiselect(key="variable_multiselect").options == ["OUTCOME"]
     exclusions = next(frame.value for frame in app.dataframe if "Reason" in frame.value)
     assert "reviewed override" in exclusions.set_index("Variable").loc["PAP", "Reason"]
+
+
+
+def test_changed_review_metadata_clears_prepared_trend_results(synthetic_app, monkeypatch):
+    app = synthetic_app.run()
+    app.radio(key="analysis_mode_selector").set_value("Multi-Cycle Trends").run()
+    app.multiselect(key="multi_cycle_selector").set_value(["2023", "2024"]).run()
+    apply_filters(app)
+    analyze(app)
+    assert app.session_state["combined_results"] is not None
+
+    monkeypatch.setattr(loader, "load_cycle_variable_info", lambda cycle: {
+        "OUTCOME": {
+            "description": "Synthetic outcome",
+            "categories": {"0": "No", "1": "Yes"},
+        }
+    })
+    app.run()
+
+    assert not app.exception
+    assert app.session_state["merged_data"] is None
+    assert app.session_state["combined_results"] is None

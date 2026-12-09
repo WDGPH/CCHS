@@ -118,7 +118,6 @@ def load_json_variable_descriptions(cycle: str) -> dict:
     return {}
 
 
-@st.cache_data
 def load_cycle_variable_info(cycle: str) -> dict:
     """Load complete variable information (descriptions AND categories) for a specific cycle."""
     json_file = os.path.join("harmonization", f"CCHS_{cycle}.json")
@@ -130,7 +129,6 @@ def load_cycle_variable_info(cycle: str) -> dict:
     return {}
 
 
-@st.cache_data
 def load_crosswalk() -> dict:
     """Load harmonization crosswalk."""
     crosswalk_file = os.path.join("harmonization", "crosswalk.json")
@@ -140,7 +138,6 @@ def load_crosswalk() -> dict:
     return {}
 
 
-@st.cache_data
 def load_crosswalk_overrides() -> dict:
     path = os.path.join("harmonization", "crosswalk_overrides.json")
     if not os.path.isfile(path):
@@ -152,7 +149,6 @@ def load_crosswalk_overrides() -> dict:
     return overrides
 
 
-@st.cache_data
 def load_categories() -> dict:
     """Load harmonization categories."""
     categories_file = os.path.join("harmonization", "categories.json")

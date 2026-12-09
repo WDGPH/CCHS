@@ -170,13 +170,16 @@ def main():
             crosswalk, excluded = screen_trend_crosswalk(
                 crosswalk, selected_cycles, cycle_var_info_dict, reviewed_overrides,
             )
-            previous_crosswalk = get_session_state("trend_crosswalk")
-            if previous_crosswalk is not None and previous_crosswalk != crosswalk:
+            trend_signature = hashlib.sha256(
+                json.dumps([crosswalk, cycle_var_info_dict, categories], sort_keys=True).encode()
+            ).hexdigest()
+            previous_signature = get_session_state("trend_metadata_signature")
+            if previous_signature is not None and previous_signature != trend_signature:
                 for key in ("filtered_data", "merged_data", "combined_results"):
                     set_session_state(key, None)
                 set_session_state("selected_variables", [])
                 st.session_state.pop("variable_multiselect", None)
-            set_session_state("trend_crosswalk", crosswalk)
+            set_session_state("trend_metadata_signature", trend_signature)
             if excluded:
                 with st.expander(f"Review variables excluded from trends ({len(excluded):,})"):
                     st.dataframe(
@@ -185,7 +188,7 @@ def main():
                     )
 
         # Load multi-cycle harmonized data using smart loader
-        from src.data.smart_loader import smart_load_multiple_cycles, get_common_vars_smart
+        from src.data.smart_loader import smart_load_multiple_cycles
         from config.settings import ENABLE_PRECOMPUTING
         
         with st.spinner("🔄 Loading multi-cycle data..."):
@@ -224,13 +227,12 @@ def main():
         data = pd.concat(combined_data_list, ignore_index=True)
         bootstrap_data = pd.concat(combined_bootstrap_list, ignore_index=True)
         
-        # Get common harmonized variables (fast if precomputed)
-        available_harmonized_vars = get_common_vars_smart(
-            selected_cycles,
-            crosswalk,
-            use_precompute=ENABLE_PRECOMPUTING
-        )
-        
+        available_harmonized_vars = []
+        if set(cycle_data_dict) == set(selected_cycles):
+            available_harmonized_vars = sorted(set.intersection(*(
+                set(loaded["metadata"]["available_vars"]) for loaded in cycle_data_dict.values()
+            )))
+
         # Load variable descriptions (use first cycle as reference)
         desc_df, desc_dict = load_variable_descriptions(selected_cycles[0])
         json_desc_dict = load_json_variable_descriptions(selected_cycles[0])

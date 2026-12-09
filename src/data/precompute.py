@@ -5,13 +5,16 @@ import pyarrow.parquet as pq
 from pathlib import Path
 import json
 from hashlib import sha256
+from tempfile import TemporaryDirectory
+from uuid import uuid4
 from typing import Dict, List, Tuple, Optional
 from src.data.loader import build_harmonization_mapping, restore_geography_aliases
 
 
 # Default precompute directory
 PRECOMPUTE_DIR = Path("data/precomputed")
-PRECOMPUTE_FORMAT_VERSION = 1
+# Version 3 uses the loader that rejects colliding rename targets.
+PRECOMPUTE_FORMAT_VERSION = 3
 
 
 def crosswalk_fingerprint(crosswalk, cycle):
@@ -25,33 +28,42 @@ def crosswalk_fingerprint(crosswalk, cycle):
     return sha256(payload.encode("utf-8")).hexdigest()
 
 
-def precompute_unavailable_reason(cycle, crosswalk, save_dir=PRECOMPUTE_DIR):
-    """Return why a cache cannot supply data and availability metadata."""
-    for name in (f"harmonized_data_{cycle}.parquet", f"harmonized_bootstrap_{cycle}.parquet",
-                 f"metadata_{cycle}.json"):
-        if not (save_dir / name).is_file():
-            return "Cache files are incomplete or missing."
+def inspect_precomputed_cache(cycle, crosswalk, save_dir=PRECOMPUTE_DIR):
+    """Return the verified metadata snapshot or the reason a cache is unusable."""
+    data_path = save_dir / f"harmonized_data_{cycle}.parquet"
+    bootstrap_path = save_dir / f"harmonized_bootstrap_{cycle}.parquet"
+    meta_path = save_dir / f"metadata_{cycle}.json"
+    if not all(path.is_file() for path in (data_path, bootstrap_path, meta_path)):
+        return None, "Cache files are incomplete or missing."
     try:
         metadata = load_precomputed_metadata(cycle, save_dir)
     except (OSError, ValueError):
-        return "Cache metadata cannot be read."
+        return None, "Cache metadata cannot be read."
     if not isinstance(metadata, dict) or not isinstance(metadata.get("available_vars"), list):
-        return "Cache metadata is invalid."
+        return None, "Cache metadata is invalid."
     if metadata.get("cycle") != cycle:
-        return "Cache metadata identifies a different cycle."
+        return None, "Cache metadata identifies a different cycle."
     fingerprint = metadata.get("crosswalk_fingerprint")
     if not fingerprint:
-        return "Cache predates crosswalk fingerprinting."
+        return None, "Cache predates crosswalk fingerprinting."
     if fingerprint != crosswalk_fingerprint(crosswalk, cycle):
-        return "The crosswalk or precompute format has changed."
+        return None, "The crosswalk or precompute format has changed."
+    generation = metadata.get("precompute_generation")
     try:
-        schema = pq.read_schema(save_dir / f"harmonized_data_{cycle}.parquet")
-        attrs = json.loads((schema.metadata or {}).get(b"PANDAS_ATTRS", b"{}"))
+        for path in (data_path, bootstrap_path):
+            schema = pq.read_schema(path)
+            attrs = json.loads((schema.metadata or {}).get(b"PANDAS_ATTRS", b"{}"))
+            if (not isinstance(attrs, dict) or not generation
+                    or attrs.get("crosswalk_fingerprint") != fingerprint
+                    or attrs.get("precompute_generation") != generation):
+                return None, "Cache data and availability metadata are from different builds."
     except (OSError, ValueError):
-        return "Cache data metadata cannot be read."
-    if not isinstance(attrs, dict) or attrs.get("crosswalk_fingerprint") != fingerprint:
-        return "Cache data and availability metadata do not match."
-    return None
+        return None, "Cache data metadata cannot be read."
+    return metadata, None
+
+
+def precompute_unavailable_reason(cycle, crosswalk, save_dir=PRECOMPUTE_DIR):
+    return inspect_precomputed_cache(cycle, crosswalk, save_dir)[1]
 
 
 def check_precompute_status(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR, *, crosswalk=None) -> Dict[str, bool]:
@@ -163,20 +175,19 @@ def get_common_variables(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR, *, 
     Returns:
         Sorted list of common harmonized variable names
     """
-    if not cycles or (crosswalk is not None and not all(
-        check_precompute_status(cycles, save_dir, crosswalk=crosswalk).values()
-    )):
-        return []
-    
-    # Load metadata for each cycle
     all_vars = []
     for cycle in cycles:
-        try:
-            meta = load_precomputed_metadata(cycle, save_dir)
-            all_vars.append(set(meta['available_vars']))
-        except FileNotFoundError:
-            return []  # Missing precomputed data
-    
+        if crosswalk is not None:
+            meta, reason = inspect_precomputed_cache(cycle, crosswalk, save_dir)
+            if reason is not None:
+                return []
+        else:
+            try:
+                meta = load_precomputed_metadata(cycle, save_dir)
+            except FileNotFoundError:
+                return []
+        all_vars.append(set(meta["available_vars"]))
+
     # Find intersection
     common = set.intersection(*all_vars) if all_vars else set()
     return sorted(list(common))
@@ -261,32 +272,33 @@ def precompute_cycle_data(
     harmonized_bootstrap['CYCLE'] = cycle
     
     fingerprint = crosswalk_fingerprint(crosswalk, cycle)
-    # Verify provenance in the table as well as its sidecar if a rebuild
-    # replaces one file while a reader is loading the pair.
-    harmonized_data.attrs["crosswalk_fingerprint"] = fingerprint
-    # Save harmonized data
-    output_path = save_dir / f"harmonized_data_{cycle}.parquet"
-    harmonized_data.to_parquet(output_path, index=False)
-    
-    # Save harmonized bootstrap
-    bootstrap_output_path = save_dir / f"harmonized_bootstrap_{cycle}.parquet"
-    harmonized_bootstrap.to_parquet(bootstrap_output_path, index=False)
-    
-    # Save metadata
+    generation = uuid4().hex
+    provenance = {"crosswalk_fingerprint": fingerprint, "precompute_generation": generation}
+    harmonized_data.attrs.update(provenance)
+    harmonized_bootstrap.attrs.update(provenance)
     metadata = {
         'cycle': cycle,
         'available_vars': available_vars,
         'record_count': len(harmonized_data),
         'core_vars': core_vars,
         'precompute_date': pd.Timestamp.now().isoformat(),
-        'crosswalk_fingerprint': fingerprint,
-        'harmonization_mapping': rename_dict
+        'harmonization_mapping': rename_dict,
+        **provenance,
     }
-    
+
+    output_path = save_dir / f"harmonized_data_{cycle}.parquet"
+    bootstrap_output_path = save_dir / f"harmonized_bootstrap_{cycle}.parquet"
     metadata_path = save_dir / f"metadata_{cycle}.json"
-    with open(metadata_path, 'w', encoding='utf-8') as f:
-        json.dump(metadata, f, indent=2)
-    
+    # Stage all files first. Publish metadata last and require generation
+    # agreement when readers see a partial or concurrent replacement.
+    with TemporaryDirectory(dir=save_dir) as staging:
+        staged = Path(staging)
+        harmonized_data.to_parquet(staged / output_path.name, index=False)
+        harmonized_bootstrap.to_parquet(staged / bootstrap_output_path.name, index=False)
+        (staged / metadata_path.name).write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+        for path in (output_path, bootstrap_output_path, metadata_path):
+            (staged / path.name).replace(path)
+
     print(f"✅ {cycle}: {len(available_vars)} variables, {len(harmonized_data):,} records")
     print(f"   Saved to: {output_path}")
     
@@ -418,9 +430,10 @@ def load_variable_availability_index(
     # The index may predate a rebuild that refreshed the data and metadata.
     cycles = sorted({cycle for listed in index.values() for cycle in listed})
     current = {}
-    for cycle, fresh in check_precompute_status(cycles, save_dir, crosswalk=crosswalk).items():
-        if fresh:
-            for variable in load_precomputed_metadata(cycle, save_dir)["available_vars"]:
+    for cycle in cycles:
+        metadata, reason = inspect_precomputed_cache(cycle, crosswalk, save_dir)
+        if reason is None:
+            for variable in metadata["available_vars"]:
                 current.setdefault(variable, []).append(cycle)
     return current
 
