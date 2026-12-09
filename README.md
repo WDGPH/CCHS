@@ -32,6 +32,15 @@ variance, harmonization, and completeness checks.
 
 Supported configurations currently include CCHS 2021, 2022, 2023, and 2024.
 
+## Combine response categories
+
+In a variable's detailed results, open **Combine response categories**. Select
+two or more response codes and enter a label for the combined category. The
+table and chart update with recalculated estimates, confidence intervals, and
+applicable release flags. Use **Download recalculated results (CSV)** to export
+the grouped results with their source codes. In Multi-Cycle Trends, use the
+controls inside the detailed results for each cycle.
+
 ## Bring your own data
 
 The repository does not distribute CCHS respondent data, bootstrap weights, or

@@ -11,7 +11,10 @@ import hashlib
 import json
 
 # Import all modules from the refactored structure
-from config.settings import APP_BRANDING, PAGE_CONFIG, DEFAULT_CYCLE, AVAILABLE_CYCLES
+from config.settings import (
+    APP_BRANDING, PAGE_CONFIG, DEFAULT_CYCLE, AVAILABLE_CYCLES,
+    DEFAULT_WEIGHT_COLUMN, BOOTSTRAP_PREFIX,
+)
 from config.styles import CSS_STYLES
 from src.data.loader import (
     load_cycle_data, load_multi_cycle_data, 
@@ -499,15 +502,12 @@ def main():
                         st.markdown(f"• **{var}**: {desc}")
         
         with col2:
-            st.markdown("**⚖️ Weight Configuration**")
-            weight_col = st.selectbox(
-                "Bootstrap weight column:",
-                ["WTS_S"],
-                index=0,
-                disabled=True,
-                help="Weight column is automatically set to WTS_S for CCHS analysis"
+            st.caption(
+                f"The survey weight ({DEFAULT_WEIGHT_COLUMN}) is used for point estimates. "
+                f"Bootstrap replicate weights ({BOOTSTRAP_PREFIX} columns) are used for "
+                "standard errors, confidence intervals, and coefficients of variation."
             )
-            
+
             # Analysis summary card
             mode_display = f"{len(selected_cycles)} cycles" if is_multi_cycle_mode else f"Cycle {cycle}"
             st.markdown(f"""
@@ -586,7 +586,6 @@ def main():
                             result_df = run_cycle_pooled_analysis(
                                 pool_data,
                                 pool_variable,
-                                weight_col,
                                 standards_cycle=max(selected_cycles),
                                 expected_cycles=selected_cycles,
                             )
@@ -637,7 +636,6 @@ def main():
                                 result_df = run_bootstrap_analysis_for_all_values(
                                     cycle_data,
                                     variable,
-                                    weight_col,
                                     standards_cycle=cycle_year,
                                 )
                                 result_df['CYCLE'] = cycle_year
@@ -671,7 +669,6 @@ def main():
                             result_df = run_bootstrap_analysis_for_all_values(
                                 merged_data,
                                 actual_varname,
-                                weight_col,
                                 standards_cycle=cycle,
                             )
                             
@@ -737,7 +734,6 @@ def main():
                             result_df = run_cycle_pooled_analysis(
                                 pool_data,
                                 pool_variable,
-                                weight_col,
                                 standards_cycle=max(selected_cycles),
                                 expected_cycles=selected_cycles,
                             )
@@ -764,7 +760,6 @@ def main():
                                 result_df = run_bootstrap_analysis_for_all_values(
                                     cycle_data,
                                     variable,
-                                    weight_col,
                                     standards_cycle=cycle_year,
                                 )
                                 result_df['CYCLE'] = cycle_year
@@ -791,7 +786,6 @@ def main():
                             result_df = run_bootstrap_analysis_for_all_values(
                                 merged_data,
                                 actual_varname,
-                                weight_col,
                                 standards_cycle=cycle,
                             )
                             
@@ -999,7 +993,6 @@ def main():
                                                 result_df = run_cycle_pooled_analysis(
                                                     pool_data,
                                                     pool_variable,
-                                                    'WTS_S',
                                                     standards_cycle=max(selected_cycles),
                                                     expected_cycles=selected_cycles,
                                                 )
@@ -1008,7 +1001,6 @@ def main():
                                                 result_df = run_bootstrap_analysis_for_all_values(
                                                     group_data,
                                                     actual_varname,
-                                                    'WTS_S',
                                                     standards_cycle=cycle,
                                                 )
                                             result_df['AgeGroup'] = age_group
