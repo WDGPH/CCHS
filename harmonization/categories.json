@@ -36,13 +36,9 @@
     }
   },
   "COLMODE": {
-    "harmonized_categories": [
-      "CATI Collection platform"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "1": "CATI Collection platform"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
@@ -55,14 +51,11 @@
   },
   "COL_LANG": {
     "harmonized_categories": [
-      "CATI Collection platform",
       "English",
       "French"
     ],
     "mappings": {
-      "2021": {
-        "1": "CATI Collection platform"
-      },
+      "2021": {},
       "2022": {
         "1": "English",
         "2": "French"
@@ -172,7 +165,6 @@
     "harmonized_categories": [
       "Abbotsford - Mission",
       "Barrie",
-      "Belleville",
       "Belleville-Quinte West",
       "Brantford",
       "Calgary",
@@ -215,44 +207,8 @@
       "Winnipeg"
     ],
     "mappings": {
-      "2021": {
-        "000": "No CMA assigned",
-        "505": "Ottawa-Gatineau",
-        "521": "Kingston",
-        "522": "Belleville",
-        "529": "Peterborough",
-        "532": "Oshawa",
-        "535": "Toronto",
-        "537": "Hamilton",
-        "539": "St. Catharines - Niagara",
-        "541": "Kitchener - Cambridge - Waterloo",
-        "543": "Brantford",
-        "550": "Guelph",
-        "555": "London",
-        "559": "Windsor",
-        "568": "Barrie",
-        "580": "Greater Sudbury / Grand Sudbury",
-        "595": "Thunder Bay"
-      },
-      "2022": {
-        "000": "No CMA assigned",
-        "505": "Ottawa-Gatineau",
-        "521": "Kingston",
-        "522": "Belleville",
-        "529": "Peterborough",
-        "532": "Oshawa",
-        "535": "Toronto",
-        "537": "Hamilton",
-        "539": "St. Catharines - Niagara",
-        "541": "Kitchener - Cambridge - Waterloo",
-        "543": "Brantford",
-        "550": "Guelph",
-        "555": "London",
-        "559": "Windsor",
-        "568": "Barrie",
-        "580": "Greater Sudbury / Grand Sudbury",
-        "595": "Thunder Bay"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "000": "No CMA assigned",
         "505": "Ottawa-Gatineau",
@@ -398,20 +354,8 @@
       "Health Region Peer Group I"
     ],
     "mappings": {
-      "2021": {
-        "02": "Health Region Peer Group B",
-        "03": "Health Region Peer Group C",
-        "04": "Health Region Peer Group D",
-        "07": "Health Region Peer Group G",
-        "08": "Health Region Peer Group H"
-      },
-      "2022": {
-        "02": "Health Region Peer Group B",
-        "03": "Health Region Peer Group C",
-        "04": "Health Region Peer Group D",
-        "07": "Health Region Peer Group G",
-        "08": "Health Region Peer Group H"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "01": "Health Region Peer Group A",
@@ -996,13 +940,10 @@
   "DWL_01A": {
     "harmonized_categories": [
       "No, rented, even if no cash rent is paid",
-      "Rented, even if no cash rent is paid",
       "Y es, owned, even if it is still being paid for"
     ],
     "mappings": {
-      "2021": {
-        "2": "Rented, even if no cash rent is paid"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es, owned, even if it is still being paid for",
         "2": "No, rented, even if no cash rent is paid"
@@ -1017,11 +958,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1039,10 +975,7 @@
       "Trade certificate or diploma"
     ],
     "mappings": {
-      "2021": {
-        "03": "Trade certificate or diploma",
-        "06": "Bachelor’s degree (e.g. B.A., B.Sc., LL.B.)"
-      },
+      "2021": {},
       "2022": {
         "03": "Trade certificate or diploma",
         "06": "Bachelor’s degree (e.g. B.A., B.Sc., LL.B.)"
@@ -1057,12 +990,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "99": "Not stated"
       },
@@ -1079,9 +1006,7 @@
       "Less than secondary school graduation"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than secondary school graduation"
-      },
+      "2021": {},
       "2022": {
         "1": "Less than secondary school graduation"
       },
@@ -1093,9 +1018,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1112,9 +1034,7 @@
       "Less than secondary school graduation"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than secondary school graduation"
-      },
+      "2021": {},
       "2022": {
         "1": "Less than secondary school graduation"
       },
@@ -1126,9 +1046,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1202,19 +1119,12 @@
   },
   "GDRA_10": {
     "harmonized_categories": [
-      "Female",
-      "Gender Diverse",
-      "Male",
       "Man",
       "Non-binary person",
       "Woman"
     ],
     "mappings": {
-      "2021": {
-        "1": "Male",
-        "2": "Female",
-        "3": "Gender Diverse"
-      },
+      "2021": {},
       "2022": {
         "1": "Man",
         "2": "Woman",
@@ -1232,11 +1142,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1277,9 +1182,7 @@
       "2021": {
         "1": "Y es"
       },
-      "2022": {
-        "1": "Y es"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es"
       },
@@ -1294,14 +1197,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -1312,16 +1209,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -1338,14 +1225,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -1356,16 +1237,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -1378,36 +1249,17 @@
   },
   "MA_02": {
     "harmonized_categories": [
-      "Care-giving other than for children",
-      "Caring for children",
       "Caring for your children",
       "Going to school",
       "Household work",
       "Long term illness",
-      "Long-term illness",
       "Looking for paid work",
       "Maternity, paternity or parental leave",
-      "Maternity/paternity leave",
       "Other",
-      "Retired",
-      "Vacation (from paid work)",
-      "Volunteering",
-      "Working at a paid job or business"
+      "Retired"
     ],
     "mappings": {
-      "2021": {
-        "01": "Working at a paid job or business",
-        "02": "Vacation (from paid work)",
-        "03": "Looking for paid work",
-        "05": "Caring for children",
-        "06": "Household work",
-        "07": "Retired",
-        "08": "Maternity/paternity leave",
-        "09": "Long-term illness",
-        "10": "Volunteering",
-        "11": "Care-giving other than for children",
-        "12": "Other"
-      },
+      "2021": {},
       "2022": {
         "01": "Looking for paid work",
         "02": "Going to school",
@@ -1440,11 +1292,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -1464,9 +1311,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -1484,10 +1329,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -1512,18 +1354,11 @@
   },
   "EDC_20": {
     "harmonized_categories": [
-      "A full-time student",
-      "A part-time student",
-      "Both full-time and part-time student",
       "Full-time student",
       "Part-time student"
     ],
     "mappings": {
-      "2021": {
-        "1": "A full-time student",
-        "2": "A part-time student",
-        "3": "Both full-time and part-time student"
-      },
+      "2021": {},
       "2022": {
         "1": "Full-time student",
         "2": "Part-time student"
@@ -1538,11 +1373,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "6": "Valid skip"
       },
@@ -1693,13 +1523,7 @@
       "Quite a bit stressful"
     ],
     "mappings": {
-      "2021": {
-        "1": "Not at all stressful",
-        "2": "Not very stressful",
-        "3": "A bit stressful",
-        "4": "Quite a bit stressful",
-        "5": "Extremely stressful"
-      },
+      "2021": {},
       "2022": {
         "1": "Not at all stressful",
         "2": "Not very stressful",
@@ -1723,9 +1547,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1746,13 +1567,7 @@
       "Quite a bit stressful"
     ],
     "mappings": {
-      "2021": {
-        "1": "Not at all stressful",
-        "2": "Not very stressful",
-        "3": "A bit stressful",
-        "4": "Quite a bit stressful",
-        "5": "Extremely stressful"
-      },
+      "2021": {},
       "2022": {
         "1": "Not at all stressful",
         "2": "Not very stressful",
@@ -1776,11 +1591,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -1803,12 +1613,7 @@
       "Very weak"
     ],
     "mappings": {
-      "2021": {
-        "1": "Very strong",
-        "2": "Somewhat strong",
-        "3": "Somewhat weak",
-        "4": "Very weak"
-      },
+      "2021": {},
       "2022": {
         "1": "Very strong",
         "2": "Somewhat strong",
@@ -1829,11 +1634,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1850,9 +1650,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -1921,11 +1719,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "99": "Not stated"
       },
@@ -1942,19 +1735,11 @@
       "Dissatisfied",
       "Neither satisfied nor dissatisfied",
       "Satisfied",
-      "Very Dissatisfied",
-      "Very Satisfied",
       "Very dissatisfied",
       "Very satisfied"
     ],
     "mappings": {
-      "2021": {
-        "1": "Very Satisfied",
-        "2": "Satisfied",
-        "3": "Neither satisfied nor dissatisfied",
-        "4": "Dissatisfied",
-        "5": "Very Dissatisfied"
-      },
+      "2021": {},
       "2022": {
         "1": "Very satisfied",
         "2": "Satisfied",
@@ -1978,9 +1763,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -1997,9 +1779,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -2017,10 +1797,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2035,11 +1812,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -2074,34 +1846,14 @@
     }
   },
   "HWT_05A": {
-    "harmonized_categories": [
-      "1’0\" to 1’11\" / 12\" to 23\" (29.2 to 59.6 cm)",
-      "3’0\" to 3’11\" / 36\" to 47\" (90.2 to 120.6 cm)",
-      "5’0\" to 5’11\" (151.1 to 181.5 cm)",
-      "6’0\" to 6’11\" (181.6 to 212.0 cm)",
-      "7’0\" and over (212.1 cm and over)",
-      "Less than 1’ / 12\" (less than 29.2 cm)"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "00": "Less than 1’ / 12\" (less than 29.2 cm)",
-        "01": "1’0\" to 1’11\" / 12\" to 23\" (29.2 to 59.6 cm)",
-        "03": "3’0\" to 3’11\" / 36\" to 47\" (90.2 to 120.6 cm)",
-        "05": "5’0\" to 5’11\" (151.1 to 181.5 cm)",
-        "06": "6’0\" to 6’11\" (181.6 to 212.0 cm)",
-        "07": "7’0\" and over (212.1 cm and over)"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -2117,34 +1869,14 @@
     }
   },
   "HWT_05B": {
-    "harmonized_categories": [
-      "1’0\" to 1’11\" / 12\" to 23\" (29.2 to 59.6 cm)",
-      "3’0\" to 3’11\" / 36\" to 47\" (90.2 to 120.6 cm)",
-      "5’0\" to 5’11\" (151.1 to 181.5 cm)",
-      "6’0\" to 6’11\" (181.6 to 212.0 cm)",
-      "7’0\" and over (212.1 cm and over)",
-      "Less than 1’ / 12\" (less than 29.2 cm)"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "00": "Less than 1’ / 12\" (less than 29.2 cm)",
-        "01": "1’0\" to 1’11\" / 12\" to 23\" (29.2 to 59.6 cm)",
-        "03": "3’0\" to 3’11\" / 36\" to 47\" (90.2 to 120.6 cm)",
-        "05": "5’0\" to 5’11\" (151.1 to 181.5 cm)",
-        "06": "6’0\" to 6’11\" (181.6 to 212.0 cm)",
-        "07": "7’0\" and over (212.1 cm and over)"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -2160,34 +1892,14 @@
     }
   },
   "HWT_05C": {
-    "harmonized_categories": [
-      "1’0\" to 1’11\" / 12\" to 23\" (29.2 to 59.6 cm)",
-      "3’0\" to 3’11\" / 36\" to 47\" (90.2 to 120.6 cm)",
-      "5’0\" to 5’11\" (151.1 to 181.5 cm)",
-      "6’0\" to 6’11\" (181.6 to 212.0 cm)",
-      "7’0\" and over (212.1 cm and over)",
-      "Less than 1’ / 12\" (less than 29.2 cm)"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "00": "Less than 1’ / 12\" (less than 29.2 cm)",
-        "01": "1’0\" to 1’11\" / 12\" to 23\" (29.2 to 59.6 cm)",
-        "03": "3’0\" to 3’11\" / 36\" to 47\" (90.2 to 120.6 cm)",
-        "05": "5’0\" to 5’11\" (151.1 to 181.5 cm)",
-        "06": "6’0\" to 6’11\" (181.6 to 212.0 cm)",
-        "07": "7’0\" and over (212.1 cm and over)"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -2211,12 +1923,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -2237,10 +1943,7 @@
       "Pounds"
     ],
     "mappings": {
-      "2021": {
-        "1": "Pounds",
-        "2": "Kilograms"
-      },
+      "2021": {},
       "2022": {
         "1": "Pounds",
         "2": "Kilograms"
@@ -2255,10 +1958,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -2310,14 +2009,7 @@
       "Underweight"
     ],
     "mappings": {
-      "2021": {
-        "01": "Underweight",
-        "02": "Normal weight",
-        "03": "Overweight",
-        "04": "Obese - Class I",
-        "05": "Obese - Class II",
-        "06": "Obese - Class III"
-      },
+      "2021": {},
       "2022": {
         "01": "Underweight",
         "02": "Normal weight",
@@ -2344,10 +2036,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -2381,14 +2069,7 @@
       "Underweight"
     ],
     "mappings": {
-      "2021": {
-        "01": "Underweight",
-        "02": "Normal weight",
-        "03": "Overweight",
-        "04": "Obese - Class I",
-        "05": "Obese - Class II",
-        "06": "Obese - Class III"
-      },
+      "2021": {},
       "2022": {
         "01": "Underweight",
         "02": "Normal weight",
@@ -2415,10 +2096,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -2458,10 +2135,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2476,10 +2150,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -2500,12 +2170,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -2526,10 +2190,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2544,10 +2205,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -2568,10 +2225,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2586,10 +2240,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -2606,25 +2256,14 @@
   },
   "CCC_26": {
     "harmonized_categories": [
-      "No",
       "Other types of diabetes",
       "Type 1 diabetes",
-      "Type 2 diabetes",
-      "Y es"
+      "Type 2 diabetes"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Type 1 diabetes",
         "2": "Type 2 diabetes",
@@ -2632,18 +2271,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "4": "Don't know",
         "6": "Valid skip",
@@ -2661,14 +2288,7 @@
       "Never"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 2 months",
-        "03": "2 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year or more",
-        "06": "Never"
-      },
+      "2021": {},
       "2022": {
         "01": "Less than 1 month",
         "02": "1 month to less than 2 months",
@@ -2695,11 +2315,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -2720,10 +2335,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2738,11 +2350,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -2763,10 +2370,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2781,11 +2385,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -2806,10 +2405,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2824,11 +2420,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -2849,12 +2440,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -2875,10 +2460,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -2893,11 +2475,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -3229,18 +2806,11 @@
   },
   "CCC_60I": {
     "harmonized_categories": [
-      "Did not drink in the last 12 months",
       "No",
-      "Occasional drinker",
-      "Regular drinker",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Regular drinker",
-        "2": "Occasional drinker",
-        "3": "Did not drink in the last 12 months"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3255,9 +2825,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -3278,10 +2845,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3296,10 +2860,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3320,12 +2880,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -3346,10 +2900,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3364,10 +2915,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3385,10 +2932,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3403,10 +2947,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3424,10 +2964,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3442,10 +2979,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3463,10 +2996,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3481,11 +3011,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3503,10 +3028,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3521,10 +3043,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -3545,10 +3063,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3563,11 +3078,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -3588,10 +3098,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3606,10 +3113,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3653,12 +3156,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -3679,10 +3176,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3697,10 +3191,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3718,10 +3208,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -3736,10 +3223,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -3792,72 +3275,6 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2024": {
-        "1": "Y es",
-        "2": "No"
-      }
-    },
-    "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
-      "2024": {
-        "9": "Not stated"
-      }
-    }
-  },
-  "CCC_140": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
-    "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {},
-      "2023": {},
-      "2024": {
-        "1": "Y es",
-        "2": "No"
-      }
-    },
-    "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2024": {
-        "9": "Not stated"
-      }
-    }
-  },
-  "CCC_145": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
-    "mappings": {
       "2021": {},
       "2022": {
         "1": "Y es",
@@ -3879,6 +3296,46 @@
       "2023": {
         "9": "Not stated"
       },
+      "2024": {
+        "9": "Not stated"
+      }
+    }
+  },
+  "CCC_140": {
+    "harmonized_categories": [
+      "No",
+      "Y es"
+    ],
+    "mappings": {
+      "2021": {},
+      "2022": {},
+      "2023": {},
+      "2024": {
+        "1": "Y es",
+        "2": "No"
+      }
+    },
+    "missing_codes": {
+      "2024": {
+        "9": "Not stated"
+      }
+    }
+  },
+  "CCC_145": {
+    "harmonized_categories": [
+      "No",
+      "Y es"
+    ],
+    "mappings": {
+      "2021": {},
+      "2022": {},
+      "2023": {},
+      "2024": {
+        "1": "Y es",
+        "2": "No"
+      }
+    },
+    "missing_codes": {
       "2024": {
         "9": "Not stated"
       }
@@ -3930,34 +3387,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "9": "Not stated"
       }
@@ -3970,16 +3408,8 @@
       "Type 2 diabetes"
     ],
     "mappings": {
-      "2021": {
-        "1": "Type 1 diabetes",
-        "2": "Type 2 diabetes",
-        "3": "Gestational diabetes"
-      },
-      "2022": {
-        "1": "Type 1 diabetes",
-        "2": "Type 2 diabetes",
-        "3": "Gestational diabetes"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Type 1 diabetes",
         "2": "Type 2 diabetes",
@@ -3992,14 +3422,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -4016,9 +3438,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -4037,10 +3457,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -4055,11 +3472,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -4080,10 +3492,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -4098,10 +3507,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -4115,24 +3520,14 @@
     }
   },
   "CC1_160": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -4156,12 +3551,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -4182,10 +3571,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -4200,10 +3586,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -4217,24 +3599,14 @@
     }
   },
   "CC1_175": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -4250,24 +3622,14 @@
     }
   },
   "CC1_180": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -4287,12 +3649,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es"
       },
@@ -5092,20 +4450,13 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "1": "Able to recognize a friend without lenses",
-        "2": "Unable to recognize a friend without lenses"
-      },
+      "2023": {},
       "2024": {
         "1": "Able to recognize a friend without lenses",
         "2": "Unable to recognize a friend without lenses"
       }
     },
     "missing_codes": {
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -5120,20 +4471,13 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "1": "Able to recognize a friend with lenses",
-        "2": "Unable to recognize a friend with lenses"
-      },
+      "2023": {},
       "2024": {
         "1": "Able to recognize a friend with lenses",
         "2": "Unable to recognize a friend with lenses"
       }
     },
     "missing_codes": {
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -5144,28 +4488,14 @@
     "harmonized_categories": [
       "Able to see well",
       "Able to see well with lenses",
-      "Partial",
       "Unable to see at all",
       "Unable to see close, even with lenses",
-      "Unable to see distance, even with lenses",
-      "Y es"
+      "Unable to see distance, even with lenses"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "3": "Partial"
-      },
-      "2022": {
-        "1": "Y es",
-        "3": "Partial"
-      },
-      "2023": {
-        "01": "Able to see well",
-        "02": "Able to see well with lenses",
-        "03": "Unable to see distance, even with lenses",
-        "04": "Unable to see close, even with lenses",
-        "06": "Unable to see at all"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "01": "Able to see well",
         "02": "Able to see well with lenses",
@@ -5175,9 +4505,6 @@
       }
     },
     "missing_codes": {
-      "2023": {
-        "99": "Not stated"
-      },
       "2024": {
         "99": "Not stated"
       }
@@ -5192,10 +4519,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -5211,10 +4534,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -5224,38 +4543,18 @@
   "HUIDVHER": {
     "harmonized_categories": [
       "Can hear group/individual without aid",
-      "Excellent",
-      "Fair",
-      "Good",
-      "Poor",
-      "Unable to hear at all",
-      "Very good"
+      "Unable to hear at all"
     ],
     "mappings": {
-      "2021": {
-        "0": "Poor",
-        "1": "Fair",
-        "2": "Good",
-        "3": "Very good",
-        "4": "Excellent"
-      },
+      "2021": {},
       "2022": {},
-      "2023": {
-        "01": "Can hear group/individual without aid",
-        "06": "Unable to hear at all"
-      },
+      "2023": {},
       "2024": {
         "01": "Can hear group/individual without aid",
         "06": "Unable to hear at all"
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "99": "Not stated"
-      },
       "2024": {
         "99": "Not stated"
       }
@@ -5264,30 +4563,14 @@
   "HUIDVSPE": {
     "harmonized_categories": [
       "Able to be well understood",
-      "Excellent",
-      "Fair",
-      "Good",
       "Partially understood by acquaintances",
-      "Poor",
       "Unable to be understood",
-      "Unable to be understood by strangers",
-      "Very good"
+      "Unable to be understood by strangers"
     ],
     "mappings": {
-      "2021": {
-        "0": "Poor",
-        "1": "Fair",
-        "2": "Good",
-        "3": "Very good",
-        "4": "Excellent"
-      },
+      "2021": {},
       "2022": {},
-      "2023": {
-        "1": "Able to be well understood",
-        "3": "Partially understood by acquaintances",
-        "4": "Unable to be understood by strangers",
-        "5": "Unable to be understood"
-      },
+      "2023": {},
       "2024": {
         "1": "Able to be well understood",
         "3": "Partially understood by acquaintances",
@@ -5296,12 +4579,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "9": "Not stated"
       }
@@ -5317,12 +4594,7 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "01": "Able to walk without difficulty",
-        "02": "Limitations walking - no aid required",
-        "04": "Limitations walking - requires wheelchair",
-        "06": "Cannot walk at all"
-      },
+      "2023": {},
       "2024": {
         "01": "Able to walk without difficulty",
         "02": "Limitations walking - no aid required",
@@ -5331,9 +4603,6 @@
       }
     },
     "missing_codes": {
-      "2023": {
-        "99": "Not stated"
-      },
       "2024": {
         "99": "Not stated"
       }
@@ -5342,38 +4611,18 @@
   "HUIDVDEX": {
     "harmonized_categories": [
       "Dexterity limitations, no help required",
-      "Excellent",
-      "Fair",
-      "Full use of hands and fingers",
-      "Good",
-      "Poor",
-      "Very good"
+      "Full use of hands and fingers"
     ],
     "mappings": {
-      "2021": {
-        "0": "Poor",
-        "1": "Fair",
-        "2": "Good",
-        "3": "Very good",
-        "4": "Excellent"
-      },
+      "2021": {},
       "2022": {},
-      "2023": {
-        "01": "Full use of hands and fingers",
-        "02": "Dexterity limitations, no help required"
-      },
+      "2023": {},
       "2024": {
         "01": "Full use of hands and fingers",
         "02": "Dexterity limitations, no help required"
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "99": "Not stated"
-      },
       "2024": {
         "99": "Not stated"
       }
@@ -5390,13 +4639,7 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "1": "Happy and interested in life",
-        "2": "Somewhat happy",
-        "3": "Somewhat unhappy",
-        "4": "Unhappy with little interest in life",
-        "5": "So unhappy, that life is not worthwhile"
-      },
+      "2023": {},
       "2024": {
         "1": "Happy and interested in life",
         "2": "Somewhat happy",
@@ -5406,9 +4649,6 @@
       }
     },
     "missing_codes": {
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "9": "Not stated"
       }
@@ -5423,11 +4663,7 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "01": "Able to remember and think",
-        "03": "Somewhat forgetful and able to think",
-        "06": "Unable to remember and/or unable to think"
-      },
+      "2023": {},
       "2024": {
         "01": "Able to remember and think",
         "03": "Somewhat forgetful and able to think",
@@ -5435,9 +4671,6 @@
       }
     },
     "missing_codes": {
-      "2023": {
-        "99": "Not stated"
-      },
       "2024": {
         "99": "Not stated"
       }
@@ -5445,33 +4678,16 @@
   },
   "HUIDVPAD": {
     "harmonized_categories": [
-      "Excellent",
-      "Fair",
-      "Good",
       "No pain or discomfort",
       "Pain does not prevent activity",
       "Pain prevents a few activities",
       "Pain prevents most activities",
-      "Pain prevents some activities",
-      "Poor",
-      "Very good"
+      "Pain prevents some activities"
     ],
     "mappings": {
-      "2021": {
-        "0": "Poor",
-        "1": "Fair",
-        "2": "Good",
-        "3": "Very good",
-        "4": "Excellent"
-      },
+      "2021": {},
       "2022": {},
-      "2023": {
-        "1": "No pain or discomfort",
-        "2": "Pain does not prevent activity",
-        "3": "Pain prevents a few activities",
-        "4": "Pain prevents some activities",
-        "5": "Pain prevents most activities"
-      },
+      "2023": {},
       "2024": {
         "1": "No pain or discomfort",
         "2": "Pain does not prevent activity",
@@ -5481,55 +4697,18 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "9": "Not stated"
       }
     }
   },
   "HUIDVHSI": {
-    "harmonized_categories": [
-      "Excellent",
-      "Fair",
-      "Good",
-      "No pain or discomfort",
-      "Pain does not prevent activity",
-      "Pain prevents a few activities",
-      "Pain prevents most activities",
-      "Pain prevents some activities",
-      "Poor",
-      "Very good"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "0": "Poor",
-        "1": "Fair",
-        "2": "Good",
-        "3": "Very good",
-        "4": "Excellent"
-      },
+      "2021": {},
       "2022": {},
-      "2023": {
-        "1": "No pain or discomfort",
-        "2": "Pain does not prevent activity",
-        "3": "Pain prevents a few activities",
-        "4": "Pain prevents some activities",
-        "5": "Pain prevents most activities"
-      },
+      "2023": {},
       "2024": {}
-    },
-    "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      }
     }
   },
   "LTC_10": {
@@ -5564,12 +4743,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "0": "No",
@@ -5580,16 +4755,11 @@
   "ADL_05": {
     "harmonized_categories": [
       "Cannot do at all",
-      "Cannot do it at all",
       "No difficulty",
-      "No, no difficulty",
       "Some difficulty, but no help required"
     ],
     "mappings": {
-      "2021": {
-        "1": "No, no difficulty",
-        "4": "Cannot do it at all"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -5599,10 +4769,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -5615,16 +4781,11 @@
   "ADL_10": {
     "harmonized_categories": [
       "Cannot do at all",
-      "Cannot do it at all",
       "No difficulty",
-      "No, no difficulty",
       "Some difficulty, but no help required"
     ],
     "mappings": {
-      "2021": {
-        "1": "No, no difficulty",
-        "4": "Cannot do it at all"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -5634,10 +4795,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -5650,16 +4807,11 @@
   "ADL_15": {
     "harmonized_categories": [
       "Cannot do at all",
-      "Cannot do it at all",
       "No difficulty",
-      "No, no difficulty",
       "Some difficulty, but no help required"
     ],
     "mappings": {
-      "2021": {
-        "1": "No, no difficulty",
-        "4": "Cannot do it at all"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -5669,10 +4821,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -5685,16 +4833,11 @@
   "ADL_20": {
     "harmonized_categories": [
       "Cannot do at all",
-      "Cannot do it at all",
       "No difficulty",
-      "No, no difficulty",
       "Some difficulty, but no help required"
     ],
     "mappings": {
-      "2021": {
-        "1": "No, no difficulty",
-        "4": "Cannot do it at all"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -5704,10 +4847,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -5720,16 +4859,11 @@
   "ADL_25": {
     "harmonized_categories": [
       "Cannot do at all",
-      "Cannot do it at all",
       "No difficulty",
-      "No, no difficulty",
       "Some difficulty, but no help required"
     ],
     "mappings": {
-      "2021": {
-        "1": "No, no difficulty",
-        "4": "Cannot do it at all"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -5739,10 +4873,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -5755,16 +4885,11 @@
   "ADL_30": {
     "harmonized_categories": [
       "Cannot do at all",
-      "Cannot do it at all",
       "No difficulty",
-      "No, no difficulty",
       "Some difficulty, but no help required"
     ],
     "mappings": {
-      "2021": {
-        "1": "No, no difficulty",
-        "4": "Cannot do it at all"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -5774,10 +4899,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -5798,9 +4919,6 @@
     "missing_codes": {
       "2021": {
         "99": "Not stated"
-      },
-      "2023": {
-        "96": "Valid skip"
       },
       "2024": {
         "96": "Valid skip",
@@ -5826,9 +4944,6 @@
       "2021": {
         "99": "Not stated"
       },
-      "2023": {
-        "96": "Valid skip"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -5840,15 +4955,9 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -6006,9 +5115,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -6051,21 +5158,13 @@
   },
   "UPE_10": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6081,11 +5180,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6131,21 +5225,13 @@
   },
   "UPE_20": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6161,11 +5247,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6218,21 +5299,13 @@
   },
   "UPE_30": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6248,11 +5321,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6268,21 +5336,13 @@
   },
   "UPE_35": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6298,11 +5358,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6348,21 +5403,13 @@
   },
   "UPE_45": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6378,11 +5425,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6428,21 +5470,13 @@
   },
   "UPE_50": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6458,11 +5492,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6545,21 +5574,13 @@
   },
   "UPE_65": {
     "harmonized_categories": [
-      "All of the time",
       "Always",
       "Most of the time",
       "Never",
-      "Rarely",
-      "Sometimes"
+      "Rarely"
     ],
     "mappings": {
-      "2021": {
-        "1": "Never",
-        "2": "Rarely",
-        "3": "Sometimes",
-        "4": "Most of the time",
-        "5": "All of the time"
-      },
+      "2021": {},
       "2022": {
         "1": "Always",
         "2": "Most of the time",
@@ -6575,11 +5596,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -6673,10 +5689,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -6688,10 +5701,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -6747,12 +5756,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es"
       },
@@ -6902,9 +5907,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -6922,10 +5925,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -6940,12 +5940,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -6958,26 +5952,14 @@
     }
   },
   "CSS_10": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -6998,10 +5980,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -7016,10 +5995,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7036,27 +6011,12 @@
   },
   "CSS_20": {
     "harmonized_categories": [
-      "1 day",
-      "1 or 2 day(s) per week",
-      "2 or 3 days",
-      "3 or 4 days per week",
-      "5 or 6 days per week",
-      "Daily",
       "Every day",
       "Less than 1X / day, but at least 1X / week",
-      "Never",
       "Not at all"
     ],
     "mappings": {
-      "2021": {
-        "01": "Never",
-        "02": "1 day",
-        "03": "2 or 3 days",
-        "04": "1 or 2 day(s) per week",
-        "05": "3 or 4 days per week",
-        "06": "5 or 6 days per week",
-        "07": "Daily"
-      },
+      "2021": {},
       "2022": {
         "1": "Every day",
         "2": "Less than 1X / day, but at least 1X / week",
@@ -7074,12 +6034,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7103,12 +6057,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -7132,11 +6080,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -7160,12 +6103,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -7186,10 +6123,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {
         "1": "Y es",
@@ -7201,11 +6135,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7221,9 +6150,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -7241,10 +6168,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -7259,11 +6183,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7286,12 +6205,7 @@
       "Less than one year ago"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than one year ago",
-        "2": "1 year to less than 2 years ago",
-        "3": "2 years to less than 3 years ago",
-        "4": "3 or more years ago"
-      },
+      "2021": {},
       "2022": {},
       "2023": {
         "1": "Less than one year ago",
@@ -7307,11 +6221,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7331,12 +6240,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -7360,12 +6263,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -7388,12 +6285,7 @@
       "Less than one year ago"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than one year ago",
-        "2": "1 year to less than 2 years ago",
-        "3": "2 years to less than 3 years ago",
-        "4": "3 or more years ago"
-      },
+      "2021": {},
       "2022": {},
       "2023": {
         "1": "Less than one year ago",
@@ -7409,11 +6301,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7430,14 +6317,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7448,15 +6329,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7475,12 +6347,7 @@
       "Less than one year ago"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than one year ago",
-        "2": "1 year to less than 2 years ago",
-        "3": "2 years to less than 3 years ago",
-        "4": "3 or more years ago"
-      },
+      "2021": {},
       "2022": {},
       "2023": {
         "1": "Less than one year ago",
@@ -7496,11 +6363,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7546,28 +6408,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7609,10 +6457,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7623,10 +6468,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7644,10 +6485,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7658,10 +6496,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7679,10 +6513,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7693,10 +6524,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7714,10 +6541,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7728,10 +6552,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7777,10 +6597,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7791,10 +6608,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7841,20 +6654,13 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7868,10 +6674,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7882,10 +6685,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7931,10 +6730,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -7945,10 +6741,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -7961,20 +6753,11 @@
   },
   "SPU_45E": {
     "harmonized_categories": [
-      "1 year to less than 2 years ago",
-      "2 years to less than 3 years ago",
-      "3 or more years ago",
-      "Less than one year ago",
       "No",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than one year ago",
-        "2": "1 year to less than 2 years ago",
-        "3": "2 years to less than 3 years ago",
-        "4": "3 or more years ago"
-      },
+      "2021": {},
       "2022": {},
       "2023": {
         "1": "Y es",
@@ -7986,11 +6769,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8019,10 +6797,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "999": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8035,20 +6809,11 @@
   },
   "SPU_45G": {
     "harmonized_categories": [
-      "1 year to less than 2 years ago",
-      "2 years to less than 3 years ago",
-      "3 or more years ago",
-      "Less than one year ago",
       "No",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than one year ago",
-        "2": "1 year to less than 2 years ago",
-        "3": "2 years to less than 3 years ago",
-        "4": "3 or more years ago"
-      },
+      "2021": {},
       "2022": {},
       "2023": {
         "1": "Y es",
@@ -8060,11 +6825,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8077,44 +6837,12 @@
   },
   "SPU_45H": {
     "harmonized_categories": [
-      "April",
-      "August",
-      "December",
-      "February",
-      "January",
-      "July",
-      "June",
-      "March",
-      "May",
       "No",
-      "November",
-      "October",
-      "September",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "01": "January",
-        "07": "July",
-        "08": "August",
-        "09": "September",
-        "11": "November",
-        "12": "December"
-      },
-      "2022": {
-        "01": "January",
-        "02": "February",
-        "03": "March",
-        "04": "April",
-        "05": "May",
-        "06": "June",
-        "07": "July",
-        "08": "August",
-        "09": "September",
-        "10": "October",
-        "11": "November",
-        "12": "December"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -8125,15 +6853,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8233,9 +6952,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -8253,14 +6970,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -8271,13 +6982,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
       "2023": {
         "9": "Not stated"
       },
@@ -8295,16 +6999,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
-      "2022": {
-        "996": "Valid skip",
-        "999": "Not stated"
-      },
       "2023": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -8317,28 +7011,14 @@
   },
   "ECV_15": {
     "harmonized_categories": [
-      "Almost every day",
       "At least once a week",
       "At least once in the past month",
-      "Daily",
       "Every day",
-      "Less than 1X / day, but at least 1X / week",
-      "Never",
       "Not at all"
     ],
     "mappings": {
-      "2021": {
-        "1": "Daily",
-        "2": "Less than 1X / day, but at least 1X / week",
-        "4": "Not at all"
-      },
-      "2022": {
-        "1": "Every day",
-        "2": "Almost every day",
-        "3": "At least once a week",
-        "4": "At least once in the past month",
-        "5": "Never"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Every day",
         "2": "At least once a week",
@@ -8353,16 +7033,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8375,19 +7045,11 @@
   },
   "ECV_21": {
     "harmonized_categories": [
-      "E-cigarette / vaping device - with nicotine",
-      "No",
-      "Y es"
+      "E-cigarette / vaping device - with nicotine"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "E-cigarette / vaping device - with nicotine"
       },
@@ -8396,14 +7058,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8423,10 +7077,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -8446,10 +7096,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -8469,10 +7115,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -8486,18 +7128,11 @@
   "ECV_30": {
     "harmonized_categories": [
       "Cigarette",
-      "E-cigarette / vaping device",
       "E-cigarette or vaping device"
     ],
     "mappings": {
-      "2021": {
-        "1": "E-cigarette / vaping device",
-        "2": "Cigarette"
-      },
-      "2022": {
-        "1": "E-cigarette or vaping device",
-        "2": "Cigarette"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "E-cigarette or vaping device",
         "2": "Cigarette"
@@ -8508,16 +7143,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8601,10 +7226,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -8619,10 +7241,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -8640,10 +7258,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -8658,11 +7273,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -8682,23 +7292,13 @@
       "2 to 3 times a month",
       "2 to 3 times a week",
       "4 to 5 times a week",
-      "4 to 6 times a week",
       "Daily or almost daily",
-      "Every day",
       "Less than once a month",
       "Once a month",
       "Once a week"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than once a month",
-        "02": "Once a month",
-        "03": "2 to 3 times a month",
-        "04": "Once a week",
-        "05": "2 to 3 times a week",
-        "06": "4 to 6 times a week",
-        "07": "Every day"
-      },
+      "2021": {},
       "2022": {
         "01": "Less than once a month",
         "02": "Once a month",
@@ -8728,12 +7328,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -8758,14 +7352,7 @@
       "Once a week"
     ],
     "mappings": {
-      "2021": {
-        "01": "Never",
-        "02": "Less than once a month",
-        "03": "Once a month",
-        "04": "2 to 3 times a month",
-        "05": "Once a week",
-        "06": "More than once a week"
-      },
+      "2021": {},
       "2022": {
         "01": "Never",
         "02": "Less than once a month",
@@ -8792,12 +7379,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -8819,16 +7400,8 @@
       "Regular drinker"
     ],
     "mappings": {
-      "2021": {
-        "1": "Regular drinker",
-        "2": "Occasional drinker",
-        "3": "Did not drink in the last 12 months"
-      },
-      "2022": {
-        "1": "Regular drinker",
-        "2": "Occasional drinker",
-        "3": "Did not drink in the last 12 months"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Regular drinker",
         "2": "Occasional drinker",
@@ -8841,12 +7414,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "9": "Not stated"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
       "2023": {
         "9": "Not stated"
       },
@@ -8861,12 +7428,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es"
       },
@@ -8882,14 +7445,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -8900,15 +7457,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9481,18 +8029,12 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "000": "Has not had a drink in past week"
-      },
+      "2023": {},
       "2024": {
         "000": "Has not had a drink in past week"
       }
     },
     "missing_codes": {
-      "2023": {
-        "996": "Valid skip",
-        "999": "Not stated"
-      },
       "2024": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -9508,10 +8050,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2023": {
-        "996": "Valid skip",
-        "999": "Not stated"
-      },
       "2024": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -9527,10 +8065,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9559,16 +8093,10 @@
   "CAN_05": {
     "harmonized_categories": [
       "No",
-      "Y es",
-      "Y es, just once",
-      "Y es, more than once"
+      "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es, just once",
-        "2": "Y es, more than once",
-        "3": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9583,11 +8111,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -9602,17 +8125,10 @@
   "CAN_05A": {
     "harmonized_categories": [
       "Just once",
-      "More than once",
-      "No",
-      "Y es, just once",
-      "Y es, more than once"
+      "More than once"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es, just once",
-        "2": "Y es, more than once",
-        "3": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Just once",
         "2": "More than once"
@@ -9627,11 +8143,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9655,12 +8166,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -9681,10 +8186,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9699,10 +8201,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -9723,13 +8221,7 @@
       "Once a week"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than once a month",
-        "2": "1 to 3 times a month",
-        "3": "Once a week",
-        "4": "More than once a week",
-        "5": "Daily or almost daily"
-      },
+      "2021": {},
       "2022": {
         "1": "Less than once a month",
         "2": "1 to 3 times a month",
@@ -9753,12 +8245,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9775,20 +8261,11 @@
   },
   "CAN_15A": {
     "harmonized_categories": [
-      "Consumed in food or drink",
       "No",
-      "Other - Specify",
-      "Smoked",
-      "Vaporized",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Smoked",
-        "2": "Vaporized",
-        "3": "Consumed in food or drink",
-        "4": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9803,11 +8280,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9824,16 +8296,11 @@
   },
   "CAN_15B": {
     "harmonized_categories": [
-      "Both medical and non-medical purposes",
       "No",
-      "Non-medical purposes only",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Non-medical purposes only",
-        "3": "Both medical and non-medical purposes"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9848,12 +8315,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9870,20 +8331,11 @@
   },
   "CAN_15C": {
     "harmonized_categories": [
-      "Consumed in food or drink",
       "No",
-      "Other - Specify",
-      "Smoked",
-      "Vaporized",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Smoked",
-        "2": "Vaporized",
-        "3": "Consumed in food or drink",
-        "4": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9898,11 +8350,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9919,20 +8366,11 @@
   },
   "CAN_15D": {
     "harmonized_categories": [
-      "Consumed in food or drink",
       "No",
-      "Other - Specify",
-      "Smoked",
-      "Vaporized",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Smoked",
-        "2": "Vaporized",
-        "3": "Consumed in food or drink",
-        "4": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9947,11 +8385,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -9968,20 +8401,11 @@
   },
   "CAN_15E": {
     "harmonized_categories": [
-      "Consumed in food or drink",
       "No",
-      "Other - Specify",
-      "Smoked",
-      "Vaporized",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Smoked",
-        "2": "Vaporized",
-        "3": "Consumed in food or drink",
-        "4": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -9996,11 +8420,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10036,12 +8455,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10077,12 +8490,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10118,12 +8525,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10141,20 +8542,13 @@
   "CAN_20": {
     "harmonized_categories": [
       "Absorbed",
-      "Consumed in food or drink",
-      "Other - Specify",
       "Other method",
       "Smoked",
       "Swallowed",
       "Vaporized"
     ],
     "mappings": {
-      "2021": {
-        "1": "Smoked",
-        "2": "Vaporized",
-        "3": "Consumed in food or drink",
-        "4": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "1": "Smoked",
         "2": "Vaporized",
@@ -10178,11 +8572,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10203,10 +8592,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10221,12 +8607,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10243,22 +8623,11 @@
   },
   "CAN_25B": {
     "harmonized_categories": [
-      "1 to 3 times a month",
-      "Daily or almost daily",
-      "Less than once a month",
-      "More than once a week",
       "No",
-      "Once a week",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than once a month",
-        "2": "1 to 3 times a month",
-        "3": "Once a week",
-        "4": "More than once a week",
-        "5": "Daily or almost daily"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10273,12 +8642,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10295,22 +8658,11 @@
   },
   "CAN_25C": {
     "harmonized_categories": [
-      "1 to 3 times a month",
-      "Daily or almost daily",
-      "Less than once a month",
-      "More than once a week",
       "No",
-      "Once a week",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Less than once a month",
-        "2": "1 to 3 times a month",
-        "3": "Once a week",
-        "4": "More than once a week",
-        "5": "Daily or almost daily"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10325,12 +8677,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10351,10 +8697,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10369,12 +8712,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10391,16 +8728,11 @@
   },
   "CAN_25E": {
     "harmonized_categories": [
-      "Both medical and non-medical purposes",
       "No",
-      "Non-medical purposes only",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Non-medical purposes only",
-        "3": "Both medical and non-medical purposes"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10415,12 +8747,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10441,14 +8767,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -10459,16 +8779,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10481,16 +8791,11 @@
   },
   "CAN_25G": {
     "harmonized_categories": [
-      "Both medical and non-medical purposes",
       "No",
-      "Non-medical purposes only",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Non-medical purposes only",
-        "3": "Both medical and non-medical purposes"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10505,12 +8810,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10531,10 +8830,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10549,12 +8845,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10575,10 +8865,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10593,12 +8880,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10620,10 +8901,7 @@
       "Non-medical purposes only"
     ],
     "mappings": {
-      "2021": {
-        "1": "Non-medical purposes only",
-        "3": "Both medical and non-medical purposes"
-      },
+      "2021": {},
       "2022": {
         "1": "Non-medical purposes only",
         "2": "Medical purposes only",
@@ -10641,12 +8919,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10667,10 +8939,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10685,12 +8954,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10711,10 +8974,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10729,12 +8989,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10755,14 +9009,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -10773,16 +9021,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10799,14 +9037,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -10817,16 +9049,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10843,10 +9065,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -10861,12 +9080,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10887,14 +9100,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -10905,16 +9112,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10931,14 +9128,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -10949,16 +9140,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -10975,14 +9156,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -10993,16 +9168,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -11019,14 +9184,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -11037,16 +9196,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -11063,14 +9212,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -11081,16 +9224,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -11107,10 +9240,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -11125,12 +9255,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -11148,7 +9272,6 @@
   "CAN_45": {
     "harmonized_categories": [
       "1 day",
-      "1 or 2 day(s) per week",
       "1 or 2 days per week",
       "2 or 3 days",
       "3 or 4 days per week",
@@ -11157,15 +9280,7 @@
       "Never"
     ],
     "mappings": {
-      "2021": {
-        "01": "Never",
-        "02": "1 day",
-        "03": "2 or 3 days",
-        "04": "1 or 2 day(s) per week",
-        "05": "3 or 4 days per week",
-        "06": "5 or 6 days per week",
-        "07": "Daily"
-      },
+      "2021": {},
       "2022": {
         "01": "Never",
         "02": "1 day",
@@ -11195,12 +9310,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -11224,12 +9333,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2022": {
         "996": "Valid skip",
         "999": "Not stated"
@@ -11506,12 +9609,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "0": "No",
@@ -11525,14 +9624,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -11540,16 +9633,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11565,14 +9648,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -11580,15 +9657,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11631,12 +9699,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -11666,20 +9728,7 @@
       "September"
     ],
     "mappings": {
-      "2021": {
-        "01": "January",
-        "02": "February",
-        "03": "March",
-        "04": "April",
-        "05": "May",
-        "06": "June",
-        "07": "July",
-        "08": "August",
-        "09": "September",
-        "10": "October",
-        "11": "November",
-        "12": "December"
-      },
+      "2021": {},
       "2022": {
         "01": "January",
         "02": "February",
@@ -11711,12 +9760,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -11745,14 +9788,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -11760,15 +9797,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "3": "Don't know",
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11785,14 +9813,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -11800,15 +9822,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "3": "Don't know",
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11825,14 +9838,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -11840,16 +9847,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
-      "2022": {
-        "3": "Don't know",
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11869,16 +9866,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
-      "2022": {
-        "996": "Valid skip",
-        "999": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -11894,14 +9881,8 @@
       "Pounds"
     ],
     "mappings": {
-      "2021": {
-        "1": "Pounds",
-        "2": "Kilograms"
-      },
-      "2022": {
-        "1": "Pounds",
-        "2": "Kilograms"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Pounds",
@@ -11909,14 +9890,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11935,16 +9908,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
-      "2022": {
-        "996": "Valid skip",
-        "999": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -11960,14 +9923,8 @@
       "Pounds"
     ],
     "mappings": {
-      "2021": {
-        "1": "Pounds",
-        "2": "Kilograms"
-      },
-      "2022": {
-        "1": "Pounds",
-        "2": "Kilograms"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Pounds",
@@ -11975,14 +9932,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -11994,21 +9943,12 @@
   },
   "MEX_90": {
     "harmonized_categories": [
-      "A few times a month",
       "Every day or almost every day",
-      "Less than once a month",
       "Never",
-      "Occasionally",
-      "Once or twice a week"
+      "Occasionally"
     ],
     "mappings": {
-      "2021": {
-        "1": "Every day or almost every day",
-        "2": "Once or twice a week",
-        "3": "A few times a month",
-        "4": "Less than once a month",
-        "5": "Never"
-      },
+      "2021": {},
       "2022": {
         "1": "Every day or almost every day",
         "2": "Occasionally",
@@ -12022,11 +9962,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -12046,14 +9981,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -12061,14 +9990,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -12167,24 +10088,14 @@
     }
   },
   "MEX_115A": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
+    "harmonized_categories": [],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -12237,31 +10148,15 @@
   },
   "MEX_120": {
     "harmonized_categories": [
-      "Baby was ready for solid foods",
-      "Child weaned him / herself",
       "Child weaned themselves",
       "Difficulty with breastfeeding",
       "Medical condition",
-      "Medical condition - baby",
-      "Medical condition - mother",
       "Not enough breast milk",
       "Other",
-      "Other - Specify",
-      "Planned to stop at this time",
-      "Returned to work / school"
+      "Planned to stop at this time"
     ],
     "mappings": {
-      "2021": {
-        "01": "Not enough breast milk",
-        "02": "Baby was ready for solid foods",
-        "04": "Difficulty with breastfeeding",
-        "05": "Medical condition - mother",
-        "06": "Medical condition - baby",
-        "07": "Planned to stop at this time",
-        "08": "Child weaned him / herself",
-        "09": "Returned to work / school",
-        "10": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "01": "Not enough breast milk",
         "02": "Child weaned themselves",
@@ -12281,10 +10176,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -12311,11 +10202,7 @@
         "1": "Y es",
         "2": "No"
       },
-      "2022": {
-        "1": "Every day or almost every day",
-        "2": "Occasionally",
-        "3": "Never"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Every day or almost every day",
@@ -12325,10 +10212,6 @@
     },
     "missing_codes": {
       "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
         "6": "Valid skip",
         "9": "Not stated"
       },
@@ -12348,10 +10231,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -12359,10 +10239,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -12381,10 +10257,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip"
       },
@@ -12403,12 +10275,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Days",
-        "2": "Weeks",
-        "3": "Months",
-        "4": "Y ears"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Days",
@@ -12418,10 +10285,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -12433,21 +10296,12 @@
   },
   "MEX_170": {
     "harmonized_categories": [
-      "Fruits or vegetables",
-      "Infant cereals",
-      "Meat and meat alternatives",
       "No",
-      "Other",
       "Y es"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Infant cereals",
-        "2": "Fruits or vegetables",
-        "3": "Meat and meat alternatives",
-        "4": "Other"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -12455,10 +10309,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -12477,10 +10327,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip"
       },
@@ -12499,12 +10345,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Days",
-        "2": "Weeks",
-        "3": "Months",
-        "4": "Y ears"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Days",
@@ -12514,10 +10355,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -12536,12 +10373,7 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Infant cereals",
-        "2": "Fruits or vegetables",
-        "3": "Meat and meat alternatives",
-        "4": "Other"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Infant cereals",
@@ -12551,10 +10383,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -12566,42 +10394,17 @@
   },
   "MEX_195": {
     "harmonized_categories": [
-      "Advice from health professional / family",
       "Advice from health professional or family",
       "Baby was ready",
       "Difficulty with breastfeeding",
-      "Formula equally healthy for baby",
-      "Fruits or vegetables",
-      "Infant cereals",
-      "Meat and meat alternatives",
-      "Medical condition - baby",
-      "Medical condition - mother",
       "Medical conditions",
       "Not enough breast milk",
       "Other",
-      "Other - Specify",
-      "Returned to work / school",
-      "Returned to work or school",
-      "[Baby was ready for solid foods]"
+      "Returned to work or school"
     ],
     "mappings": {
-      "2021": {
-        "01": "Not enough breast milk",
-        "02": "[Baby was ready for solid foods]",
-        "04": "Difficulty with breastfeeding",
-        "05": "Medical condition - mother",
-        "06": "Medical condition - baby",
-        "07": "Advice from health professional / family",
-        "08": "Returned to work / school",
-        "09": "Formula equally healthy for baby",
-        "10": "Other - Specify"
-      },
-      "2022": {
-        "1": "Infant cereals",
-        "2": "Fruits or vegetables",
-        "3": "Meat and meat alternatives",
-        "4": "Other"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "01": "Not enough breast milk",
@@ -12614,16 +10417,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2023": {
         "96": "Valid skip"
       },
@@ -12657,9 +10450,6 @@
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip"
       },
       "2024": {
         "6": "Valid skip",
@@ -12720,9 +10510,6 @@
         "96": "Valid skip",
         "99": "Not stated"
       },
-      "2023": {
-        "96": "Valid skip"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -12752,15 +10539,9 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -12772,34 +10553,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -12860,37 +10622,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -12903,37 +10643,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -12963,51 +10681,19 @@
   },
   "PAP_015E": {
     "harmonized_categories": [
-      "Don’t have a regular health care provider",
-      "Family doctor or general practitioner",
-      "Medical specialist",
       "No",
-      "Nurse practitioner",
-      "Other",
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Family doctor or general practitioner",
-        "2": "Medical specialist",
-        "3": "Nurse practitioner",
-        "4": "Other",
-        "5": "Don’t have a regular health care provider"
-      },
-      "2023": {
-        "1": "Family doctor or general practitioner",
-        "2": "Medical specialist",
-        "3": "Nurse practitioner",
-        "4": "Other",
-        "5": "Don’t have a regular health care provider"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -13100,31 +10786,14 @@
   },
   "PAP_020": {
     "harmonized_categories": [
-      "2 or 3 times a month",
-      "3 or 4 times a week",
-      "3 to 11 times a year",
-      "About once a month",
-      "About once or twice a week",
-      "As needed, or following surgery",
-      "Daily or almost daily",
       "Every 3 years",
       "It was the first time",
       "Less often than every 3 years",
       "More than once a year",
-      "No fixed frequency",
-      "Once or twice"
+      "No fixed frequency"
     ],
     "mappings": {
-      "2021": {
-        "01": "Once or twice",
-        "02": "3 to 11 times a year",
-        "03": "About once a month",
-        "04": "2 or 3 times a month",
-        "05": "About once or twice a week",
-        "06": "3 or 4 times a week",
-        "07": "Daily or almost daily",
-        "08": "As needed, or following surgery"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -13136,11 +10805,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -13153,34 +10817,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "3": "Don't know",
         "6": "Valid skip",
@@ -13193,15 +10838,9 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -13213,34 +10852,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -13592,26 +11212,15 @@
   "MAM_025": {
     "harmonized_categories": [
       "Every 3 years",
-      "Every day",
       "It was the first time",
       "Less often than every 3 years",
-      "Less than 1X / day, but at least 1X / week",
       "More than once a year",
-      "No fixed frequency",
-      "Not at all"
+      "No fixed frequency"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Every day",
-        "2": "Less than 1X / day, but at least 1X / week",
-        "4": "Not at all"
-      },
-      "2023": {
-        "1": "Every day",
-        "2": "Less than 1X / day, but at least 1X / week",
-        "4": "Not at all"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "01": "It was the first time",
         "02": "More than once a year",
@@ -13621,14 +11230,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -13640,15 +11241,9 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -13660,34 +11255,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
-      "2023": {
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -13770,28 +11346,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -13804,10 +11366,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {},
       "2023": {},
       "2024": {
@@ -13816,12 +11375,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -13919,28 +11472,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -13949,42 +11488,16 @@
   },
   "CCT_020": {
     "harmonized_categories": [
-      "2 or 3 times a month",
-      "3 or 4 times a week",
-      "3 to 11 times a year",
-      "About once a month",
-      "About once or twice a week",
-      "Always",
-      "As needed, or following surgery",
-      "Daily or almost daily",
       "Every 2 years",
       "Every year",
       "It was the first time",
       "Less than every 2 years",
       "More than once a year",
-      "Most of the time",
-      "Never",
-      "No fixed frequency",
-      "Once or twice",
-      "Rarely"
+      "No fixed frequency"
     ],
     "mappings": {
-      "2021": {
-        "01": "Once or twice",
-        "02": "3 to 11 times a year",
-        "03": "About once a month",
-        "04": "2 or 3 times a month",
-        "05": "About once or twice a week",
-        "06": "3 or 4 times a week",
-        "07": "Daily or almost daily",
-        "08": "As needed, or following surgery"
-      },
-      "2022": {
-        "1": "Always",
-        "2": "Most of the time",
-        "3": "Rarely",
-        "4": "Never"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "01": "It was the first time",
@@ -13996,18 +11509,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -14321,28 +11822,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -14356,28 +11843,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -14492,26 +11965,15 @@
   "CCT_050": {
     "harmonized_categories": [
       "Every 5 years",
-      "Every day",
       "It was the first time",
-      "Less than 1X / day, but at least 1X / week",
       "Less than once every 5 years",
       "More than once every 5 years",
-      "No fixed frequency",
-      "Not at all"
+      "No fixed frequency"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Every day",
-        "2": "Less than 1X / day, but at least 1X / week",
-        "4": "Not at all"
-      },
-      "2023": {
-        "1": "Every day",
-        "2": "Less than 1X / day, but at least 1X / week",
-        "4": "Not at all"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "It was the first time",
         "2": "More than once every 5 years",
@@ -14521,14 +11983,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -14611,28 +12065,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -14645,37 +12085,15 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -14773,28 +12191,14 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es",
         "2": "No"
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -14876,9 +12280,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -15249,15 +12651,9 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -15293,12 +12689,8 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -15323,29 +12715,12 @@
       "6",
       "7",
       "8",
-      "9",
-      "Fives doses or more",
-      "Four doses",
-      "Four doses or more",
-      "One dose",
-      "Three doses",
-      "Two doses"
+      "9"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "One dose",
-        "2": "Two doses",
-        "3": "Three doses",
-        "4": "Four doses or more"
-      },
-      "2023": {
-        "1": "One dose",
-        "2": "Two doses",
-        "3": "Three doses",
-        "4": "Four doses",
-        "5": "Fives doses or more"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "00": "0",
         "01": "1",
@@ -15368,45 +12743,18 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "99": "Not stated"
       }
     }
   },
   "COVV_010": {
-    "harmonized_categories": [
-      "One dose",
-      "Two doses"
-    ],
+    "harmonized_categories": [],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "One dose",
-        "2": "Two doses"
-      },
-      "2023": {
-        "1": "One dose",
-        "2": "Two doses"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {}
-    },
-    "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      }
     }
   },
   "COVV_015": {
@@ -15420,24 +12768,14 @@
       "June",
       "March",
       "May",
-      "No",
       "November",
       "October",
-      "One dose",
-      "September",
-      "Two doses",
-      "Y es"
+      "September"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2023": {
-        "1": "One dose",
-        "2": "Two doses"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "01": "January",
         "02": "February",
@@ -15454,14 +12792,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -15470,27 +12800,15 @@
   },
   "COVV_020": {
     "harmonized_categories": [
-      "I have already had COVID-19",
-      "Other reason",
       "Somewhat likely",
       "Somewhat unlikely",
-      "The vaccine is not recommended for me",
       "Very likely",
       "Very unlikely"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Very likely",
-        "2": "Somewhat likely",
-        "3": "Somewhat unlikely",
-        "4": "Very unlikely"
-      },
-      "2023": {
-        "03": "The vaccine is not recommended for me",
-        "05": "I have already had COVID-19",
-        "06": "Other reason"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Very likely",
         "2": "Somewhat likely",
@@ -15499,14 +12817,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2023": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2024": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -15519,12 +12829,8 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -15603,20 +12909,7 @@
     "mappings": {
       "2021": {},
       "2022": {},
-      "2023": {
-        "01": "January",
-        "02": "February",
-        "03": "March",
-        "04": "April",
-        "05": "May",
-        "06": "June",
-        "07": "July",
-        "08": "August",
-        "09": "September",
-        "10": "October",
-        "11": "November",
-        "12": "December"
-      },
+      "2023": {},
       "2024": {
         "01": "January",
         "02": "February",
@@ -15633,10 +12926,6 @@
       }
     },
     "missing_codes": {
-      "2023": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -15649,12 +12938,8 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -15795,12 +13080,8 @@
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es"
-      },
-      "2023": {
-        "1": "Y es"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "1": "Y es"
       }
@@ -15854,12 +13135,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "0": "No",
@@ -16410,9 +13687,6 @@
       }
     },
     "missing_codes": {
-      "2023": {
-        "96": "Valid skip"
-      },
       "2024": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -16425,12 +13699,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {},
       "2024": {
         "0": "No",
@@ -16440,25 +13710,12 @@
   },
   "CMH_05": {
     "harmonized_categories": [
-      "1 year to less than 2 years ago",
-      "2 years to less than 3 years ago",
-      "3 years to less than 4 years ago",
-      "4 years to less than 5 years ago",
-      "5 or more years ago",
-      "Less than a year ago",
       "No",
       "Y es"
     ],
     "mappings": {
       "2021": {},
-      "2022": {
-        "01": "Less than a year ago",
-        "02": "1 year to less than 2 years ago",
-        "03": "2 years to less than 3 years ago",
-        "04": "3 years to less than 4 years ago",
-        "05": "4 years to less than 5 years ago",
-        "06": "5 or more years ago"
-      },
+      "2022": {},
       "2023": {},
       "2024": {
         "1": "Y es",
@@ -16466,10 +13723,6 @@
       }
     },
     "missing_codes": {
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "6": "Valid skip"
       },
@@ -16506,11 +13759,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -16529,11 +13777,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -16552,15 +13795,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -16579,11 +13813,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -16594,28 +13823,14 @@
     }
   },
   "CMH_15F": {
-    "harmonized_categories": [
-      "No",
-      "Y es"
-    ],
+    "harmonized_categories": [],
     "mappings": {
       "2021": {},
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2022": {},
       "2023": {},
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "997": "Don't know",
-        "998": "Refusal",
-        "999": "Not stated"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
       "2023": {
         "996": "Valid skip"
       },
@@ -16631,12 +13846,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
-      "2022": {
-        "1": "Y es"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es"
       },
@@ -17080,30 +14291,20 @@
   },
   "DEPDVPHQ": {
     "harmonized_categories": [
-      "(PHQ-9)00 -",
-      "Partial",
-      "Y es"
+      "(PHQ-9)00 -"
     ],
     "mappings": {
       "2021": {
         "27": "(PHQ-9)00 -"
       },
-      "2022": {
-        "1": "Y es",
-        "3": "Partial"
-      },
-      "2023": {
-        "27": "(PHQ-9)00 -"
-      },
+      "2022": {},
+      "2023": {},
       "2024": {
         "27": "(PHQ-9)00 -"
       }
     },
     "missing_codes": {
       "2021": {
-        "99": "Not stated"
-      },
-      "2023": {
         "99": "Not stated"
       },
       "2024": {
@@ -17131,14 +14332,7 @@
         "5": "Severe depression"
       },
       "2022": {},
-      "2023": {
-        "0": "No depression",
-        "1": "Minimal depression",
-        "2": "Mild depression",
-        "3": "Moderate depression",
-        "4": "Moderately severe depression",
-        "5": "Severe depression"
-      },
+      "2023": {},
       "2024": {
         "0": "No depression",
         "1": "Minimal depression",
@@ -17150,9 +14344,6 @@
     },
     "missing_codes": {
       "2021": {
-        "9": "Not stated"
-      },
-      "2023": {
         "9": "Not stated"
       },
       "2024": {
@@ -17170,9 +14361,7 @@
       "2021": {
         "1": "Y es"
       },
-      "2022": {
-        "1": "Y es"
-      },
+      "2022": {},
       "2023": {
         "1": "Y es"
       },
@@ -17402,9 +14591,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17423,10 +14610,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No",
@@ -17444,12 +14628,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17470,10 +14648,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -17488,11 +14663,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17515,28 +14685,16 @@
       "Labour dispute (strike or lockout)",
       "Maternity or parental leave",
       "Other",
-      "Other - Specify",
       "Other personal or family responsibilities",
       "Own illness or disability",
       "Seasonal business",
-      "Seasonal business (Excluding employees)",
       "Seasonal layoff",
-      "Seasonal layoff (Employees only)",
       "Self-employed, no work available",
       "Vacation",
       "Work schedule"
     ],
     "mappings": {
-      "2021": {
-        "01": "Own illness or disability",
-        "02": "Caring for own children",
-        "04": "Maternity or parental leave",
-        "05": "Other personal or family responsibilities",
-        "06": "Vacation",
-        "09": "Seasonal layoff (Employees only)",
-        "13": "Seasonal business (Excluding employees)",
-        "14": "Other - Specify"
-      },
+      "2021": {},
       "2022": {
         "01": "Vacation",
         "02": "Own illness or disability",
@@ -17584,10 +14742,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -17607,9 +14761,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17628,11 +14780,7 @@
       "Working in a family business without pay"
     ],
     "mappings": {
-      "2021": {
-        "1": "Employee",
-        "2": "Self-employed",
-        "3": "Working in a family business without pay"
-      },
+      "2021": {},
       "2022": {
         "1": "Employee",
         "2": "Self-employed",
@@ -17650,12 +14798,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17675,9 +14817,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17694,9 +14834,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17704,12 +14842,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17721,9 +14853,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17731,12 +14861,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17748,9 +14872,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17758,12 +14880,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17784,9 +14900,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17803,9 +14917,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17815,12 +14927,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17836,9 +14942,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17848,12 +14952,6 @@
       "2024": {}
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17878,9 +14976,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17906,9 +15002,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -17926,10 +15020,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -17944,12 +15035,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -17971,13 +15056,6 @@
       "2022": {},
       "2023": {},
       "2024": {}
-    },
-    "missing_codes": {
-      "2021": {
-        "996": "Valid skip",
-        "997": "Don't know",
-        "999": "Not stated"
-      }
     }
   },
   "LBFDVHPW": {
@@ -18275,9 +15353,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -18412,9 +15488,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -18475,21 +15549,7 @@
       "Yukon"
     ],
     "mappings": {
-      "2021": {
-        "10": "Newfoundland and Labrador",
-        "11": "Prince Edward Island",
-        "12": "Nova Scotia",
-        "13": "New Brunswick",
-        "24": "Quebec",
-        "35": "Ontario",
-        "46": "Manitoba",
-        "47": "Saskatchewan",
-        "48": "Alberta",
-        "59": "British Columbia",
-        "60": "Yukon",
-        "61": "Northwest Territories",
-        "62": "Nunavut"
-      },
+      "2021": {},
       "2022": {
         "10": "Newfoundland and Labrador",
         "11": "Prince Edward Island",
@@ -18537,12 +15597,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
       "2022": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -18581,10 +15635,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -18599,12 +15650,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -18902,19 +15947,11 @@
   },
   "SDCDVABT": {
     "harmonized_categories": [
-      "No",
-      "Non-Aboriginal identity",
-      "Non-Indigenous identity",
-      "Y es"
+      "Non-Indigenous identity"
     ],
     "mappings": {
-      "2021": {
-        "2": "Non-Aboriginal identity"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "2": "Non-Indigenous identity"
       },
@@ -18923,13 +15960,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
       "2023": {
         "9": "Not stated"
       },
@@ -19248,9 +16278,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -19300,10 +16328,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19318,12 +16343,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -19373,14 +16392,8 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
-      "2022": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "1": "Y es",
         "2": "No"
@@ -19391,15 +16404,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
-      "2022": {
-        "9": "Not stated"
-      },
       "2023": {
         "9": "Not stated"
       },
@@ -19413,9 +16417,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -19433,10 +16435,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19451,12 +16450,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19477,10 +16470,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19495,12 +16485,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19521,10 +16505,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19539,12 +16520,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19565,10 +16540,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19583,12 +16555,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19609,10 +16575,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19627,12 +16590,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19653,10 +16610,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19671,12 +16625,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19697,10 +16645,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19715,12 +16660,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19741,10 +16680,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19759,12 +16695,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19785,10 +16715,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19803,12 +16730,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19829,10 +16750,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19847,12 +16765,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -19873,10 +16785,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -19891,12 +16800,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20004,9 +16907,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -20026,12 +16927,7 @@
       "Neither English nor French"
     ],
     "mappings": {
-      "2021": {
-        "1": "English only",
-        "2": "French only",
-        "3": "Both English and French",
-        "4": "Neither English nor French"
-      },
+      "2021": {},
       "2022": {
         "1": "English only",
         "2": "French only",
@@ -20052,11 +16948,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -20265,9 +17156,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es"
       },
@@ -20282,18 +17171,12 @@
   "SOR_01": {
     "harmonized_categories": [
       "Bisexual",
-      "Bisexual or pansexual",
-      "Gay or lesbian",
       "Heterosexual",
       "Lesbian or gay",
       "Or please specify"
     ],
     "mappings": {
-      "2021": {
-        "1": "Heterosexual",
-        "2": "Gay or lesbian",
-        "3": "Bisexual or pansexual"
-      },
+      "2021": {},
       "2022": {
         "1": "Heterosexual",
         "2": "Lesbian or gay",
@@ -20314,12 +17197,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20521,10 +17398,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -20539,11 +17413,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20562,10 +17431,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -20580,11 +17446,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20603,10 +17464,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -20621,11 +17479,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20641,16 +17494,11 @@
   "HMC_010A": {
     "harmonized_categories": [
       "Another member of the household",
-      "No",
-      "Y es",
       "Y ou",
       "Y ou and another member of the household"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y ou",
         "2": "Another member of the household",
@@ -20668,11 +17516,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20690,16 +17533,11 @@
   "HMC_010B": {
     "harmonized_categories": [
       "Another member of the household",
-      "No",
-      "Y es",
       "Y ou",
       "Y ou and another member of the household"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y ou",
         "2": "Another member of the household",
@@ -20717,11 +17555,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20739,16 +17572,11 @@
   "HMC_010C": {
     "harmonized_categories": [
       "Another member of the household",
-      "No",
-      "Y es",
       "Y ou",
       "Y ou and another member of the household"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y ou",
         "2": "Another member of the household",
@@ -20766,11 +17594,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20788,16 +17611,11 @@
   "HMC_010D": {
     "harmonized_categories": [
       "Another member of the household",
-      "No",
-      "Y es",
       "Y ou",
       "Y ou and another member of the household"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y ou",
         "2": "Another member of the household",
@@ -20815,11 +17633,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20837,16 +17650,11 @@
   "HMC_010E": {
     "harmonized_categories": [
       "Another member of the household",
-      "No",
-      "Y es",
       "Y ou",
       "Y ou and another member of the household"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y ou",
         "2": "Another member of the household"
@@ -20862,11 +17670,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20884,16 +17687,11 @@
   "HMC_010F": {
     "harmonized_categories": [
       "Another member of the household",
-      "No",
-      "Y es",
       "Y ou",
       "Y ou and another member of the household"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y ou",
         "2": "Another member of the household",
@@ -20911,12 +17709,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -20941,22 +17733,8 @@
       "More than 3 years"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
-      "2022": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "Less than 1 month",
         "02": "1 month to less than 3 months",
@@ -20975,15 +17753,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21004,22 +17773,8 @@
       "More than 3 years"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
-      "2022": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "Less than 1 month",
         "02": "1 month to less than 3 months",
@@ -21038,15 +17793,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21067,22 +17813,8 @@
       "More than 3 years"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
-      "2022": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "Less than 1 month",
         "02": "1 month to less than 3 months",
@@ -21101,15 +17833,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21130,22 +17853,8 @@
       "More than 3 years"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
-      "2022": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "Less than 1 month",
         "02": "1 month to less than 3 months",
@@ -21164,15 +17873,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21193,22 +17893,8 @@
       "More than 3 years"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
-      "2022": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "Less than 1 month",
         "02": "1 month to less than 3 months",
@@ -21227,14 +17913,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21255,22 +17933,8 @@
       "More than 3 years"
     ],
     "mappings": {
-      "2021": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
-      "2022": {
-        "01": "Less than 1 month",
-        "02": "1 month to less than 3 months",
-        "03": "3 months to less than 6 months",
-        "04": "6 months to less than 1 year",
-        "05": "1 year to 3 years",
-        "06": "More than 3 years"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "Less than 1 month",
         "02": "1 month to less than 3 months",
@@ -21289,15 +17953,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21314,33 +17969,14 @@
       "$1 to less than $50",
       "$1,000 and more",
       "$100 to less than $200",
-      "$1000 and more",
       "$200 to less than $300",
       "$300 to less than $400",
       "$400 to less than $1,000",
-      "$400 to less than $1000",
       "$50 to less than $100"
     ],
     "mappings": {
-      "2021": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "07": "$400 to less than $1000",
-        "08": "$1000 and more"
-      },
-      "2022": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1,000",
-        "08": "$1,000 and more"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "$0",
         "02": "$1 to less than $50",
@@ -21363,16 +17999,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21389,34 +18015,14 @@
       "$1 to less than $50",
       "$1,000 and more",
       "$100 to less than $200",
-      "$1000 and more",
       "$200 to less than $300",
       "$300 to less than $400",
       "$400 to less than $1,000",
-      "$400 to less than $1000",
       "$50 to less than $100"
     ],
     "mappings": {
-      "2021": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1000",
-        "08": "$1000 and more"
-      },
-      "2022": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1,000",
-        "08": "$1,000 and more"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "$0",
         "02": "$1 to less than $50",
@@ -21439,15 +18045,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21464,34 +18061,14 @@
       "$1 to less than $50",
       "$1,000 and more",
       "$100 to less than $200",
-      "$1000 and more",
       "$200 to less than $300",
       "$300 to less than $400",
       "$400 to less than $1,000",
-      "$400 to less than $1000",
       "$50 to less than $100"
     ],
     "mappings": {
-      "2021": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1000",
-        "08": "$1000 and more"
-      },
-      "2022": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1,000",
-        "08": "$1,000 and more"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "$0",
         "02": "$1 to less than $50",
@@ -21514,15 +18091,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21539,34 +18107,14 @@
       "$1 to less than $50",
       "$1,000 and more",
       "$100 to less than $200",
-      "$1000 and more",
       "$200 to less than $300",
       "$300 to less than $400",
       "$400 to less than $1,000",
-      "$400 to less than $1000",
       "$50 to less than $100"
     ],
     "mappings": {
-      "2021": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1000",
-        "08": "$1000 and more"
-      },
-      "2022": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1,000",
-        "08": "$1,000 and more"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "$0",
         "02": "$1 to less than $50",
@@ -21589,16 +18137,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "98": "Refusal",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21621,14 +18159,8 @@
       "$50 to less than $100"
     ],
     "mappings": {
-      "2021": {
-        "01": "$0"
-      },
-      "2022": {
-        "01": "$0",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1,000"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "$0",
         "02": "$1 to less than $50",
@@ -21647,14 +18179,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -21671,34 +18195,14 @@
       "$1 to less than $50",
       "$1,000 and more",
       "$100 to less than $200",
-      "$1000 and more",
       "$200 to less than $300",
       "$300 to less than $400",
       "$400 to less than $1,000",
-      "$400 to less than $1000",
       "$50 to less than $100"
     ],
     "mappings": {
-      "2021": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1000",
-        "08": "$1000 and more"
-      },
-      "2022": {
-        "01": "$0",
-        "02": "$1 to less than $50",
-        "03": "$50 to less than $100",
-        "04": "$100 to less than $200",
-        "05": "$200 to less than $300",
-        "06": "$300 to less than $400",
-        "07": "$400 to less than $1,000",
-        "08": "$1,000 and more"
-      },
+      "2021": {},
+      "2022": {},
       "2023": {
         "01": "$0",
         "02": "$1 to less than $50",
@@ -21721,15 +18225,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "96": "Valid skip",
-        "97": "Don't know",
-        "99": "Not stated"
-      },
-      "2022": {
-        "96": "Valid skip",
-        "99": "Not stated"
-      },
       "2023": {
         "96": "Valid skip",
         "99": "Not stated"
@@ -22853,10 +19348,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -22871,11 +19363,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -22896,10 +19383,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -22914,11 +19398,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -23626,10 +20105,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -23644,11 +20120,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -23711,9 +20182,7 @@
       "Received some home care - 12 mo"
     ],
     "mappings": {
-      "2021": {
-        "1": "Received some home care - 12 mo"
-      },
+      "2021": {},
       "2022": {
         "1": "Received some home care - 12 mo"
       },
@@ -23725,10 +20194,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -23809,11 +20274,7 @@
       "Sometimes true"
     ],
     "mappings": {
-      "2021": {
-        "1": "Often true",
-        "2": "Sometimes true",
-        "3": "Never true"
-      },
+      "2021": {},
       "2022": {
         "1": "Often true",
         "2": "Sometimes true",
@@ -23831,11 +20292,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -23854,11 +20310,7 @@
       "Sometimes true"
     ],
     "mappings": {
-      "2021": {
-        "1": "Often true",
-        "2": "Sometimes true",
-        "3": "Never true"
-      },
+      "2021": {},
       "2022": {
         "1": "Often true",
         "2": "Sometimes true",
@@ -23876,11 +20328,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -23899,11 +20346,7 @@
       "Sometimes true"
     ],
     "mappings": {
-      "2021": {
-        "1": "Often true",
-        "2": "Sometimes true",
-        "3": "Never true"
-      },
+      "2021": {},
       "2022": {
         "1": "Often true",
         "2": "Sometimes true",
@@ -23921,11 +20364,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "9": "Not stated"
       },
@@ -23944,11 +20382,7 @@
       "Sometimes true"
     ],
     "mappings": {
-      "2021": {
-        "1": "Often true",
-        "2": "Sometimes true",
-        "3": "Never true"
-      },
+      "2021": {},
       "2022": {
         "1": "Often true",
         "2": "Sometimes true",
@@ -23966,12 +20400,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -23993,11 +20421,7 @@
       "Sometimes true"
     ],
     "mappings": {
-      "2021": {
-        "1": "Often true",
-        "2": "Sometimes true",
-        "3": "Never true"
-      },
+      "2021": {},
       "2022": {
         "1": "Often true",
         "2": "Sometimes true",
@@ -24015,12 +20439,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "8": "Refusal",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24042,11 +20460,7 @@
       "Sometimes true"
     ],
     "mappings": {
-      "2021": {
-        "1": "Often true",
-        "2": "Sometimes true",
-        "3": "Never true"
-      },
+      "2021": {},
       "2022": {
         "1": "Often true",
         "2": "Sometimes true",
@@ -24064,10 +20478,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24088,10 +20498,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24106,11 +20513,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24132,11 +20534,7 @@
       "Some months but not every month"
     ],
     "mappings": {
-      "2021": {
-        "1": "Almost every month",
-        "2": "Some months but not every month",
-        "3": "Only 1 or 2 months"
-      },
+      "2021": {},
       "2022": {
         "1": "Almost every month",
         "2": "Some months but not every month",
@@ -24154,11 +20552,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24179,10 +20572,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24197,11 +20587,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24222,10 +20607,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24240,11 +20622,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24265,10 +20642,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24283,11 +20657,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24308,10 +20677,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24326,10 +20692,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24351,11 +20713,7 @@
       "Some months but not every month"
     ],
     "mappings": {
-      "2021": {
-        "1": "Almost every month",
-        "2": "Some months but not every month",
-        "3": "Only 1 or 2 months"
-      },
+      "2021": {},
       "2022": {
         "1": "Almost every month",
         "2": "Some months but not every month",
@@ -24373,11 +20731,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "7": "Don't know",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24398,10 +20751,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24416,10 +20766,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24440,10 +20786,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24458,10 +20801,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24483,11 +20822,7 @@
       "Some months but not every month"
     ],
     "mappings": {
-      "2021": {
-        "1": "Almost every month",
-        "2": "Some months but not every month",
-        "3": "Only 1 or 2 months"
-      },
+      "2021": {},
       "2022": {
         "1": "Almost every month",
         "2": "Some months but not every month",
@@ -24505,10 +20840,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24529,10 +20860,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24547,10 +20875,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"
@@ -24571,10 +20895,7 @@
       "Y es"
     ],
     "mappings": {
-      "2021": {
-        "1": "Y es",
-        "2": "No"
-      },
+      "2021": {},
       "2022": {
         "1": "Y es",
         "2": "No"
@@ -24589,10 +20910,6 @@
       }
     },
     "missing_codes": {
-      "2021": {
-        "6": "Valid skip",
-        "9": "Not stated"
-      },
       "2022": {
         "6": "Valid skip",
         "9": "Not stated"

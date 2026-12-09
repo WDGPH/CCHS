@@ -5,45 +5,26 @@ import json
 import pandas as pd
 import streamlit as st
 from config.settings import DATA_PATH, AVAILABLE_CYCLES
+from src.data.harmonizer import crosswalk_source_claims
 
 
 def build_harmonization_mapping(crosswalk: dict, cycle: str, available_columns) -> tuple[dict, list]:
     """
     Build a safe rename mapping for one cycle.
 
-    If multiple harmonized variables point at the same source column, prefer the
-    identity mapping (e.g. GEODVHR4 -> GEODVHR4) and otherwise keep the first
-    mapping encountered. This prevents exact-match geography columns from being
-    renamed away by alias entries later in the crosswalk.
+    Preserve explicit identity columns and leave other ambiguous claims
+    unresolved. A rename cannot overwrite a separate source column.
     """
+    available_columns = set(available_columns)
     rename_dict = {}
-    available_vars = []
-    available_column_set = set(available_columns)
-
-    for harmonized_var, cycle_mapping in crosswalk.items():
-        cycle_specific_var = cycle_mapping.get(cycle)
-        if not cycle_specific_var or cycle_specific_var == "Not Available":
+    for source, targets in crosswalk_source_claims(crosswalk, cycle).items():
+        if source not in available_columns:
             continue
-        if cycle_specific_var not in available_column_set:
-            continue
-
-        existing_target = rename_dict.get(cycle_specific_var)
-        if existing_target is None:
-            rename_dict[cycle_specific_var] = harmonized_var
-            available_vars.append(harmonized_var)
-            continue
-
-        if existing_target == cycle_specific_var:
-            continue
-
-        if harmonized_var == cycle_specific_var:
-            rename_dict[cycle_specific_var] = harmonized_var
-            if existing_target in available_vars:
-                available_vars.remove(existing_target)
-            if harmonized_var not in available_vars:
-                available_vars.append(harmonized_var)
-
-    return rename_dict, available_vars
+        if source in targets:
+            rename_dict[source] = source
+        elif len(targets) == 1 and targets[0] not in available_columns:
+            rename_dict[source] = targets[0]
+    return rename_dict, list(rename_dict.values())
 
 
 def restore_geography_aliases(df: pd.DataFrame) -> pd.DataFrame:
@@ -157,6 +138,18 @@ def load_crosswalk() -> dict:
         with open(crosswalk_file, "r", encoding="utf-8") as f:
             return json.load(f)
     return {}
+
+
+@st.cache_data
+def load_crosswalk_overrides() -> dict:
+    path = os.path.join("harmonization", "crosswalk_overrides.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as file:
+        overrides = json.load(file)
+    if not isinstance(overrides, dict) or any(not isinstance(mapping, dict) for mapping in overrides.values()):
+        raise ValueError("Crosswalk overrides must be a JSON object keyed by variable and cycle.")
+    return overrides
 
 
 @st.cache_data

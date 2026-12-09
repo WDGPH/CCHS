@@ -66,3 +66,15 @@ def test_restore_geography_aliases_leaves_existing_column_untouched():
     restored = restore_geography_aliases(df)
 
     assert restored["GEODVHR4"].tolist() == [1]
+
+
+
+def test_build_harmonization_mapping_withholds_competing_renames_in_either_order():
+    for targets in (("FIRST", "SECOND"), ("SECOND", "FIRST")):
+        crosswalk = {target: {"2021": "OLD"} for target in targets}
+        assert build_harmonization_mapping(crosswalk, "2021", ["OLD"]) == ({}, [])
+
+
+def test_build_harmonization_mapping_does_not_overwrite_existing_target():
+    crosswalk = {"TARGET": {"2021": "SOURCE"}}
+    assert build_harmonization_mapping(crosswalk, "2021", ["SOURCE", "TARGET"]) == ({}, [])

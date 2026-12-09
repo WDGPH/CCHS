@@ -1,6 +1,6 @@
 """Data harmonization functions for multi-cycle CCHS analysis."""
 
-import difflib
+from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
@@ -45,11 +45,11 @@ def _normalize_metadata_text(value):
     return " ".join(re.sub(r"[^\w]+", " ", text).split())
 
 
-def _validated_category_mapping(mapping, variable, cycle):
+def _validated_category_mapping(mapping, variable, cycle, *, normalize_text=_normalize_metadata_text):
     normalized = _normalize_category_mapping(mapping, variable, cycle)
     label_codes = {}
     for code, label in normalized.items():
-        label_key = _normalize_metadata_text(label)
+        label_key = normalize_text(label) if isinstance(label, str) else ""
         if not isinstance(label, str) or not label_key:
             raise ValueError(
                 f"Category mapping for {variable} in cycle {cycle} has an empty "
@@ -101,6 +101,7 @@ def assess_harmonized_compatibility(
     cycles: list,
     crosswalk: dict,
     cycle_variable_info: dict,
+    *, normalize_text=_normalize_metadata_text,
 ):
     """Return whether a crosswalk entry is safe to pool and the reason.
 
@@ -121,16 +122,16 @@ def assess_harmonized_compatibility(
         if not variable_info:
             return False, f"No data-dictionary metadata for {cycle_variable} in {cycle}."
         cycle_infos.append(variable_info)
-        description = _normalize_metadata_text(variable_info.get("description"))
+        description = normalize_text(variable_info.get("description") or "")
         if not description:
             return False, f"No description for {cycle_variable} in cycle {cycle}."
         try:
             mapping = _validated_category_mapping(
-                variable_info.get("categories", {}), variable, cycle
+                variable_info.get("categories", {}), variable, cycle, normalize_text=normalize_text,
             )
         except ValueError as error:
             return False, str(error)
-        category_labels = {_normalize_metadata_text(label) for label in mapping.values()}
+        category_labels = {normalize_text(label) for label in mapping.values()}
         metadata.append((cycle, cycle_variable, description, category_labels))
 
     if any(info.get("numeric_ranges") for info in cycle_infos):
@@ -279,76 +280,114 @@ def prepare_pooled_variable(
     return result, POOLED_VALUE_COLUMN, True
 
 
-def build_crosswalk(
-    cycles: list, descriptions: dict, cutoff: float = 0.6, *, overrides: Optional[dict] = None
-) -> dict:
-    """
-    Build a crosswalk mapping reference-cycle variable names to each cycle's
-    matching variable name, by fuzzy-matching variable descriptions.
+def crosswalk_source_claims(crosswalk, cycle):
+    """Return the targets claiming each source variable in a cycle."""
+    claims = defaultdict(list)
+    for target, mapping in crosswalk.items():
+        source = mapping.get(cycle)
+        if source and source != "Not Available":
+            claims[source].append(target)
+    return claims
 
-    The last entry in `cycles` is treated as the reference cycle: every
-    other cycle's variable is matched against each reference variable's
-    description via difflib.get_close_matches (single best match). This is
-    a heuristic textual match, not an authoritative concordance - unmatched
-    or ambiguous descriptions are recorded as None and should be reviewed.
 
-    Args:
-        cycles: Cycle years in order, with the reference cycle last
-        descriptions: Dict mapping cycle -> {variable_name: description}
-        cutoff: difflib similarity cutoff (0-1) for a match to count
-        overrides: Reviewed mappings keyed by reference variable and earlier cycle.
-            A value of None explicitly clears a match.
-
-    Returns:
-        Dict mapping reference_var -> {cycle: cycle_specific_var_or_None}
-    """
-    reference_cycle = cycles[-1]
-    reference_vars = descriptions[reference_cycle]
-
-    crosswalk = {}
-    for ref_var, ref_desc in reference_vars.items():
-        crosswalk[ref_var] = {reference_cycle: ref_var}
-        for cycle in cycles[:-1]:
-            candidates = descriptions[cycle]
-            best_match = difflib.get_close_matches(ref_desc, candidates.values(), n=1, cutoff=cutoff)
-            if best_match:
-                for var, desc in candidates.items():
-                    if desc == best_match[0]:
-                        crosswalk[ref_var][cycle] = var
-                        break
-            else:
-                crosswalk[ref_var][cycle] = None
-
+def build_crosswalk(cycles, descriptions, *, overrides=None, diagnostics=None):
+    """Build a crosswalk from same-code description matches and reviewed overrides."""
     overrides = overrides or {}
-    for ref_var, mapping in overrides.items():
-        if ref_var not in crosswalk:
-            raise ValueError(f"Unknown reference variable in crosswalk overrides: {ref_var}.")
+    diagnostics = [] if diagnostics is None else diagnostics
+    reference = cycles[-1]
+    reference_variables = descriptions[reference]
+    crosswalk = {variable: {reference: variable} for variable in reference_variables}
+    for variable, mapping in overrides.items():
+        if variable not in crosswalk:
+            raise ValueError(f"Unknown reference variable in crosswalk overrides: {variable}.")
         if not isinstance(mapping, dict):
-            raise ValueError(f"Crosswalk overrides for {ref_var} must be a JSON object.")
-        for cycle, variable in mapping.items():
+            raise ValueError(f"Crosswalk overrides for {variable} must be a JSON object.")
+        for cycle, source in mapping.items():
             if cycle not in cycles[:-1]:
-                raise ValueError(f"Crosswalk override for {ref_var} must target an earlier cycle: {cycle}.")
-            if variable is not None and (
-                not isinstance(variable, str) or variable not in descriptions[cycle]
-            ):
-                raise ValueError(
-                    f"Unknown variable {variable!r} in crosswalk override for {ref_var}, cycle {cycle}."
-                )
-            crosswalk[ref_var][cycle] = variable
+                raise ValueError(f"Crosswalk override for {variable} must target an earlier cycle: {cycle}.")
+            if source is not None and (not isinstance(source, str) or source not in descriptions[cycle]):
+                raise ValueError(f"Unknown variable {source!r} in crosswalk override for {variable}, cycle {cycle}.")
 
-    # Check the final mappings so one correction can clear a match claimed by another.
-    for ref_var, mapping in overrides.items():
-        for cycle, variable in mapping.items():
-            if variable is None:
+    for cycle in cycles[:-1]:
+        local_by_description = defaultdict(list)
+        for source, description in descriptions[cycle].items():
+            if description:
+                local_by_description[response_label_key(description)].append(source)
+
+        candidates_by_target = {
+            variable: sorted(local_by_description.get(response_label_key(description or ""), []))
+            for variable, description in reference_variables.items()
+        }
+        claims = defaultdict(list)
+        for variable, candidates in candidates_by_target.items():
+            if cycle in overrides.get(variable, {}):
                 continue
-            for other_var, other_mapping in crosswalk.items():
-                if other_var != ref_var and other_mapping.get(cycle) == variable:
-                    raise ValueError(
-                        f"Crosswalk override for {ref_var} in cycle {cycle} maps to {variable}, "
-                        f"which is also mapped to {other_var}. Review both matches."
-                    )
+            for source in candidates:
+                claims[source].append(variable)
+        for source, targets in sorted(claims.items()):
+            if len(targets) > 1:
+                diagnostics.append({
+                    "cycle": cycle, "source": source, "targets": sorted(targets),
+                    "reason": "Multiple reference variables claim this source",
+                })
 
+        for variable, candidates in candidates_by_target.items():
+            crosswalk[variable][cycle] = None
+            if len(candidates) > 1:
+                diagnostics.append({
+                    "cycle": cycle, "variable": variable, "candidates": candidates,
+                    "reason": "Multiple source variables have the same description",
+                })
+            elif len(candidates) == 1:
+                source = candidates[0]
+                if source == variable and len(claims[source]) <= 1:
+                    crosswalk[variable][cycle] = source
+                elif source != variable and cycle not in overrides.get(variable, {}):
+                    diagnostics.append({
+                        "cycle": cycle, "variable": variable, "candidates": candidates,
+                        "reason": "A renamed variable requires a reviewed override",
+                    })
+
+        for variable, mapping in overrides.items():
+            if cycle in mapping:
+                crosswalk[variable][cycle] = mapping[cycle]
+
+        for source, targets in crosswalk_source_claims(crosswalk, cycle).items():
+            if len(targets) > 1:
+                raise ValueError(
+                    f"Reviewed crosswalk maps {source} in {cycle} to several targets: "
+                    f"{', '.join(sorted(targets))}. Review all competing matches."
+                )
     return crosswalk
+
+
+def screen_trend_crosswalk(crosswalk, cycles, cycle_variable_info, reviewed_overrides):
+    """Keep approved source mappings with compatible metadata before trend loading."""
+    claims = {cycle: crosswalk_source_claims(crosswalk, cycle) for cycle in cycles}
+    accepted = {}
+    excluded = {}
+    for variable, mapping in crosswalk.items():
+        for cycle in cycles:
+            source = mapping.get(cycle)
+            if not source or source == "Not Available":
+                excluded[variable] = f"No approved source mapping for {cycle}."
+                break
+            if len(claims[cycle][source]) > 1:
+                excluded[variable] = f"{source} in {cycle} is claimed by multiple variables."
+                break
+            if source != variable and reviewed_overrides.get(variable, {}).get(cycle) != source:
+                excluded[variable] = f"The mapping to {source} in {cycle} needs a reviewed override."
+                break
+        else:
+            compatible, reason = assess_harmonized_compatibility(
+                variable, cycles, crosswalk, cycle_variable_info,
+                normalize_text=lambda label: response_label_key(auto_harmonize(label)),
+            )
+            if compatible:
+                accepted[variable] = mapping
+            else:
+                excluded[variable] = reason
+    return accepted, excluded
 
 
 _RESPONSE_ALIASES = {"yes": "Yes", "no": "No", "female": "Female", "male": "Male"}
