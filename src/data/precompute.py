@@ -1,19 +1,60 @@
 """Precompute harmonized datasets for multi-cycle analysis."""
 
 import pandas as pd
-import numpy as np
+import pyarrow.parquet as pq
 from pathlib import Path
 import json
+from hashlib import sha256
 from typing import Dict, List, Tuple, Optional
-import streamlit as st
 from src.data.loader import build_harmonization_mapping, restore_geography_aliases
 
 
 # Default precompute directory
 PRECOMPUTE_DIR = Path("data/precomputed")
+PRECOMPUTE_FORMAT_VERSION = 1
 
 
-def check_precompute_status(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR) -> Dict[str, bool]:
+def crosswalk_fingerprint(crosswalk, cycle):
+    """Hash only the effective source-to-target mappings for this cache."""
+    sources = {
+        mapping.get(cycle) for mapping in crosswalk.values()
+        if mapping.get(cycle) and mapping[cycle] != "Not Available"
+    }
+    effective, _ = build_harmonization_mapping(crosswalk, cycle, sources)
+    payload = json.dumps([PRECOMPUTE_FORMAT_VERSION, effective], sort_keys=True)
+    return sha256(payload.encode("utf-8")).hexdigest()
+
+
+def precompute_unavailable_reason(cycle, crosswalk, save_dir=PRECOMPUTE_DIR):
+    """Return why a cache cannot supply data and availability metadata."""
+    for name in (f"harmonized_data_{cycle}.parquet", f"harmonized_bootstrap_{cycle}.parquet",
+                 f"metadata_{cycle}.json"):
+        if not (save_dir / name).is_file():
+            return "Cache files are incomplete or missing."
+    try:
+        metadata = load_precomputed_metadata(cycle, save_dir)
+    except (OSError, ValueError):
+        return "Cache metadata cannot be read."
+    if not isinstance(metadata, dict) or not isinstance(metadata.get("available_vars"), list):
+        return "Cache metadata is invalid."
+    if metadata.get("cycle") != cycle:
+        return "Cache metadata identifies a different cycle."
+    fingerprint = metadata.get("crosswalk_fingerprint")
+    if not fingerprint:
+        return "Cache predates crosswalk fingerprinting."
+    if fingerprint != crosswalk_fingerprint(crosswalk, cycle):
+        return "The crosswalk or precompute format has changed."
+    try:
+        schema = pq.read_schema(save_dir / f"harmonized_data_{cycle}.parquet")
+        attrs = json.loads((schema.metadata or {}).get(b"PANDAS_ATTRS", b"{}"))
+    except (OSError, ValueError):
+        return "Cache data metadata cannot be read."
+    if not isinstance(attrs, dict) or attrs.get("crosswalk_fingerprint") != fingerprint:
+        return "Cache data and availability metadata do not match."
+    return None
+
+
+def check_precompute_status(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR, *, crosswalk=None) -> Dict[str, bool]:
     """
     Check which cycles have been precomputed.
     
@@ -24,6 +65,11 @@ def check_precompute_status(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR) 
     Returns:
         Dictionary mapping cycle -> True/False (precomputed status)
     """
+    if crosswalk is not None:
+        return {
+            cycle: precompute_unavailable_reason(cycle, crosswalk, save_dir) is None
+            for cycle in cycles
+        }
     status = {}
     
     for cycle in cycles:
@@ -106,7 +152,7 @@ def load_precomputed_metadata(cycle: str, save_dir: Path = PRECOMPUTE_DIR) -> Di
         return json.load(f)
 
 
-def get_common_variables(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR) -> List[str]:
+def get_common_variables(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR, *, crosswalk=None) -> List[str]:
     """
     Get variables available across all selected cycles using precomputed metadata.
     
@@ -117,7 +163,9 @@ def get_common_variables(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR) -> 
     Returns:
         Sorted list of common harmonized variable names
     """
-    if not cycles:
+    if not cycles or (crosswalk is not None and not all(
+        check_precompute_status(cycles, save_dir, crosswalk=crosswalk).values()
+    )):
         return []
     
     # Load metadata for each cycle
@@ -134,7 +182,6 @@ def get_common_variables(cycles: List[str], save_dir: Path = PRECOMPUTE_DIR) -> 
     return sorted(list(common))
 
 
-@st.cache_data
 def precompute_cycle_data(
     cycle: str,
     crosswalk: Dict,
@@ -213,6 +260,10 @@ def precompute_cycle_data(
     harmonized_bootstrap = bootstrap_data.copy()
     harmonized_bootstrap['CYCLE'] = cycle
     
+    fingerprint = crosswalk_fingerprint(crosswalk, cycle)
+    # Verify provenance in the table as well as its sidecar if a rebuild
+    # replaces one file while a reader is loading the pair.
+    harmonized_data.attrs["crosswalk_fingerprint"] = fingerprint
     # Save harmonized data
     output_path = save_dir / f"harmonized_data_{cycle}.parquet"
     harmonized_data.to_parquet(output_path, index=False)
@@ -228,6 +279,7 @@ def precompute_cycle_data(
         'record_count': len(harmonized_data),
         'core_vars': core_vars,
         'precompute_date': pd.Timestamp.now().isoformat(),
+        'crosswalk_fingerprint': fingerprint,
         'harmonization_mapping': rename_dict
     }
     
