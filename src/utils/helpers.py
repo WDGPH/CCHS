@@ -64,7 +64,8 @@ def get_value_label(harmonized_var: str, value, cycle: str, categories: dict) ->
     """Helper to get value label for cycle from harmonization categories."""
     cat = categories.get(harmonized_var, {})
     mappings = cat.get("mappings", {})
-    year_map = mappings.get(str(cycle), {})
+    year_map = {**mappings.get(str(cycle), {}),
+                **cat.get("missing_codes", {}).get(str(cycle), {})}
     
     # Convert value to string, but if it's a float and is_integer, cast to int first
     if isinstance(value, float) and value.is_integer():
@@ -92,7 +93,7 @@ def get_cycle_value_label(varname: str, value, cycle_var_info: dict) -> str:
         Label string or original value if not found
     """
     var_info = cycle_var_info.get(varname, {})
-    categories = var_info.get("categories", {})
+    categories = {**var_info.get("categories", {}), **var_info.get("missing_codes", {})}
     
     # Convert value to string (handle floats that are actually integers)
     if isinstance(value, float) and value.is_integer():
