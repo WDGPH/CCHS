@@ -70,6 +70,32 @@ Every input record must have a non-null, non-blank cycle identifier. Each cycle
 must have a positive main-weight total in the analyzed response domain; a cycle
 with records but zero main weight cannot count toward the annual average.
 
+## Exploratory scan across survey cycles
+
+In **Multi-Cycle Trends**, analyze selected variables or run batch analysis, then
+open **Explore changes across variables**. Choose a pair with release flags
+and the same configured survey design, minimum age, and census geography.
+The 2023 and 2024 cycles meet these requirements. The scan uses the original
+prevalence estimates for the applied filters. A variable must have matching codebook descriptions and
+response categories in both cycles. Responses are matched by label, so their
+numeric codes may differ. Skip and missing-response categories are excluded
+from the tests.
+
+For earlier and later prevalence estimates, the standard error of the change
+is the square root of the sum of their bootstrap variances. The two-sided
+normal-approximation test assumes independent annual samples and comparable
+survey populations and filters. Only contrasts with finite uncertainty and
+release flags A or E in both cycles are reported.
+
+The [Benjamini–Yekutieli correction](https://search.r-project.org/R/refmans/stats/html/p.adjust.html)
+adjusts for dependence among tests in the scan. Its family covers all matching
+response categories across the analyzed variables for the selected cycle pair.
+Categories with unavailable or suppressed estimates count as tests with a
+p-value of 1 for the correction and are omitted from the display. The app flags
+adjusted p-values of 0.05 or less. Treat the flagged changes as exploratory
+findings. The adjustment covers only the cycle pair and filters used in that
+scan.
+
 ## Key Functions
 - `run_bootstrap_analysis_for_all_values`: Core function for bootstrap analysis.
 - `run_cycle_pooled_analysis`: Pooled ratio estimates with separate cycle replicate perturbations.
