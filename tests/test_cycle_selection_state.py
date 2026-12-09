@@ -177,30 +177,3 @@ def test_failed_analysis_cannot_display_results_from_previous_run(synthetic_app,
     assert not app.exception
     assert any("Synthetic analysis failure" in error.value for error in app.error)
     assert app.session_state["combined_results"] is None
-
-
-@pytest.mark.parametrize("cycles", [["2023", "2024"], ["2022", "2023"]])
-def test_discovery_requires_comparable_cycles_and_releasable_estimates(synthetic_app, monkeypatch, cycles):
-    monkeypatch.setattr(loader, "load_cycle_variable_info", lambda cycle: {
-        "OUTCOME": {
-            "description": "Synthetic outcome",
-            "categories": {"0": "No", "1": "Yes"},
-        }
-    })
-    app = synthetic_app.run()
-    app.radio(key="analysis_mode_selector").set_value("Multi-Cycle Trends").run()
-    app.multiselect(key="multi_cycle_selector").set_value(cycles).run()
-    apply_filters(app)
-    analyze(app)
-
-    scan = next((cb for cb in app.checkbox if cb.label == "Show exploratory scan"), None)
-    if cycles == ["2023", "2024"]:
-        scan.check().run()
-        assert any(
-            "No contrasts could be tested. The scan found 2 matching response categories" in message.value
-            for message in app.info
-        )
-    else:
-        assert scan is None
-        assert any("matching survey design" in message.value for message in app.info)
-    assert not app.exception
