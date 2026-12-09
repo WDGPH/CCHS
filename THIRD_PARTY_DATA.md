@@ -58,11 +58,12 @@ To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
   mapping - unmatched or ambiguous variables are recorded as `null` and
   should be verified manually. Reviewed overrides take precedence over fuzzy
   matches.
-- `scripts/harmonize_categories.py` builds `categories.json` on top of
-  `crosswalk.json`, normalizing category labels (e.g.
-  "Yes"/"No"/"Valid skip"/"Don't know"/"Male"/"Female") across cycles with
-  simple keyword rules. Labels that do not match a rule pass through
-  unchanged.
+- `scripts/harmonize_categories.py` builds `categories.json` from the crosswalk.
+  It canonicalizes complete labels such as “Yes”, “No”, and standard
+  nonresponse variants. Longer options retain their wording. When multiple
+  codes in one concept and cycle would share a label, the script keeps each
+  code visible and reports the concept, cycle, source variable, and codes
+  on stderr. Review those findings against the source before publishing.
 
 None of these generated files contain respondent records, frequencies, or
 weights - only variable-level metadata. Before relying on them, or

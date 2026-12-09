@@ -8,6 +8,8 @@ from typing import Optional
 
 import pandas as pd
 
+from src.data.codebook_extractor import canonical_nonresponse_label, response_label_key
+
 
 POOLED_VALUE_COLUMN = "__POOLED_HARMONIZED_VALUE__"
 
@@ -349,31 +351,13 @@ def build_crosswalk(
     return crosswalk
 
 
-def auto_harmonize(label: str) -> str:
-    """
-    Normalize a raw codebook category label into a shared harmonized category.
+_RESPONSE_ALIASES = {"yes": "Yes", "no": "No", "female": "Female", "male": "Male"}
 
-    Order matters: "not stated", "valid skip", "don't know", and "female"
-    each contain "no" or "male" as a substring (e.g. "**no**t stated",
-    "fe**male**"), so the more specific phrases must be checked before the
-    shorter "no"/"male" rules or they get misclassified.
-    """
-    l = label.lower()
-    if "not stated" in l:
-        return "Not stated"
-    if "valid skip" in l:
-        return "Valid skip"
-    if "don’t know" in l or "don't know" in l:
-        return "Don't know"
-    if "female" in l:
-        return "Female"
-    if "male" in l:
-        return "Male"
-    if "yes" in l:
-        return "Yes"
-    if "no" in l:
-        return "No"
-    return label.strip()
+
+def auto_harmonize(label: str) -> str:
+    """Canonicalize whole response labels and preserve longer option text."""
+    key = response_label_key(label)
+    return canonical_nonresponse_label(label) or _RESPONSE_ALIASES.get(key, label.strip())
 
 
 def get_common_harmonized_vars(cycles: list, crosswalk: dict, data_dict: dict) -> list:
