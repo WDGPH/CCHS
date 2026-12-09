@@ -74,6 +74,12 @@ def annotate_trend_categories(results, cycles, crosswalk, cycle_metadata):
             results.loc[valid_rows, CATEGORY_ID] = ids.loc[valid].astype("string")
             results.loc[valid_rows, CATEGORY_LABEL] = ids.loc[valid].map(canonical).astype("string")
             results.loc[valid_rows, CATEGORY_STATUS] = "Matched codebook category"
+
+        identified = results.loc[rows.index].dropna(subset=[CATEGORY_ID])
+        coverage = identified.groupby(CATEGORY_ID)["CYCLE"].nunique()
+        complete = coverage.index[coverage.eq(len(set(cycles)))]
+        partial = identified.loc[~identified[CATEGORY_ID].isin(complete)].index
+        results.loc[partial, CATEGORY_STATUS] = "Estimate unavailable in a selected cycle"
     return results
 
 
@@ -81,7 +87,10 @@ def comparable_trend_rows(results):
     """Return rows keyed by category identity for side-by-side comparisons."""
     if CATEGORY_ID not in results:
         return results
-    comparable = results.loc[results[CATEGORY_ID].notna()].copy()
+    eligible = results[CATEGORY_ID].notna()
+    if CATEGORY_STATUS in results:
+        eligible &= results[CATEGORY_STATUS].eq("Matched codebook category")
+    comparable = results.loc[eligible].copy()
     comparable["Value"] = comparable[CATEGORY_ID]
     comparable["Label"] = comparable[CATEGORY_LABEL]
     return comparable

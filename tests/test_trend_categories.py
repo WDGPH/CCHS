@@ -44,3 +44,23 @@ def test_code_resolution_honours_unambiguous_padding_and_identifier_padding():
     assert resolve_response_code(pd.NA, {"01": "Yes"}) is None
     assert get_value_label("X", 1, "2024", {"X": {"mappings": {"2024": {"01": "Yes"}}}}) == "Yes"
     assert get_cycle_value_label("GEODVCSD", 1, {"GEODVCSD": {"categories": {"01": "Place"}}}) == "1"
+
+
+
+def test_trend_does_not_bridge_a_missing_selected_cycle():
+    cycles = ["2022", "2023", "2024"]
+    crosswalk = {"X": {cycle: "X" for cycle in cycles}}
+    metadata = {
+        cycle: {"X": {"description": "Measured concept", "categories": {"1": "Yes", "2": "No"}}}
+        for cycle in cycles
+    }
+    results = pd.DataFrame({
+        "Variable": ["X"] * 5, "CYCLE": ["2022", "2022", "2023", "2024", "2024"],
+        "Value": [1, 2, 2, 1, 2], "Prevalence": [20., 80., 100., 35., 65.],
+    })
+    aligned = annotate_trend_categories(results, cycles, crosswalk, metadata)
+    yes = aligned.loc[aligned["Value"].eq(1)]
+    assert yes["Category ID"].tolist() == ["yes", "yes"]
+    assert set(yes["Category comparison status"]) == {"Estimate unavailable in a selected cycle"}
+    assert set(comparable_trend_rows(aligned)["Value"]) == {"no"}
+    assert create_comparison_summary(aligned)["Category"].tolist() == ["No"]
