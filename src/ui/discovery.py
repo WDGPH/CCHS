@@ -14,9 +14,6 @@ DISCOVERY_FDR = 0.05
 
 def display_cycle_discovery(results, crosswalk, cycle_variable_info):
     with st.expander("Explore changes across variables"):
-        if "Comparison permitted" in results and not results["Comparison permitted"].eq(True).any():
-            st.info("The current indicator review withholds all comparisons from this scan.")
-            return
         comparable_cycles = sorted(
             set(results["CYCLE"]) & QUALITY_FLAG_CYCLES & POOLING_CYCLE_POLICIES.keys()
         )
@@ -29,6 +26,10 @@ def display_cycle_discovery(results, crosswalk, cycle_variable_info):
                 "Choose two cycles with release flags and matching survey design, "
                 "minimum age, and census geography. The 2023 and 2024 cycles meet these requirements."
             )
+            return
+
+        if "Comparison permitted" in results and not results["Comparison permitted"].eq(True).any():
+            st.info("The current indicator review withholds all comparisons from this scan.")
             return
 
         first, last = st.selectbox(

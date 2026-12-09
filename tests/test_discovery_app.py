@@ -19,7 +19,10 @@ def test_discovery_requires_comparable_cycles_and_releasable_estimates(synthetic
     analyze(app)
 
     scan = next((cb for cb in app.checkbox if cb.label == "Show exploratory scan"), None)
-    if cycles == ["2023", "2024"]:
+    if cycles == ["2023", "2024"] and "Comparison permitted" in app.session_state["combined_results"]:
+        assert scan is None
+        assert any("indicator review withholds all comparisons" in message.value for message in app.info)
+    elif cycles == ["2023", "2024"]:
         scan.check().run()
         assert any(
             "No contrasts could be tested. The scan found 2 matching response categories" in message.value
