@@ -44,3 +44,22 @@ def test_precomputed_cache_uses_active_mapping_for_data_and_availability(tmp_pat
     data, _, _, cached = smart_load_cycle("2024", active, save_dir=cache)
     assert not cached and data["INDICATOR"].tolist() == [22]
     assert "predates" in get_precompute_summary(["2024"], active, save_dir=cache)["unavailable_reasons"]["2024"]
+
+
+def test_cache_rejects_a_bootstrap_file_from_a_different_build(tmp_path, monkeypatch):
+    cache = tmp_path / "cache"
+    survey = pd.DataFrame({"ONT_ID": [1], "WTS_S": [1.], "SOURCE": [11]})
+    bootstrap = pd.DataFrame({"ONT_ID": [1], "BSW1": [1.]})
+    survey.to_parquet(tmp_path / "hs2024_on_distr.parquet")
+    bootstrap.to_parquet(tmp_path / "hs2024_on_bootwt.parquet")
+    crosswalk = {"OUTCOME": {"2024": "SOURCE"}}
+    _, first_bootstrap, _ = precompute_cycle_data("2024", crosswalk, tmp_path, cache)
+    precompute_cycle_data("2024", crosswalk, tmp_path, cache)
+    first_bootstrap.to_parquet(cache / "harmonized_bootstrap_2024.parquet")
+
+    assert "different builds" in get_precompute_summary(
+        ["2024"], crosswalk, save_dir=cache,
+    )["unavailable_reasons"]["2024"]
+    monkeypatch.setattr(loader, "load_cycle_data", lambda cycle: (survey.copy(), bootstrap.copy()))
+    _, _, _, cached = smart_load_cycle("2024", crosswalk, save_dir=cache)
+    assert not cached
