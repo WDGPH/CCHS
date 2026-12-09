@@ -92,6 +92,20 @@ def validate_codebook_metadata(variables, *, cycle=None, known_variables=(), dia
     return cleaned
 
 
+def _add_response_code(codes, withheld, code, label, diagnostics, cycle, variable):
+    if code in withheld:
+        return
+    if code in codes and unicodedata.normalize("NFKC", codes[code]) != unicodedata.normalize("NFKC", label):
+        diagnostics.append({
+            "cycle": cycle, "variable": variable, "code": code,
+            "reason": "Conflicting response labels for the same code", "resolution": "Withheld",
+        })
+        withheld.add(code)
+        del codes[code]
+        return
+    codes[code] = label
+
+
 def parse_codebook_lines(lines: Iterable[str], *, cycle=None, known_variables=(), diagnostics=None) -> dict:
     """
     Parse codebook text lines into a variable -> {description, categories} dict.
@@ -111,9 +125,11 @@ def parse_codebook_lines(lines: Iterable[str], *, cycle=None, known_variables=()
         Dict mapping variable_name -> {"description": str, "categories": {code: label}}
     """
     variables = {}
+    diagnostics = [] if diagnostics is None else diagnostics
     current_variable = None
     current_description = None
     codes = {}
+    withheld_codes = set()
     ranges = []
     in_answer_categories = False
 
@@ -130,6 +146,7 @@ def parse_codebook_lines(lines: Iterable[str], *, cycle=None, known_variables=()
             current_variable = VARIABLE_DETAILS.split(field, maxsplit=1)[0].strip()
             current_description = None
             codes = {}
+            withheld_codes = set()
             ranges = []
             in_answer_categories = False
         elif "Concept:" in line:
@@ -144,7 +161,7 @@ def parse_codebook_lines(lines: Iterable[str], *, cycle=None, known_variables=()
                 ranges.append({"lower": lower, "upper": upper, "units": units})
             elif match:
                 label, code = match.groups()
-                codes[code] = label
+                _add_response_code(codes, withheld_codes, code, label, diagnostics, cycle, current_variable)
             elif not line.strip() or SECTION_END.match(line):
                 in_answer_categories = False
     finish_variable()
