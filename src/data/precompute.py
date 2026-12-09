@@ -389,9 +389,14 @@ def run_precompute_workflow(
     }
 
 
-def load_variable_availability_index(save_dir: Path = PRECOMPUTE_DIR) -> Dict[str, List[str]]:
+def load_variable_availability_index(
+    save_dir: Path = PRECOMPUTE_DIR, *, crosswalk=None,
+) -> Dict[str, List[str]]:
     """
     Load the variable availability index (which variables exist in which cycles).
+
+    Pass the active crosswalk when using the index for analysis so stale
+    cycles are excluded and rebuilt metadata is reflected.
     
     Args:
         save_dir: Directory where precomputed data is stored
@@ -404,8 +409,20 @@ def load_variable_availability_index(save_dir: Path = PRECOMPUTE_DIR) -> Dict[st
     if not index_path.exists():
         raise FileNotFoundError(f"Variable availability index not found: {index_path}")
     
-    with open(index_path, 'r') as f:
-        return json.load(f)
+    with open(index_path, encoding="utf-8") as f:
+        index = json.load(f)
+    if crosswalk is None:
+        return index
+
+    # Reuse current sidecars for every cycle listed in the serialized index.
+    # The index may predate a rebuild that refreshed the data and metadata.
+    cycles = sorted({cycle for listed in index.values() for cycle in listed})
+    current = {}
+    for cycle, fresh in check_precompute_status(cycles, save_dir, crosswalk=crosswalk).items():
+        if fresh:
+            for variable in load_precomputed_metadata(cycle, save_dir)["available_vars"]:
+                current.setdefault(variable, []).append(cycle)
+    return current
 
 
 def create_variable_availability_index(
