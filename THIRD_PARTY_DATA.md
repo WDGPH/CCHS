@@ -30,6 +30,19 @@ repository also tracks individual reviewed corrections in
 `harmonization/crosswalk_overrides.json`. Include a shareable source and
 rationale for corrections in the PR.
 
+The corrected snapshot repairs the split `ALWDVDLY` identifier using the
+2023 dictionary and the 2023–2024 survey column schemas. The intermediate
+`LSM_01` scale markers are represented by their numeric scores. The numeric
+range for `HWT_05B` is excluded from the discrete options. Its valid-skip and
+not-stated values remain in the separate missing-code mapping. The published
+2023 dictionary confirms the range. The 2022 public-use dictionary available
+locally omits the variable, so truncated 2022 and 2024 values were withheld
+from the range comparison.
+
+[2023 rounded master-file dictionary, pages 42, 44 and 165](https://communitydata.ca/sites/default/files/CCHS_2023_Data_Dictionary_%28rounded_frequencies%29.pdf)
+and [2024 annual questionnaire, life satisfaction measures](https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1532313).
+
+
 To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
 
 - `scripts/extract_codebook.py` parses variable names, concept descriptions,
