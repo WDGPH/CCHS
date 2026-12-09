@@ -3,6 +3,7 @@
 import pandas as pd
 import numpy as np
 from typing import Optional
+from src.analysis.trend_categories import CATEGORY_ID, comparable_trend_rows
 
 
 def compare_cycles(results_df: pd.DataFrame) -> pd.DataFrame:
@@ -18,7 +19,7 @@ def compare_cycles(results_df: pd.DataFrame) -> pd.DataFrame:
     if 'CYCLE' not in results_df.columns:
         return results_df
     
-    pivot_df = results_df.pivot_table(
+    pivot_df = comparable_trend_rows(results_df).pivot_table(
         index=['Variable', 'Value'],
         columns='CYCLE',
         values='Prevalence',
@@ -167,6 +168,8 @@ def create_comparison_summary(results_df: pd.DataFrame) -> pd.DataFrame:
     if 'CYCLE' not in results_df.columns:
         return pd.DataFrame()
     
+    has_category_identity = CATEGORY_ID in results_df
+    results_df = comparable_trend_rows(results_df)
     summary_data = []
     
     for (variable, value), group in results_df.groupby(['Variable', 'Value']):
@@ -190,7 +193,8 @@ def create_comparison_summary(results_df: pd.DataFrame) -> pd.DataFrame:
         
         summary_data.append({
             'Variable': variable,
-            'Value': value,
+            **({CATEGORY_ID: value, 'Category': sorted_group['Label'].iloc[0]}
+               if has_category_identity else {'Value': value}),
             'First Cycle': first_cycle,
             'Last Cycle': last_cycle,
             'First Prevalence': first_prev,

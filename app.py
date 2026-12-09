@@ -29,6 +29,7 @@ from src.analysis.bootstrap import (
     run_cycle_pooled_analysis,
 )
 from src.analysis.domains import recalculate_response_domain
+from src.analysis.trend_categories import annotate_trend_categories
 from src.ui.components import (
     display_data_metrics, create_content_card, create_workflow_stepper,
     get_quality_badge, display_quality_legend
@@ -686,6 +687,10 @@ def main():
                 # Store combined results
                 if combined_results:
                     combined_df = pd.concat(combined_results, ignore_index=True)
+                    if analysis_mode == "Multi-Cycle Trends":
+                        combined_df = annotate_trend_categories(
+                            combined_df, selected_cycles, crosswalk, cycle_var_info_dict,
+                        )
                     set_session_state('combined_results', combined_df)
                     
                     st.success(f"✅ Analysis complete for {len(selected_variables)} variables!")
@@ -801,6 +806,10 @@ def main():
                 
                 if combined_results:
                     combined_df = pd.concat(combined_results, ignore_index=True)
+                    if analysis_mode == "Multi-Cycle Trends":
+                        combined_df = annotate_trend_categories(
+                            combined_df, selected_cycles, crosswalk, cycle_var_info_dict,
+                        )
                     set_session_state('combined_results', combined_df)
                     
                     st.success(f"Batch analysis complete! Processed {len(combined_results)} variables.")
