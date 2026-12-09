@@ -101,7 +101,9 @@ uv run python scripts/harmonize_categories.py
 uv run python scripts/precompute_cycles.py --cycles 2021 2022
 ```
 
-Commit the corrections file. Keep the generated JSON and precomputed files local.
+Include the corrections and any corresponding, reviewed changes to the
+crosswalk and categories in the PR. Check that the lookup diff is scoped to
+the intended changes. Keep cycle dictionaries and precomputed files local.
 
 ## Contact
 

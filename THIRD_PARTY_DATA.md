@@ -12,18 +12,23 @@ rights to CCHS microdata supplied separately by an analyst or organization.
 
 ## CCHS harmonization metadata
 
-Files named `harmonization/CCHS_<year>.json`, `categories.json`, and
-`crosswalk.json` are **not distributed with this repository** and are Git-ignored
-(see `.gitignore`). They contain variable descriptions, category labels, and
-mappings extracted or derived from cycle-specific CCHS codebook documentation,
-and the codebook itself is typically supplied to each organization under a
-Statistics Canada or provincial CCHS data-sharing agreement rather than the
-Statistics Canada Open Licence. Rather than resolve that licensing question on
-every organization's behalf, each organization generates its own copies locally
-from its own authorized codebook. The repository tracks individual reviewed
-corrections in `harmonization/crosswalk_overrides.json`. Contributions to that
-file must use variable identifiers and mappings that can be redistributed.
-Include the shareable source and rationale in the PR.
+`harmonization/crosswalk.json` and `categories.json` are WDGPH's working
+harmonization lookups for the 2021–2024 annual cycles. They contain variable
+identifiers, cycle mappings, response codes, and harmonized option labels.
+The per-cycle `harmonization/CCHS_<year>.json` extracts contain codebook
+descriptions and cycle-specific metadata. Each organization generates those
+Git-ignored files from the codebooks it is authorized to use.
+
+> Adapted from Statistics Canada, Canadian Community Health Survey (CCHS),
+> Annual Component, 2021–2024, cycle-specific Data Dictionary and Frequencies
+> documentation. This does not constitute an endorsement by Statistics Canada
+> of this product.
+
+The lookup snapshot comes from WDGPH's annual-cycle working files. Exact
+editions and checksums of the source codebooks were not recorded. The
+repository also tracks individual reviewed corrections in
+`harmonization/crosswalk_overrides.json`. Include a shareable source and
+rationale for corrections in the PR.
 
 To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
 
