@@ -23,7 +23,7 @@ from src.data.loader import (
 )
 from src.data.processor import create_age_groups, apply_region_filter, apply_inclusion_flag_filters
 from src.data.pooling import get_pooling_policy, prepare_pooling_population, annotate_pooling_population
-from src.data.harmonizer import filter_poolable_variables, prepare_pooled_variable
+from src.data.harmonizer import filter_poolable_variables, has_numeric_range, prepare_pooled_variable
 from src.analysis.bootstrap import (
     run_bootstrap_analysis_for_all_values,
     run_cycle_pooled_analysis,
@@ -422,6 +422,22 @@ def main():
             if crosswalk:
                 available_harmonized_vars = get_available_harmonized_vars(crosswalk, cycle, merged_data)
         
+        if is_multi_cycle_mode:
+            numeric_columns = {
+                variable for variable in available_harmonized_vars
+                if has_numeric_range(variable, selected_cycles, crosswalk, cycle_var_info_dict)
+            }
+        else:
+            numeric_columns = {
+                variable for variable in merged_data.columns
+                if cycle_var_info.get(variable, {}).get("numeric_ranges")
+            }
+            numeric_columns.update(
+                variable for variable in available_harmonized_vars
+                if has_numeric_range(variable, [cycle], crosswalk, {cycle: cycle_var_info})
+            )
+        available_harmonized_vars = [v for v in available_harmonized_vars if v not in numeric_columns]
+
         st.markdown(create_content_card(
             "Variable Analysis",
             "Select variables for bootstrap prevalence analysis with multi-cycle harmonization support"
@@ -454,7 +470,7 @@ def main():
                     else:
                         variable_labels[var] = var
             else:
-                variable_options = [col for col in merged_data.columns if not col.startswith('BSW') and col != 'CYCLE']
+                variable_options = [col for col in merged_data.columns if not col.startswith('BSW') and col != 'CYCLE' and col not in numeric_columns]
                 variable_labels = {}
                 for var in variable_options:
                     if var in merged_desc_dict:
@@ -541,7 +557,7 @@ def main():
                         total_vars = len(available_harmonized_vars)
                     else:
                         total_vars = len([col for col in merged_data.columns 
-                                        if col not in ['ONT_ID', 'WTS_S', 'CYCLE'] and not col.startswith('GEO') and not col.startswith('BSW')])
+                                        if col not in ['ONT_ID', 'WTS_S', 'CYCLE'] and col not in numeric_columns and not col.startswith('GEO') and not col.startswith('BSW')])
                     
                     st.warning(f"This will process all {total_vars} available variables. Estimated time: {total_vars * 2 // 60} minutes.")
                     confirm_batch = st.checkbox(f"I understand this will process {total_vars} variables")
@@ -708,7 +724,7 @@ def main():
                     analysis_variables = available_harmonized_vars
                 else:
                     analysis_variables = [col for col in merged_data.columns 
-                                        if col not in ['ONT_ID', 'WTS_S', 'CYCLE'] and not col.startswith('GEO') and not col.startswith('BSW')]
+                                        if col not in ['ONT_ID', 'WTS_S', 'CYCLE'] and col not in numeric_columns and not col.startswith('GEO') and not col.startswith('BSW')]
                 
                 combined_results = []
                 progress_bar = st.progress(0)

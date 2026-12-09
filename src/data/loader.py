@@ -143,7 +143,9 @@ def load_cycle_variable_info(cycle: str) -> dict:
     json_file = os.path.join("harmonization", f"CCHS_{cycle}.json")
     if os.path.exists(json_file):
         with open(json_file, "r", encoding="utf-8") as f:
-            return json.load(f)
+            from src.data.codebook_extractor import type_codebook_metadata
+
+            return {name: type_codebook_metadata(info) for name, info in json.load(f).items()}
     return {}
 
 
