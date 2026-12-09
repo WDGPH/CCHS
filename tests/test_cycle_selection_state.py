@@ -52,7 +52,7 @@ def synthetic_app(monkeypatch):
     })
     monkeypatch.setattr(smart_loader, "smart_load_multiple_cycles", load_multiple)
     monkeypatch.setattr(smart_loader, "get_common_vars_smart", lambda *args, **kwargs: ["OUTCOME"])
-    monkeypatch.setattr(smart_loader, "get_precompute_summary", lambda selected: {
+    monkeypatch.setattr(smart_loader, "get_precompute_summary", lambda selected, crosswalk: {
         "all_precomputed": False,
         "none_precomputed": True,
         "partial_precomputed": False,

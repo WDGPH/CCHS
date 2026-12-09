@@ -85,7 +85,7 @@ def create_multi_cycle_selector(crosswalk=None, data_dict=None, pooling=False):
     
     # Check precompute status if enabled
     if ENABLE_PRECOMPUTING:
-        summary = get_precompute_summary(AVAILABLE_CYCLES)
+        summary = get_precompute_summary(AVAILABLE_CYCLES, crosswalk or {})
         
         if summary['all_precomputed']:
             st.sidebar.success("⚡ All cycles precomputed - fast analysis enabled!")
@@ -147,7 +147,11 @@ def create_multi_cycle_selector(crosswalk=None, data_dict=None, pooling=False):
     if selected_cycles:
         # Show status for selected cycles
         if ENABLE_PRECOMPUTING:
-            selected_summary = get_precompute_summary(selected_cycles)
+            selected_summary = get_precompute_summary(selected_cycles, crosswalk or {})
+
+            for cycle, reason in selected_summary.get("unavailable_reasons", {}).items():
+                if reason != "Cache files are incomplete or missing.":
+                    st.sidebar.info(f"{cycle} will load from source data. {reason}")
             
             if selected_summary['all_precomputed']:
                 # All precomputed - fast path
