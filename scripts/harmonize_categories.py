@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.data.harmonizer import auto_harmonize
+from src.data.codebook_extractor import type_codebook_metadata
 
 cycles = ["2021", "2022", "2023", "2024"]
 harmonization_dir = "./harmonization"
@@ -26,12 +27,17 @@ harmonized = {}
 for concept_var, mapping in crosswalk.items():
     harmonized[concept_var] = {
         "harmonized_categories": [],
-        "mappings": {}
+        "mappings": {},
+        "missing_codes": {}
     }
     all_hcats = set()
     for cycle in cycles:
         var = mapping.get(cycle)
-        cats = cycle_vars[cycle].get(var, {}).get("categories", {}) if var else {}
+        info = type_codebook_metadata(cycle_vars[cycle].get(var, {})) if var else {}
+        cats = info.get("categories", {})
+        missing = info.get("missing_codes", {})
+        if missing:
+            harmonized[concept_var]["missing_codes"][cycle] = missing
         cat_map = {}
         for code, label in cats.items():
             hcat = auto_harmonize(label)
@@ -39,6 +45,8 @@ for concept_var, mapping in crosswalk.items():
             all_hcats.add(hcat)
         harmonized[concept_var]["mappings"][cycle] = cat_map
     harmonized[concept_var]["harmonized_categories"] = sorted(list(all_hcats))
+    if not harmonized[concept_var]["missing_codes"]:
+        del harmonized[concept_var]["missing_codes"]
 
 with open(os.path.join(harmonization_dir, "categories.json"), "w", encoding="utf-8") as f:
     json.dump(harmonized, f, indent=2, ensure_ascii=False)
