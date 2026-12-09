@@ -8,13 +8,13 @@ readme = "README.md"
 license = { text = "MIT" }
 
 dependencies = [
-  "streamlit==1.67.0",
-  "pandas==3.0.5",
+  "streamlit==1.68.0",
+  "pandas==3.1.2",
   "numpy==2.4.6",
   "pyarrow==26.0.1",
   "matplotlib>=3.9.2",
   "openpyxl==3.1.5",
-  "altair==6.2.2",
+  "altair==6.3.0",
   "pypdf==6.21.4",
 ]
 
