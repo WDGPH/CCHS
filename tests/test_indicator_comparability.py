@@ -60,3 +60,14 @@ def test_lookup_documents_each_referenced_source():
         assert review["concept_id"] and review["rationale"]
         assert all(cycle in review["source_variables"] for cycle in ("2021", "2022", "2023", "2024"))
         assert all(LOOKUP["sources"][source]["url"].startswith("https://") for source in review["sections"])
+
+
+
+def test_indicator_review_withholds_incomplete_results_even_with_valid_source_metadata():
+    population = pd.DataFrame({"CYCLE": ["2023", "2024"], "AWCAGE": [18, 29]})
+    results = pd.DataFrame({"Variable": ["GEN_01"], "CYCLE": ["2024"]})
+    reviewed = annotate_indicator_review(
+        results, ["2023", "2024"], CROSSWALK, ACTUAL, population, False,
+    )
+    assert reviewed["Indicator comparability"].iloc[0] == "Withheld"
+    assert not reviewed["Comparison permitted"].iloc[0]

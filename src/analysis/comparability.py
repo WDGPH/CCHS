@@ -64,6 +64,8 @@ def annotate_indicator_review(results, cycles, crosswalk, actual_mappings, data,
         status, permitted, reason = review_indicator(
             variable, cycles, crosswalk, actual_mappings, minimum_age, geography_filtered, lookup,
         )
+        if permitted and set(rows["CYCLE"].unique()) != set(cycles):
+            status, permitted, reason = "Withheld", False, "An estimate is unavailable in a selected cycle."
         results.loc[rows.index, STATUS] = status
         results.loc[rows.index, PERMITTED] = permitted
         results.loc[rows.index, REASON] = reason
