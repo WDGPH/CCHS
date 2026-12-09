@@ -7,8 +7,9 @@ from src.data.loader import build_harmonization_mapping, restore_geography_alias
 from src.data.precompute import (
     load_precomputed_data,
     load_precomputed_bootstrap,
-    load_precomputed_metadata,
     check_precompute_status,
+    inspect_precomputed_cache,
+    precompute_unavailable_reason,
     get_common_variables,
     PRECOMPUTE_DIR
 )
@@ -17,7 +18,8 @@ from src.data.precompute import (
 def smart_load_cycle(
     cycle: str,
     crosswalk: Dict = None,
-    use_precompute: bool = True
+    use_precompute: bool = True,
+    *, save_dir: Path = PRECOMPUTE_DIR,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict, bool]:
     """
     Smart loader that uses precomputed data when available, falls back to real-time.
@@ -33,19 +35,20 @@ def smart_load_cycle(
     is_precomputed = False
     
     # Try precomputed first if enabled
-    if use_precompute:
+    if use_precompute and crosswalk is not None:
         try:
-            status = check_precompute_status([cycle])
-            if status.get(cycle, False):
-                data = load_precomputed_data(cycle)
-                data = restore_geography_aliases(data)
-                bootstrap = load_precomputed_bootstrap(cycle)
-                if 'CYCLE' not in bootstrap.columns:
-                    raise ValueError(
-                        f"Precomputed bootstrap data for {cycle} is missing CYCLE. "
-                        "Regenerate precomputed files."
-                    )
-                metadata = load_precomputed_metadata(cycle)
+            metadata, reason = inspect_precomputed_cache(cycle, crosswalk, save_dir)
+            if reason is None:
+                data = restore_geography_aliases(load_precomputed_data(cycle, save_dir))
+                bootstrap = load_precomputed_bootstrap(cycle, save_dir)
+                if "CYCLE" not in bootstrap:
+                    raise ValueError(f"Precomputed bootstrap data for {cycle} is missing CYCLE.")
+                provenance = ("crosswalk_fingerprint", "precompute_generation")
+                if any(
+                    table.attrs.get(key) != metadata[key]
+                    for table in (data, bootstrap) for key in provenance
+                ):
+                    raise ValueError("Precomputed files changed while the cache was being loaded.")
                 is_precomputed = True
                 return data, bootstrap, metadata, is_precomputed
         except Exception as e:
@@ -91,7 +94,8 @@ def smart_load_cycle(
 def smart_load_multiple_cycles(
     cycles: List[str],
     crosswalk: Dict = None,
-    use_precompute: bool = True
+    use_precompute: bool = True,
+    *, save_dir: Path = PRECOMPUTE_DIR,
 ) -> Dict[str, Dict]:
     """
     Load multiple cycles using smart loading.
@@ -114,7 +118,7 @@ def smart_load_multiple_cycles(
     for cycle in cycles:
         try:
             data, bootstrap, metadata, is_precomputed = smart_load_cycle(
-                cycle, crosswalk, use_precompute
+                cycle, crosswalk, use_precompute, save_dir=save_dir,
             )
             results[cycle] = {
                 'data': data,
@@ -134,7 +138,8 @@ def smart_load_multiple_cycles(
 def get_common_vars_smart(
     cycles: List[str],
     crosswalk: Dict = None,
-    use_precompute: bool = True
+    use_precompute: bool = True,
+    *, save_dir: Path = PRECOMPUTE_DIR,
 ) -> List[str]:
     """
     Get common variables across cycles using smart approach.
@@ -149,21 +154,23 @@ def get_common_vars_smart(
         Sorted list of common harmonized variable names
     """
     # Check if all cycles are precomputed
-    if use_precompute:
-        status = check_precompute_status(cycles)
+    if use_precompute and crosswalk is not None:
+        status = check_precompute_status(cycles, save_dir, crosswalk=crosswalk)
         all_precomputed = all(status.get(c, False) for c in cycles)
 
         if all_precomputed:
             # Fast path - use precomputed metadata
             try:
-                return get_common_variables(cycles)
+                common = get_common_variables(cycles, save_dir, crosswalk=crosswalk)
+                if common:
+                    return common
             except Exception as e:
                 print(f"⚠️ Failed to get common vars from precomputed: {e}")
 
     # Slow path - load and check manually
-    cycle_data = smart_load_multiple_cycles(cycles, crosswalk, use_precompute)
+    cycle_data = smart_load_multiple_cycles(cycles, crosswalk, use_precompute, save_dir=save_dir)
 
-    if not cycle_data:
+    if not cycles or set(cycle_data) != set(cycles):
         return []
 
     # Get intersection of available vars
@@ -175,7 +182,8 @@ def get_common_vars_smart(
 def load_and_combine_cycles_smart(
     cycles: List[str],
     crosswalk: Dict = None,
-    use_precompute: bool = True
+    use_precompute: bool = True,
+    *, save_dir: Path = PRECOMPUTE_DIR,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Load multiple cycles and combine into single DataFrames.
@@ -190,7 +198,7 @@ def load_and_combine_cycles_smart(
         Tuple of (combined_data, combined_bootstrap)
     """
     # Load all cycles
-    cycle_data = smart_load_multiple_cycles(cycles, crosswalk, use_precompute)
+    cycle_data = smart_load_multiple_cycles(cycles, crosswalk, use_precompute, save_dir=save_dir)
     
     if not cycle_data:
         raise ValueError("No cycles were successfully loaded")
@@ -210,7 +218,7 @@ def load_and_combine_cycles_smart(
     return combined_data, combined_bootstrap
 
 
-def get_precompute_summary(cycles: List[str]) -> Dict:
+def get_precompute_summary(cycles: List[str], crosswalk: Dict, *, save_dir: Path = PRECOMPUTE_DIR) -> Dict:
     """
     Get summary of precompute status for cycles.
     
@@ -220,15 +228,18 @@ def get_precompute_summary(cycles: List[str]) -> Dict:
     Returns:
         Dictionary with summary information
     """
-    status = check_precompute_status(cycles)
-    
-    precomputed = [c for c, s in status.items() if s]
-    missing = [c for c, s in status.items() if not s]
-    
+    reasons = {
+        cycle: precompute_unavailable_reason(cycle, crosswalk, save_dir)
+        for cycle in cycles
+    }
+    precomputed = [c for c, reason in reasons.items() if reason is None]
+    missing = [c for c in cycles if reasons[c] is not None]
+
     summary = {
         'total_cycles': len(cycles),
         'precomputed_cycles': precomputed,
         'missing_cycles': missing,
+        'unavailable_reasons': {c: reasons[c] for c in missing},
         'all_precomputed': len(missing) == 0,
         'none_precomputed': len(precomputed) == 0,
         'partial_precomputed': 0 < len(precomputed) < len(cycles)
@@ -237,7 +248,7 @@ def get_precompute_summary(cycles: List[str]) -> Dict:
     # Try to get common variables if all precomputed
     if summary['all_precomputed']:
         try:
-            common_vars = get_common_variables(cycles)
+            common_vars = get_common_variables(cycles, save_dir, crosswalk=crosswalk)
             summary['common_variables_count'] = len(common_vars)
         except Exception:
             summary['common_variables_count'] = None
