@@ -82,3 +82,22 @@ def test_scan_excludes_invalid_uncertainty_without_shrinking_family(variance):
 
     assert family_size == 1
     assert tested.empty
+
+
+
+def test_discovery_does_not_bypass_the_indicator_review():
+    crosswalk = {"X": {cycle: "X" for cycle in CYCLES}}
+    metadata = {
+        cycle: {"X": {"description": "Question", "categories": {"1": "Yes"}}}
+        for cycle in CYCLES
+    }
+    results = pd.DataFrame({
+        "CYCLE": CYCLES, "Variable": ["X", "X"], "Value": [1, 1],
+        "Prevalence": [20., 80.], "Variance": [1., 1.],
+        "Release Category": ["A", "A"], "Comparison permitted": [False, False],
+    })
+
+    tested, family_size = scan_cycle_changes(results, CYCLES, crosswalk, metadata)
+
+    assert tested.empty
+    assert family_size == 0

@@ -17,7 +17,10 @@ def scan_cycle_changes(results, cycles, crosswalk, cycle_variable_info):
     treats untestable contrasts as having a p-value of one.
     """
     first, last = cycles
-    pair_results = results.loc[results["CYCLE"].isin(cycles)]
+    eligible = results["CYCLE"].isin(cycles)
+    if "Comparison permitted" in results:
+        eligible &= results["Comparison permitted"].eq(True).fillna(False)
+    pair_results = results.loc[eligible]
     comparisons = []
     family_size = 0
 
