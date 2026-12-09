@@ -129,23 +129,64 @@ def display_results(
         else:
             st.warning("⚠️ No skip/missing categories detected")
     
-    # Changing the response domain requires a new analysis of replicate weights.
-    if recalculate_pct and not display_df.empty:
+    combined_values = []
+    combined_label = ""
+    if recalculate is not None and len(display_df) >= 2:
+        with st.expander("Combine response categories"):
+            options = display_df['Value'].tolist()
+            labels = display_df.set_index('Value').get('Label', pd.Series(dtype=str))
+
+            def format_category(value):
+                label = labels.get(value)
+                if pd.isna(label) or str(label) == str(value):
+                    return str(value)
+                return f"{label} ({value})"
+
+            combined_values = st.multiselect(
+                "Categories to combine",
+                options=options,
+                format_func=format_category,
+                key=f"combine_categories_{result_id}",
+            )
+            combined_label = st.text_input(
+                "Combined category label",
+                key=f"combined_category_label_{result_id}",
+                disabled=len(combined_values) < 2,
+            ).strip()
+            if combined_values and (len(combined_values) < 2 or not combined_label):
+                st.caption("Select at least two categories and enter a label to combine them.")
+
+    combining = len(combined_values) >= 2 and bool(combined_label)
+    if (recalculate_pct or combining) and not display_df.empty:
+        visible_values = display_df['Value'].tolist()
+        retained_values = visible_values if recalculate_pct else result_df['Value'].tolist()
         try:
-            display_df = recalculate(display_df['Value'].tolist())
+            if combining:
+                display_df = recalculate(
+                    retained_values, combined_values=combined_values, combined_label=combined_label,
+                )
+                visible_values.append(combined_label)
+                display_df = display_df.loc[display_df['Value'].isin(visible_values)].copy()
+                display_df['Value'] = display_df['Value'].astype(str)
+            else:
+                display_df = recalculate(retained_values)
         except ValueError as error:
-            st.error(f"Cannot recalculate this response domain: {error}")
+            st.error(f"Cannot recalculate these results: {error}")
             return
-        st.success(f"✅ Recalculated estimates, uncertainty, and release flags for {len(display_df)} response categories")
+        st.success("Recalculated estimates, bootstrap uncertainty, and applicable release flags.")
+        filename_suffix = "combined_categories" if combining else "response_domain"
+        cycle_name = f"_{cycle_suffix}" if cycle_suffix else ""
         st.download_button(
             "Download recalculated results (CSV)",
             display_df.to_csv(index=False).encode('utf-8'),
-            file_name=f"cchs_{variable}_response_domain.csv",
+            file_name=f"cchs_{variable}{cycle_name}_{filename_suffix}.csv",
             mime="text/csv", key=f"recalculated_csv_{result_id}",
         )
-    
+        if combining:
+            st.caption("Use this download to export the combined categories and their source codes.")
+
     # Add info box explaining response categories with actual data examples (only if not nested)
-    if show_info_expander:
+    if show_info_expander and not combining:
         with st.expander("ℹ️ Understanding Response Categories", expanded=False):
             st.markdown("""
         **Common Response Categories:**
@@ -268,7 +309,7 @@ def display_results(
     chart_title_var = variable_description if variable_description else variable
     
     # Add note to chart title if recalculated
-    if recalculate_pct:
+    if recalculate_pct and filter_skips:
         chart_title_var += " (% of valid responses)"
     elif filter_skips:
         chart_title_var += " (filtered)"
@@ -285,7 +326,7 @@ def display_results(
     show_weighted_pop = st.checkbox("Show weighted population", key=f"weighted_pop_{result_id}")
     if show_weighted_pop:
         st.write("#### Weighted Population Distribution")
-        st.dataframe(result_df[['Weighted Population']])
+        st.dataframe(display_df[['Weighted Population']])
     
     # Recode variable names with unique keys
     if st.checkbox("Recode variable names", key=f"recode_names_{result_id}"):
