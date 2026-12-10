@@ -60,49 +60,34 @@ def get_cycle_varname(harmonized_var: str, cycle: str, crosswalk: dict) -> str:
     return mapping.get(cycle, harmonized_var)
 
 
+def _response_label(value, labels, *, preserve_padding=False):
+    from src.data.harmonizer import resolve_response_code
+
+    if pd.isna(value):
+        return "Missing response"
+    code = resolve_response_code(value, labels, preserve_padding=preserve_padding)
+    if code is not None:
+        return labels[code]
+    return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
+
+
 def get_value_label(harmonized_var: str, value, cycle: str, categories: dict) -> str:
-    """Helper to get value label for cycle from harmonization categories."""
-    cat = categories.get(harmonized_var, {})
-    mappings = cat.get("mappings", {})
-    year_map = {**mappings.get(str(cycle), {}),
-                **cat.get("missing_codes", {}).get(str(cycle), {})}
-    
-    # Convert value to string, but if it's a float and is_integer, cast to int first
-    if isinstance(value, float) and value.is_integer():
-        value_str = str(int(value))
-    else:
-        value_str = str(value)
-    
-    label = year_map.get(value_str, None)
-    if label is None:
-        return value_str
-    return label
+    """Return the display label for a harmonized variable's source code."""
+    info = categories.get(harmonized_var, {})
+    labels = {**info.get("mappings", {}).get(str(cycle), {}),
+              **info.get("missing_codes", {}).get(str(cycle), {})}
+    return _response_label(
+        value, labels, preserve_padding=info.get("preserve_padding", False) or harmonized_var.startswith("GEO"),
+    )
 
 
 def get_cycle_value_label(varname: str, value, cycle_var_info: dict) -> str:
-    """
-    Get value label from cycle-specific JSON (CCHS_YYYY.json).
-    Used for single-cycle analysis to show proper category labels.
-    
-    Args:
-        varname: Variable name (cycle-specific, not harmonized)
-        value (object): The value to get label for
-        cycle_var_info: Full cycle variable info from CCHS_YYYY.json
-    
-    Returns:
-        Label string or original value if not found
-    """
-    var_info = cycle_var_info.get(varname, {})
-    categories = {**var_info.get("categories", {}), **var_info.get("missing_codes", {})}
-    
-    # Convert value to string (handle floats that are actually integers)
-    if isinstance(value, float) and value.is_integer():
-        value_str = str(int(value))
-    else:
-        value_str = str(value)
-    
-    # Return label if found, otherwise return the value as string
-    return categories.get(value_str, value_str)
+    """Return the cycle-specific display label when the code resolves."""
+    info = cycle_var_info.get(varname, {})
+    labels = {**info.get("categories", {}), **info.get("missing_codes", {})}
+    return _response_label(
+        value, labels, preserve_padding=info.get("preserve_padding", False) or varname.startswith("GEO"),
+    )
 
 
 def get_available_harmonized_vars(crosswalk: dict, cycle: str, merged_data: pd.DataFrame) -> list:
