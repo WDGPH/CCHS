@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.data.harmonizer import build_crosswalk, get_common_harmonized_vars
+from src.data.harmonizer import build_crosswalk, get_common_harmonized_vars, screen_trend_crosswalk
 
 
 def test_build_crosswalk_requires_review_for_a_renamed_variable():
@@ -60,6 +60,33 @@ def test_same_code_requires_an_exact_description_match():
     result = build_crosswalk(["2021", "2022"], {"2021": earlier, "2022": later})
     assert result["PROBLEM"]["2021"] is None
     assert result["OK"]["2021"] == "OK"
+
+
+def test_trends_withhold_incompatible_or_unverified_mapping_and_allow_reviewed_rename():
+    crosswalk = {
+        "NEW": {"2023": "OLD", "2024": "NEW"},
+        "OTHER": {"2023": "PAP", "2024": "OTHER"},
+        "SAME": {"2023": "SAME", "2024": "SAME"},
+    }
+    dictionaries = {
+        "2023": {
+            "OLD": {"description": "Health indicator", "categories": {"1": "Yes", "2": "No"}},
+            "PAP": {"description": "Pap smear"},
+            "SAME": {"description": "Heart disease"},
+        },
+        "2024": {
+            "NEW": {"description": "Health indicator", "categories": {"7": "Yes", "8": "No"}},
+            "OTHER": {"description": "Flu vaccine"},
+            "SAME": {"description": "Eating disorder"},
+        },
+    }
+    accepted, reasons = screen_trend_crosswalk(
+        crosswalk, ["2023", "2024"], dictionaries, {"NEW": {"2023": "OLD"}},
+    )
+
+    assert accepted == {"NEW": crosswalk["NEW"]}
+    assert "reviewed override" in reasons["OTHER"]
+    assert "Descriptions differ" in reasons["SAME"]
 
 
 def test_build_crosswalk_records_none_for_unmatched_description():

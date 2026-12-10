@@ -206,7 +206,9 @@ uv run python scripts/precompute_cycles.py --validate-only
 ```
 
 Generated files remain under `data/precomputed/` and are ignored by Git. Metadata
-is stored as JSON; regenerate older precomputed outputs that used pickle.
+is stored as JSON. The app loads source data when the saved cache format or the
+selected cycle's crosswalk mappings change. Run
+`uv run python scripts/precompute_cycles.py` to rebuild the local cache.
 
 ## Adding a cycle
 

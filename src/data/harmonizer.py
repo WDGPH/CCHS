@@ -70,11 +70,11 @@ def _normalize_metadata_text(value):
     return " ".join(re.sub(r"[^\w]+", " ", text).split())
 
 
-def _validated_category_mapping(mapping, variable, cycle):
+def _validated_category_mapping(mapping, variable, cycle, *, normalize_text=_normalize_metadata_text):
     normalized = _normalize_category_mapping(mapping, variable, cycle)
     label_codes = {}
     for code, label in normalized.items():
-        label_key = _normalize_metadata_text(label)
+        label_key = normalize_text(label) if isinstance(label, str) else ""
         if not isinstance(label, str) or not label_key:
             raise ValueError(
                 f"Category mapping for {variable} in cycle {cycle} has an empty "
@@ -127,6 +127,7 @@ def assess_harmonized_compatibility(
     cycles: list,
     crosswalk: dict,
     cycle_variable_info: dict,
+    *, normalize_text=_normalize_metadata_text,
 ):
     """Return whether a crosswalk entry is safe to pool and the reason.
 
@@ -147,16 +148,16 @@ def assess_harmonized_compatibility(
         if not variable_info:
             return False, f"No data-dictionary metadata for {cycle_variable} in {cycle}."
         cycle_infos.append(variable_info)
-        description = _normalize_metadata_text(variable_info.get("description"))
+        description = normalize_text(variable_info.get("description") or "")
         if not description:
             return False, f"No description for {cycle_variable} in cycle {cycle}."
         try:
             mapping = _validated_category_mapping(
-                variable_info.get("categories", {}), variable, cycle
+                variable_info.get("categories", {}), variable, cycle, normalize_text=normalize_text,
             )
         except ValueError as error:
             return False, str(error)
-        category_labels = {_normalize_metadata_text(label) for label in mapping.values()}
+        category_labels = {normalize_text(label) for label in mapping.values()}
         metadata.append((cycle, cycle_variable, description, category_labels))
 
     if any(info.get("numeric_ranges") for info in cycle_infos):
@@ -384,6 +385,35 @@ def build_crosswalk(cycles, descriptions, *, overrides=None, diagnostics=None):
                     f"{', '.join(sorted(targets))}. Review all competing matches."
                 )
     return crosswalk
+
+
+def screen_trend_crosswalk(crosswalk, cycles, cycle_variable_info, reviewed_overrides):
+    """Keep approved source mappings with compatible metadata before trend loading."""
+    claims = {cycle: crosswalk_source_claims(crosswalk, cycle) for cycle in cycles}
+    accepted = {}
+    excluded = {}
+    for variable, mapping in crosswalk.items():
+        for cycle in cycles:
+            source = mapping.get(cycle)
+            if not source or source == "Not Available":
+                excluded[variable] = f"No approved source mapping for {cycle}."
+                break
+            if len(claims[cycle][source]) > 1:
+                excluded[variable] = f"{source} in {cycle} is claimed by multiple variables."
+                break
+            if source != variable and reviewed_overrides.get(variable, {}).get(cycle) != source:
+                excluded[variable] = f"The mapping to {source} in {cycle} needs a reviewed override."
+                break
+        else:
+            compatible, reason = assess_harmonized_compatibility(
+                variable, cycles, crosswalk, cycle_variable_info,
+                normalize_text=lambda label: response_label_key(auto_harmonize(label)),
+            )
+            if compatible:
+                accepted[variable] = mapping
+            else:
+                excluded[variable] = reason
+    return accepted, excluded
 
 
 _RESPONSE_ALIASES = {"yes": "Yes", "no": "No", "female": "Female", "male": "Male"}

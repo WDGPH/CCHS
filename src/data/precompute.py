@@ -8,22 +8,23 @@ from hashlib import sha256
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 from typing import Dict, List, Tuple, Optional
+from src.data.harmonizer import crosswalk_source_claims
 from src.data.loader import build_harmonization_mapping, restore_geography_aliases
 
 
 # Default precompute directory
 PRECOMPUTE_DIR = Path("data/precomputed")
-PRECOMPUTE_FORMAT_VERSION = 2
+# Version 4 hashes crosswalk claims before resolving them against raw columns.
+PRECOMPUTE_FORMAT_VERSION = 4
 
 
 def crosswalk_fingerprint(crosswalk, cycle):
-    """Hash only the effective source-to-target mappings for this cache."""
-    sources = {
-        mapping.get(cycle) for mapping in crosswalk.values()
-        if mapping.get(cycle) and mapping[cycle] != "Not Available"
+    """Hash the cycle's source-to-target claims in a stable order."""
+    claims = {
+        source: sorted(targets)
+        for source, targets in crosswalk_source_claims(crosswalk, cycle).items()
     }
-    effective, _ = build_harmonization_mapping(crosswalk, cycle, sources)
-    payload = json.dumps([PRECOMPUTE_FORMAT_VERSION, effective], sort_keys=True)
+    payload = json.dumps([PRECOMPUTE_FORMAT_VERSION, claims], sort_keys=True)
     return sha256(payload.encode("utf-8")).hexdigest()
 
 

@@ -19,11 +19,13 @@ from config.styles import CSS_STYLES
 from src.data.loader import (
     load_cycle_data, load_multi_cycle_data, 
     load_variable_descriptions, load_json_variable_descriptions, 
-    load_cycle_variable_info, load_crosswalk, load_categories, merge_data
+    load_cycle_variable_info, load_crosswalk, load_crosswalk_overrides, load_categories, merge_data
 )
 from src.data.processor import create_age_groups, apply_region_filter, apply_inclusion_flag_filters
 from src.data.pooling import get_pooling_policy, prepare_pooling_population, annotate_pooling_population
-from src.data.harmonizer import filter_poolable_variables, has_numeric_range, prepare_pooled_variable
+from src.data.harmonizer import (
+    filter_poolable_variables, has_numeric_range, prepare_pooled_variable, screen_trend_crosswalk,
+)
 from src.analysis.bootstrap import (
     run_bootstrap_analysis_for_all_values,
     run_cycle_pooled_analysis,
@@ -160,8 +162,35 @@ def main():
                 "respondent records across cycles."
             )
         
+        cycle_var_info_dict = {cycle: load_cycle_variable_info(cycle) for cycle in selected_cycles}
+        if not is_pooling_mode:
+            try:
+                reviewed_overrides = load_crosswalk_overrides()
+            except (OSError, ValueError) as error:
+                st.error(f"Crosswalk overrides could not be loaded. {error}")
+                st.stop()
+            crosswalk, excluded = screen_trend_crosswalk(
+                crosswalk, selected_cycles, cycle_var_info_dict, reviewed_overrides,
+            )
+            trend_signature = hashlib.sha256(
+                json.dumps([crosswalk, cycle_var_info_dict, categories], sort_keys=True).encode()
+            ).hexdigest()
+            previous_signature = get_session_state("trend_metadata_signature")
+            if previous_signature is not None and previous_signature != trend_signature:
+                for key in ("filtered_data", "merged_data", "combined_results"):
+                    set_session_state(key, None)
+                set_session_state("selected_variables", [])
+                st.session_state.pop("variable_multiselect", None)
+            set_session_state("trend_metadata_signature", trend_signature)
+            if excluded:
+                with st.expander(f"Review variables excluded from trends ({len(excluded):,})"):
+                    st.dataframe(
+                        pd.DataFrame(sorted(excluded.items()), columns=["Variable", "Reason"]),
+                        hide_index=True,
+                    )
+
         # Load multi-cycle harmonized data using smart loader
-        from src.data.smart_loader import smart_load_multiple_cycles, get_common_vars_smart
+        from src.data.smart_loader import smart_load_multiple_cycles
         from config.settings import ENABLE_PRECOMPUTING
         
         with st.spinner("🔄 Loading multi-cycle data..."):
@@ -200,19 +229,16 @@ def main():
         data = pd.concat(combined_data_list, ignore_index=True)
         bootstrap_data = pd.concat(combined_bootstrap_list, ignore_index=True)
         
-        # Get common harmonized variables (fast if precomputed)
-        available_harmonized_vars = get_common_vars_smart(
-            selected_cycles,
-            crosswalk,
-            use_precompute=ENABLE_PRECOMPUTING
-        )
-        
+        available_harmonized_vars = []
+        if set(cycle_data_dict) == set(selected_cycles):
+            available_harmonized_vars = sorted(set.intersection(*(
+                set(loaded["metadata"]["available_vars"]) for loaded in cycle_data_dict.values()
+            )))
+
         # Load variable descriptions (use first cycle as reference)
         desc_df, desc_dict = load_variable_descriptions(selected_cycles[0])
         json_desc_dict = load_json_variable_descriptions(selected_cycles[0])
         
-        # Load cycle variable info for all selected cycles (for labels)
-        cycle_var_info_dict = {cycle: load_cycle_variable_info(cycle) for cycle in selected_cycles}
         if is_pooling_mode:
             available_harmonized_vars, pooling_compatibility_issues = filter_poolable_variables(
                 available_harmonized_vars,
@@ -414,15 +440,6 @@ def main():
     if merged_data is not None:
         # Get available harmonized variables
         if is_multi_cycle_mode:
-            # For multi-cycle, use common harmonized variables
-            if not available_harmonized_vars and crosswalk and not is_pooling_mode:
-                from src.data.harmonizer import get_common_harmonized_vars
-                data_dict_for_check = {}
-                for cycle_year in selected_cycles:
-                    cycle_data = merged_data[merged_data['CYCLE'] == cycle_year].copy()
-                    if not cycle_data.empty:
-                        data_dict_for_check[cycle_year] = cycle_data
-                available_harmonized_vars = get_common_harmonized_vars(selected_cycles, crosswalk, data_dict_for_check) if crosswalk else []
             use_harmonized = True
         else:
             # For single cycle, check available harmonized variables
@@ -665,19 +682,11 @@ def main():
                                 result_df['CYCLE'] = cycle_year
                                 result_df['Variable'] = variable
                                 
-                                # Add labels - try harmonized categories first, then fall back to cycle-specific
-                                if categories:
-                                    result_df['Label'] = result_df.apply(
-                                        lambda row: get_value_label(variable, row['Value'], cycle_year, categories),
-                                        axis=1
-                                    )
-                                else:
-                                    # Fallback to cycle-specific JSON
-                                    cycle_info = cycle_var_info_dict.get(cycle_year, {})
-                                    result_df['Label'] = result_df['Value'].apply(
-                                        lambda v: get_cycle_value_label(variable, v, cycle_info)
-                                    )
-                                
+                                source = crosswalk[variable][cycle_year]
+                                result_df["Label"] = result_df["Value"].map(
+                                    lambda value: get_cycle_value_label(source, value, cycle_var_info_dict[cycle_year])
+                                )
+
                                 cycle_results_list.append(result_df)
                             
                             if cycle_results_list:
@@ -798,12 +807,11 @@ def main():
                                 result_df['CYCLE'] = cycle_year
                                 result_df['Variable'] = variable
                                 
-                                if categories:
-                                    result_df['Label'] = result_df.apply(
-                                        lambda row: get_value_label(variable, row['Value'], cycle_year, categories),
-                                        axis=1
-                                    )
-                                
+                                source = crosswalk[variable][cycle_year]
+                                result_df["Label"] = result_df["Value"].map(
+                                    lambda value: get_cycle_value_label(source, value, cycle_var_info_dict[cycle_year])
+                                )
+
                                 cycle_results_list.append(result_df)
                             
                             if cycle_results_list:

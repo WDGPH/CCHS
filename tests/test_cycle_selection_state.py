@@ -177,3 +177,51 @@ def test_failed_analysis_cannot_display_results_from_previous_run(synthetic_app,
     assert not app.exception
     assert any("Synthetic analysis failure" in error.value for error in app.error)
     assert app.session_state["combined_results"] is None
+
+
+
+def test_trends_screen_crosswalk_before_loading_data(synthetic_app, monkeypatch):
+    original_load = smart_loader.smart_load_multiple_cycles
+    years = ["2023", "2024"]
+    crosswalk = {
+        "OUTCOME": {year: "OUTCOME" for year in ("2021", "2022", *years)},
+        "PAP": {"2023": "FLU", "2024": "PAP"},
+    }
+    monkeypatch.setattr(loader, "load_crosswalk", lambda: crosswalk)
+
+    def checked_load(cycles, active_crosswalk, *args, **kwargs):
+        assert active_crosswalk == {"OUTCOME": crosswalk["OUTCOME"]}
+        return original_load(cycles, active_crosswalk, *args, **kwargs)
+
+    monkeypatch.setattr(smart_loader, "smart_load_multiple_cycles", checked_load)
+    app = synthetic_app.run()
+    app.radio(key="analysis_mode_selector").set_value("Multi-Cycle Trends").run()
+    app.multiselect(key="multi_cycle_selector").set_value(years).run()
+    apply_filters(app)
+
+    assert not app.exception
+    assert app.multiselect(key="variable_multiselect").options == ["OUTCOME"]
+    exclusions = next(frame.value for frame in app.dataframe if "Reason" in frame.value)
+    assert "reviewed override" in exclusions.set_index("Variable").loc["PAP", "Reason"]
+
+
+
+def test_changed_review_metadata_clears_prepared_trend_results(synthetic_app, monkeypatch):
+    app = synthetic_app.run()
+    app.radio(key="analysis_mode_selector").set_value("Multi-Cycle Trends").run()
+    app.multiselect(key="multi_cycle_selector").set_value(["2023", "2024"]).run()
+    apply_filters(app)
+    analyze(app)
+    assert app.session_state["combined_results"] is not None
+
+    monkeypatch.setattr(loader, "load_cycle_variable_info", lambda cycle: {
+        "OUTCOME": {
+            "description": "Synthetic outcome",
+            "categories": {"0": "No", "1": "Yes"},
+        }
+    })
+    app.run()
+
+    assert not app.exception
+    assert app.session_state["merged_data"] is None
+    assert app.session_state["combined_results"] is None

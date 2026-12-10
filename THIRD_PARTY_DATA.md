@@ -64,7 +64,9 @@ To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
 - `scripts/build_crosswalk.py` creates automatic mappings for matching variable
   codes with a unique matching description. It reports tied descriptions and
   competing source claims. A renamed variable needs an explicit reviewed
-  override. Unresolved mappings are recorded as `null`.
+  override. Unresolved mappings are recorded as `null`. Multi-Cycle Trends
+  checks the selected cycles’ descriptions and response categories before it
+  loads their mapped columns.
 - `scripts/harmonize_categories.py` builds `categories.json` from the crosswalk.
   It canonicalizes complete labels such as “Yes”, “No”, and standard
   nonresponse variants. Longer options retain their wording. When multiple
