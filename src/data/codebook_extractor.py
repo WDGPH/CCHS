@@ -10,10 +10,31 @@ TABLE_TOTALS = r"\s+\d[\d,]*\s+\d[\d,]*\s+[\d.]+(?:\s|$)"
 RANGE_ROW = re.compile(rf"^(.+?)\s+({NUMBER})\s*[-–—]\s*({NUMBER}){TABLE_TOTALS}")
 CATEGORY_ROW = re.compile(rf"^(.+?)\s+({NUMBER}){TABLE_TOTALS}")
 TRUNCATED_RANGE = re.compile(rf"^(.+?)\s+({NUMBER})\s*[-–—]$")
-MISSING_LABELS = {
-    "valid skip", "skip", "not stated", "not applicable", "don't know",
-    "do not know", "refusal", "refused", "dk", "rf", "ns", "n/a",
+def response_label_key(label):
+    """Fold case, whitespace, and common typesetting differences."""
+    text = unicodedata.normalize("NFKC", label).replace("’", "'")
+    return " ".join(text.casefold().split()).rstrip(".")
+
+
+_NONRESPONSE_ALIASES = {
+    "valid skip": "Valid skip",
+    "valid skip - not applicable": "Valid skip",
+    "skip": "Valid skip",
+    "not stated": "Not stated",
+    "ns": "Not stated",
+    "not applicable": "Not applicable",
+    "n/a": "Not applicable",
+    "don't know": "Don't know",
+    "do not know": "Don't know",
+    "dk": "Don't know",
+    "refusal": "Refusal",
+    "refused": "Refusal",
+    "rf": "Refusal",
 }
+
+
+def canonical_nonresponse_label(label):
+    return _NONRESPONSE_ALIASES.get(response_label_key(label))
 
 
 def type_codebook_metadata(info):
@@ -29,7 +50,7 @@ def type_codebook_metadata(info):
             # A legacy extract retained only the parsed endpoint. Require
             # a fresh extraction or a source-verified range for comparison.
             ranges.append({"lower": lower, "upper": None, "units": units})
-        elif label.casefold().replace("’", "'").strip(" .") in MISSING_LABELS:
+        elif canonical_nonresponse_label(label) is not None:
             missing[code] = label
         else:
             categories[code] = label

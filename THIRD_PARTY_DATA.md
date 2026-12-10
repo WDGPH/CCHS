@@ -12,16 +12,46 @@ rights to CCHS microdata supplied separately by an analyst or organization.
 
 ## CCHS harmonization metadata
 
-Files named `harmonization/CCHS_<year>.json`, `categories.json`, and
-`crosswalk.json` are **not distributed with this repository** and are Git-ignored
-(see `.gitignore`). They contain variable descriptions, category labels, and
-mappings extracted or derived from cycle-specific CCHS codebook documentation,
-and the codebook itself is typically supplied to each organization under a
-Statistics Canada or provincial CCHS data-sharing agreement rather than the
-Statistics Canada Open Licence. Rather than resolve that licensing question on
-every organization's behalf, this repository ships only the extraction and
-harmonization **code** - each organization generates its own copies locally
-from its own authorized codebook.
+`harmonization/crosswalk.json` and `categories.json` are WDGPH's working
+harmonization lookups for the 2021–2024 annual cycles. They contain variable
+identifiers, cycle mappings, response codes, and harmonized option labels.
+The per-cycle `harmonization/CCHS_<year>.json` extracts contain codebook
+descriptions and cycle-specific metadata. Each organization generates those
+Git-ignored files from the codebooks it is authorized to use.
+
+> Adapted from Statistics Canada, Canadian Community Health Survey (CCHS),
+> Annual Component, 2021–2024, cycle-specific Data Dictionary and Frequencies
+> documentation. This does not constitute an endorsement by Statistics Canada
+> of this product.
+
+The lookup snapshot comes from WDGPH's annual-cycle working files. Exact
+editions and checksums of the source codebooks were not recorded. The
+repository also tracks individual reviewed corrections in
+`harmonization/crosswalk_overrides.json`. Include a shareable source and
+rationale for corrections in the PR.
+
+The reviewed overrides keep the 2021 source renames from `GEN_005` and
+`GEN_015` to `GEN_01` and `GEN_05`. The questionnaire sections are
+`GEN_Q005` and `GEN_Q015` in 2021 and `GEN_Q01` and `GEN_Q05` in 2024.
+The local dictionaries confirmed that the previous ice hockey, Pap test, and
+eating-disorder mappings pointed to different survey questions in the flagged
+cycles. Those mappings are cleared. The source rename record supports a
+separate review of questionnaire wording and survey scope.
+[2021 annual questionnaire](https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1293153)
+and [2024 annual questionnaire](https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1532313).
+
+The corrected snapshot repairs the split `ALWDVDLY` identifier using the
+2023 dictionary and the 2023–2024 survey column schemas. The intermediate
+`LSM_01` scale markers are represented by their numeric scores. The numeric
+range for `HWT_05B` is excluded from the discrete options. Its valid-skip and
+not-stated values remain in the separate missing-code mapping. The published
+2023 dictionary confirms the range. The 2022 public-use dictionary available
+locally omits the variable, so truncated 2022 and 2024 values were withheld
+from the range comparison.
+
+[2023 rounded master-file dictionary, pages 42, 44 and 165](https://communitydata.ca/sites/default/files/CCHS_2023_Data_Dictionary_%28rounded_frequencies%29.pdf)
+and [2024 annual questionnaire, life satisfaction measures](https://www23.statcan.gc.ca/imdb/p3Instr.pl?Function=assembleInstr&Item_Id=1532313).
+
 
 To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
 
@@ -31,17 +61,16 @@ To regenerate these files, see [Adding a New CCHS Cycle](ADDING_A_CYCLE.md):
   `harmonization/CCHS_<year>.json`. PDF text extraction can introduce ligature
   artifacts in descriptions (e.g. "file" rendered as "ﬁle") and is not
   guaranteed to produce perfect category mappings - review output before use.
-- `scripts/build_crosswalk.py` matches the most recent cycle's variables to
-  the closest-matching variable description in each earlier cycle using
-  fuzzy string matching (`difflib`, cutoff 0.6) to produce `crosswalk.json`.
-  This is a heuristic concordance, not an authoritative Statistics Canada
-  mapping - unmatched or ambiguous variables are recorded as `null` and
-  should be verified manually.
-- `scripts/harmonize_categories.py` builds `categories.json` on top of
-  `crosswalk.json`, normalizing category labels (e.g.
-  "Yes"/"No"/"Valid skip"/"Don't know"/"Male"/"Female") across cycles with
-  simple keyword rules. Labels that do not match a rule pass through
-  unchanged.
+- `scripts/build_crosswalk.py` creates automatic mappings for matching variable
+  codes with a unique matching description. It reports tied descriptions and
+  competing source claims. A renamed variable needs an explicit reviewed
+  override. Unresolved mappings are recorded as `null`.
+- `scripts/harmonize_categories.py` builds `categories.json` from the crosswalk.
+  It canonicalizes complete labels such as “Yes”, “No”, and standard
+  nonresponse variants. Longer options retain their wording. When multiple
+  codes in one concept and cycle would share a label, the script keeps each
+  code visible and reports the concept, cycle, source variable, and codes
+  on stderr. Review those findings against the source before publishing.
 
 None of these generated files contain respondent records, frequencies, or
 weights - only variable-level metadata. Before relying on them, or

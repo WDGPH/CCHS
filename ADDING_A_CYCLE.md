@@ -123,11 +123,22 @@ Expected output:
 harmonization/crosswalk.json
 ```
 
-Review the output. The current crosswalk builder uses fuzzy description matching, so manual cleanup is usually required for edge cases.
+Review the candidate and conflict reports on stderr. Record source-verified
+renames in `harmonization/crosswalk_overrides.json` so they carry forward when
+the crosswalk is rebuilt. Automatic mappings require the same variable code
+and a unique matching description. When the reference cycle
+changes, review the override keys against the new reference cycle and update
+them where variable names or concepts changed. See
+[Crosswalk corrections](CONTRIBUTING.md#crosswalk-corrections).
 
 ### 6. Update harmonized categories if needed
 
-If the new cycle introduces new coded values or label changes, update `harmonization/categories.json`.
+Regenerate `harmonization/categories.json` from the corrected crosswalk and
+review the resulting mappings for coded values and label changes:
+
+```bash
+uv run python scripts/harmonize_categories.py
+```
 
 The app can run with incomplete category harmonization because column renaming is the primary requirement, but multi-cycle interpretation is better if category mappings are reviewed and kept aligned across years.
 

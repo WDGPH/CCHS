@@ -1,54 +1,75 @@
+"""Build a shareable category lookup from local cycle dictionaries."""
+
 import json
-import os
 import sys
+from collections import defaultdict
 from pathlib import Path
 
-# Add project root to path so `src` is importable when run as a script
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.data.codebook_extractor import response_label_key, type_codebook_metadata
 from src.data.harmonizer import auto_harmonize
-from src.data.codebook_extractor import type_codebook_metadata
 
-cycles = ["2021", "2022", "2023", "2024"]
-harmonization_dir = "./harmonization"
 
-# Load crosswalk
-with open(os.path.join(harmonization_dir, "crosswalk.json"), encoding="utf-8") as f:
-    crosswalk = json.load(f)
+def build_category_lookup(crosswalk, cycle_variables, *, diagnostics):
+    harmonized = {}
+    for concept, cycle_mapping in crosswalk.items():
+        mappings = {}
+        missing_codes = {}
+        for cycle, variables in cycle_variables.items():
+            source = cycle_mapping.get(cycle)
+            info = type_codebook_metadata(variables.get(source, {}))
+            categories = info["categories"]
+            missing = info.get("missing_codes", {})
+            labels = {code: auto_harmonize(label) for code, label in {**categories, **missing}.items()}
+            by_label = defaultdict(list)
+            for code, label in labels.items():
+                by_label[response_label_key(label)].append(code)
+            occupied = set(by_label)
+            for codes in by_label.values():
+                if len(codes) < 2:
+                    continue
+                diagnostics.append({
+                    "concept": concept, "cycle": cycle, "source_variable": source,
+                    "label": labels[codes[0]], "codes": codes,
+                })
+                for code in codes:
+                    candidate = f"{labels[code]} [code {code}]"
+                    while response_label_key(candidate) in occupied:
+                        candidate += f" [code {code}]"
+                    labels[code] = candidate
+                    occupied.add(response_label_key(candidate))
+            mappings[cycle] = {code: labels[code] for code in categories}
+            if missing:
+                missing_codes[cycle] = {code: labels[code] for code in missing}
 
-# Load variable/category metadata for each cycle
-cycle_vars = {}
-for cycle in cycles:
-    with open(os.path.join(harmonization_dir, f"CCHS_{cycle}.json"), encoding="utf-8") as f:
-        cycle_vars[cycle] = json.load(f)
+        entry = {
+            "harmonized_categories": sorted({label for mapping in mappings.values() for label in mapping.values()}),
+            "mappings": mappings,
+        }
+        if missing_codes:
+            entry["missing_codes"] = missing_codes
+        harmonized[concept] = entry
+    return harmonized
 
-# Harmonize common categories for all cycles
-harmonized = {}
-for concept_var, mapping in crosswalk.items():
-    harmonized[concept_var] = {
-        "harmonized_categories": [],
-        "mappings": {},
-        "missing_codes": {}
+
+def main():
+    directory = Path("harmonization")
+    crosswalk = json.loads((directory / "crosswalk.json").read_text(encoding="utf-8"))
+    cycle_variables = {
+        cycle: json.loads((directory / f"CCHS_{cycle}.json").read_text(encoding="utf-8"))
+        for cycle in ("2021", "2022", "2023", "2024")
     }
-    all_hcats = set()
-    for cycle in cycles:
-        var = mapping.get(cycle)
-        info = type_codebook_metadata(cycle_vars[cycle].get(var, {})) if var else {}
-        cats = info.get("categories", {})
-        missing = info.get("missing_codes", {})
-        if missing:
-            harmonized[concept_var]["missing_codes"][cycle] = missing
-        cat_map = {}
-        for code, label in cats.items():
-            hcat = auto_harmonize(label)
-            cat_map[code] = hcat
-            all_hcats.add(hcat)
-        harmonized[concept_var]["mappings"][cycle] = cat_map
-    harmonized[concept_var]["harmonized_categories"] = sorted(list(all_hcats))
-    if not harmonized[concept_var]["missing_codes"]:
-        del harmonized[concept_var]["missing_codes"]
+    diagnostics = []
+    harmonized = build_category_lookup(crosswalk, cycle_variables, diagnostics=diagnostics)
+    for finding in diagnostics:
+        print(json.dumps(finding, ensure_ascii=False), file=sys.stderr)
+    if diagnostics:
+        print(f"Disambiguated {len(diagnostics)} shared response labels. Review the findings above.", file=sys.stderr)
+    with (directory / "categories.json").open("w", encoding="utf-8") as file:
+        json.dump(harmonized, file, indent=2, ensure_ascii=False)
+    print("Category harmonization saved to categories.json")
 
-with open(os.path.join(harmonization_dir, "categories.json"), "w", encoding="utf-8") as f:
-    json.dump(harmonized, f, indent=2, ensure_ascii=False)
 
-print("Category harmonization saved to categories.json")
+if __name__ == "__main__":
+    main()

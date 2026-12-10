@@ -20,8 +20,21 @@ for cycle, path in cycle_files.items():
         data = json.load(f)
         descriptions[cycle] = {var: v["description"] for var, v in data.items()}
 
-# Use the most recent cycle (last in the list) as reference
-crosswalk = build_crosswalk(cycles, descriptions)
+override_path = Path(data_dir) / "crosswalk_overrides.json"
+overrides = {}
+if override_path.exists():
+    with override_path.open(encoding="utf-8") as f:
+        overrides = json.load(f)
+    if not isinstance(overrides, dict):
+        raise ValueError("Crosswalk overrides must be a JSON object.")
+
+# Use the most recent cycle (last in the list) as reference.
+diagnostics = []
+crosswalk = build_crosswalk(cycles, descriptions, overrides=overrides, diagnostics=diagnostics)
+for finding in diagnostics:
+    print(json.dumps(finding, ensure_ascii=False), file=sys.stderr)
+if diagnostics:
+    print(f"Review {len(diagnostics)} suggested or ambiguous crosswalk matches above.", file=sys.stderr)
 
 # Save crosswalk
 with open(os.path.join(data_dir, "crosswalk.json"), "w", encoding="utf-8") as f:
