@@ -3,6 +3,8 @@
 import pandas as pd
 import numpy as np
 from typing import Optional
+from src.analysis.comparability import STATUS
+from src.analysis.trend_categories import CATEGORY_ID, comparable_trend_rows
 
 
 def compare_cycles(results_df: pd.DataFrame) -> pd.DataFrame:
@@ -18,7 +20,7 @@ def compare_cycles(results_df: pd.DataFrame) -> pd.DataFrame:
     if 'CYCLE' not in results_df.columns:
         return results_df
     
-    pivot_df = results_df.pivot_table(
+    pivot_df = comparable_trend_rows(results_df).pivot_table(
         index=['Variable', 'Value'],
         columns='CYCLE',
         values='Prevalence',
@@ -167,6 +169,8 @@ def create_comparison_summary(results_df: pd.DataFrame) -> pd.DataFrame:
     if 'CYCLE' not in results_df.columns:
         return pd.DataFrame()
     
+    has_category_identity = CATEGORY_ID in results_df
+    results_df = comparable_trend_rows(results_df)
     summary_data = []
     
     for (variable, value), group in results_df.groupby(['Variable', 'Value']):
@@ -188,9 +192,20 @@ def create_comparison_summary(results_df: pd.DataFrame) -> pd.DataFrame:
         trend_df = calculate_trend(group)
         trend = trend_df['Trend'].iloc[0] if 'Trend' in trend_df.columns else None
         
+        scope = {}
+        if STATUS in sorted_group:
+            first_row = sorted_group.iloc[0]
+            for field in (
+                "Indicator concept ID", STATUS, "Comparison population",
+                "Comparison geography", "Comparability lookup version",
+            ):
+                scope[field] = first_row[field]
+
         summary_data.append({
+            **scope,
             'Variable': variable,
-            'Value': value,
+            **({CATEGORY_ID: value, 'Category': sorted_group['Label'].iloc[0]}
+               if has_category_identity else {'Value': value}),
             'First Cycle': first_cycle,
             'Last Cycle': last_cycle,
             'First Prevalence': first_prev,
