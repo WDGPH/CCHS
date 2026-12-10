@@ -25,6 +25,31 @@ def _category_key(value):
     return key
 
 
+def resolve_response_code(value, labels, *, preserve_padding=False):
+    """Resolve exact string codes first, then unambiguous numeric aliases."""
+    if pd.isna(value):
+        return None
+    text = str(value)
+    if (preserve_padding or isinstance(value, str)) and text in labels:
+        return text
+    if preserve_padding:
+        return None
+    def numeric_code(raw):
+        try:
+            number = Decimal(str(raw))
+        except InvalidOperation:
+            return None
+        return number if number.is_finite() else None
+
+    key = numeric_code(value)
+    if key is None:
+        return text if text in labels else None
+    candidates = [code for code in labels if numeric_code(code) == key]
+    if len(candidates) == 1:
+        return candidates[0]
+    return None
+
+
 def _normalize_category_mapping(mapping, variable, cycle):
     normalized = {}
     for code, label in mapping.items():

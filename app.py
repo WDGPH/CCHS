@@ -31,6 +31,8 @@ from src.analysis.bootstrap import (
     run_cycle_pooled_analysis,
 )
 from src.analysis.domains import recalculate_response_domain
+from src.analysis.trend_categories import annotate_trend_categories
+from src.analysis.comparability import annotate_indicator_review
 from src.ui.components import (
     display_data_metrics, create_content_card, create_workflow_stepper,
     get_quality_badge, display_quality_legend
@@ -418,6 +420,12 @@ def main():
             # Store in session state
             set_session_state('filtered_data', filtered_data)
             set_session_state('merged_data', merged_data)
+            if analysis_mode == "Multi-Cycle Trends":
+                set_session_state("trend_geography_filtered", any(geographic_filters.values()))
+                set_session_state("trend_source_mappings", {
+                    year: loaded["metadata"].get("harmonization_mapping", {})
+                    for year, loaded in cycle_data_dict.items()
+                })
         
         st.success(f"✅ Filters applied and data prepared! Dataset now contains {len(filtered_data):,} records, ready for analysis.")        # Display filtered data metrics
         st.markdown(create_content_card(
@@ -711,6 +719,15 @@ def main():
                 # Store combined results
                 if combined_results:
                     combined_df = pd.concat(combined_results, ignore_index=True)
+                    if analysis_mode == "Multi-Cycle Trends":
+                        combined_df = annotate_trend_categories(
+                            combined_df, selected_cycles, crosswalk, cycle_var_info_dict,
+                        )
+                        combined_df = annotate_indicator_review(
+                            combined_df, selected_cycles, crosswalk,
+                            get_session_state("trend_source_mappings") or {}, merged_data,
+                            get_session_state("trend_geography_filtered"),
+                        )
                     set_session_state('combined_results', combined_df)
                     
                     st.success(f"✅ Analysis complete for {len(selected_variables)} variables!")
@@ -825,6 +842,15 @@ def main():
                 
                 if combined_results:
                     combined_df = pd.concat(combined_results, ignore_index=True)
+                    if analysis_mode == "Multi-Cycle Trends":
+                        combined_df = annotate_trend_categories(
+                            combined_df, selected_cycles, crosswalk, cycle_var_info_dict,
+                        )
+                        combined_df = annotate_indicator_review(
+                            combined_df, selected_cycles, crosswalk,
+                            get_session_state("trend_source_mappings") or {}, merged_data,
+                            get_session_state("trend_geography_filtered"),
+                        )
                     set_session_state('combined_results', combined_df)
                     
                     st.success(f"Batch analysis complete! Processed {len(combined_results)} variables.")
