@@ -45,6 +45,7 @@ from src.ui.sidebar import (
 )
 from src.ui.results import display_results, display_crosstab_report, display_multi_cycle_results, is_multi_cycle
 from src.ui.pooling_guidance import display_pooling_guidance
+from src.ui.discovery import display_cycle_discovery
 from src.utils.session import (
     initialize_session_state, get_session_state, set_session_state,
     synchronize_analysis_cycles,
@@ -879,6 +880,9 @@ def main():
         ])
         
         with tab1:
+            if analysis_mode == "Multi-Cycle Trends":
+                display_cycle_discovery(combined_results, crosswalk, cycle_var_info_dict)
+
             # Show visualizations and detailed results
             if analysis_mode == "Multi-Cycle Trends" and get_session_state('selected_variables'):
                 # Multi-cycle: show cycle comparison visualizations

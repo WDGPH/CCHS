@@ -11,7 +11,8 @@ import pandas as pd
 POOLED_VALUE_COLUMN = "__POOLED_HARMONIZED_VALUE__"
 
 
-def _category_key(value):
+def normalize_response_code(value):
+    """Normalize survey codes stored with zero padding or as integer-valued floats."""
     if pd.isna(value):
         return None
     key = str(value).strip()
@@ -25,7 +26,7 @@ def _category_key(value):
 def _normalize_category_mapping(mapping, variable, cycle):
     normalized = {}
     for code, label in mapping.items():
-        key = _category_key(code)
+        key = normalize_response_code(code)
         if key is None:
             raise ValueError(f"Category mapping for {variable} in cycle {cycle} has a missing code.")
         if key in normalized and normalized[key] != label:
@@ -148,6 +149,39 @@ def filter_poolable_variables(
     return poolable, issues
 
 
+def get_comparable_response_codes(variable, cycles, crosswalk, cycle_variable_info):
+    """Return code tuples for matching codebook categories in cycle order."""
+    def comparison_text(value):
+        text = unicodedata.normalize("NFKC", str(value or ""))
+        return " ".join(text.casefold().split())
+
+    entries = []
+    for cycle in cycles:
+        source_variable = crosswalk.get(variable, {}).get(cycle)
+        info = cycle_variable_info.get(cycle, {}).get(source_variable) or {}
+        categories = info.get("categories")
+        description = comparison_text(info.get("description"))
+        if not description or not isinstance(categories, dict) or not categories:
+            return {}
+        try:
+            mapping = _validated_category_mapping(categories, variable, cycle)
+        except ValueError:
+            return {}
+        codes = {comparison_text(label): code for code, label in mapping.items()}
+        entries.append((description, mapping, codes))
+
+    if not entries:
+        return {}
+    description, first_mapping, first_codes = entries[0]
+    if any(text != description or codes.keys() != first_codes.keys()
+           for text, _, codes in entries[1:]):
+        return {}
+    return {
+        label: tuple(codes[comparison_text(label)] for _, _, codes in entries)
+        for label in first_mapping.values()
+    }
+
+
 def prepare_pooled_variable(
     data: pd.DataFrame,
     variable: str,
@@ -218,7 +252,7 @@ def prepare_pooled_variable(
     for cycle, mapping in cycle_mappings.items():
         mask = result[cycle_col].astype(str).str.strip().eq(cycle)
         values = result.loc[mask, variable]
-        keys = values.map(_category_key)
+        keys = values.map(normalize_response_code)
         unmapped = sorted(set(keys.dropna()) - set(mapping))
         if unmapped:
             preview = ", ".join(unmapped[:5])
