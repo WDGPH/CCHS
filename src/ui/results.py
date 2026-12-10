@@ -10,6 +10,8 @@ from src.ui.components import (
 )
 from src.analysis.quality import QUALITY_FLAG_CYCLES
 from src.analysis.domains import is_nonresponse_label
+from src.analysis.comparability import PERMITTED, REASON, STATUS
+from src.analysis.trend_categories import CATEGORY_ID, comparable_trend_rows
 
 
 def is_multi_cycle(results_df: pd.DataFrame) -> bool:
@@ -378,40 +380,56 @@ def display_multi_cycle_results(results_df: pd.DataFrame, variable: str, variabl
     cycles = sorted(var_results['CYCLE'].unique())
     st.info(f"📊 Comparing {len(cycles)} cycle(s): {', '.join(cycles)}")
     
-    tab1, tab2, tab3, tab4 = st.tabs(["📊 Comparison Table", "📈 Trends", "📊 Bar Chart", "📉 Summary"])
-    
-    with tab1:
-        st.subheader("Cycle Comparison Table")
-        comparison_table = display_cycle_table(var_results, variable)
-    
-    with tab2:
-        st.subheader("Prevalence Trends Over Cycles")
-        fig_trends = plot_cycle_trends(var_results, variable, variable_description)
-        if fig_trends:
-            st.pyplot(fig_trends)
-    
-    with tab3:
-        st.subheader("Cycle Comparison Bar Chart")
-        fig_bars = plot_cycle_comparison(var_results, variable, variable_description)
-        if fig_bars:
-            st.pyplot(fig_bars)
-    
-    with tab4:
-        st.subheader("Comparison Summary")
-        summary_df = create_comparison_summary(var_results)
-        if not summary_df.empty:
-            st.dataframe(summary_df.style.background_gradient(
-                subset=['Change (pp)', 'Change (%)'],
-                cmap='RdYlGn'
-            ).format({
-                'First Prevalence': '{:.2f}%',
-                'Last Prevalence': '{:.2f}%',
-                'Change (pp)': '{:.2f}',
-                'Change (%)': '{:.1f}%'
-            }), use_container_width=True)
+    if STATUS in var_results:
+        review = var_results.iloc[0]
+        st.caption(
+            f"{review[STATUS]}. {review[REASON]} "
+            f"{review['Comparison population']}. {review['Comparison geography']}. "
+            f"Lookup version {review['Comparability lookup version']}."
+        )
+    comparable = comparable_trend_rows(var_results)
+    if comparable.empty:
+        if PERMITTED in var_results and not var_results[PERMITTED].any():
+            st.info("The current indicator review withholds cross-cycle comparisons.")
         else:
-            st.info("Summary data not available")
-    
+            st.info("Cycle comparison is unavailable because no response categories were matched across cycles.")
+    else:
+        if len(comparable) < len(var_results):
+            st.caption("Unresolved and nonresponse codes are listed in the per-cycle detail and export.")
+        tab1, tab2, tab3, tab4 = st.tabs(["📊 Comparison Table", "📈 Trends", "📊 Bar Chart", "📉 Summary"])
+
+        with tab1:
+            st.subheader("Cycle Comparison Table")
+            comparison_table = display_cycle_table(comparable, variable)
+
+        with tab2:
+            st.subheader("Prevalence Trends Over Cycles")
+            fig_trends = plot_cycle_trends(comparable, variable, variable_description)
+            if fig_trends:
+                st.pyplot(fig_trends)
+
+        with tab3:
+            st.subheader("Cycle Comparison Bar Chart")
+            fig_bars = plot_cycle_comparison(comparable, variable, variable_description)
+            if fig_bars:
+                st.pyplot(fig_bars)
+
+        with tab4:
+            st.subheader("Comparison Summary")
+            summary_df = create_comparison_summary(var_results)
+            if not summary_df.empty:
+                st.dataframe(summary_df.style.background_gradient(
+                    subset=['Change (pp)', 'Change (%)'],
+                    cmap='RdYlGn'
+                ).format({
+                    'First Prevalence': '{:.2f}%',
+                    'Last Prevalence': '{:.2f}%',
+                    'Change (pp)': '{:.2f}',
+                    'Change (%)': '{:.1f}%'
+                }), use_container_width=True)
+            else:
+                st.info("Summary data not available")
+
     st.subheader("Detailed Results by Cycle")
     for cycle in cycles:
         with st.expander(f"Cycle {cycle} Results", expanded=False):
@@ -435,6 +453,11 @@ def display_crosstab_report(combined_df):
     is_multi = is_multi_cycle(combined_df)
     
     report_id = str(uuid.uuid4())[:8]
+    if is_multi and CATEGORY_ID in combined_df:
+        combined_df = comparable_trend_rows(combined_df)
+        if combined_df.empty:
+            st.info("No matched response categories are available for the cross-cycle crosstab.")
+            return
     
     if is_multi:
         st.write("### Multi-Cycle Trends Crosstab Report (Prevalence)")

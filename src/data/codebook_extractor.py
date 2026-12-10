@@ -5,7 +5,41 @@ import unicodedata
 from typing import Iterable
 
 
-CATEGORY_ROW = re.compile(r"^(.+?)\s+(\d{1,3})\s+\d[\d,]*\s+\d[\d,]*\s+[\d.]+")
+NUMBER = r"[+-]?\d+(?:\.\d+)?"
+TABLE_TOTALS = r"\s+\d[\d,]*\s+\d[\d,]*\s+[\d.]+(?:\s|$)"
+RANGE_ROW = re.compile(rf"^(.+?)\s+({NUMBER})\s*[-–—]\s*({NUMBER}){TABLE_TOTALS}")
+CATEGORY_ROW = re.compile(rf"^(.+?)\s+({NUMBER}){TABLE_TOTALS}")
+TRUNCATED_RANGE = re.compile(rf"^(.+?)\s+({NUMBER})\s*[-–—]$")
+MISSING_LABELS = {
+    "valid skip", "skip", "not stated", "not applicable", "don't know",
+    "do not know", "refusal", "refused", "dk", "rf", "ns", "n/a",
+}
+
+
+def type_codebook_metadata(info):
+    """Separate response options, measured domains, and nonresponse codes."""
+    info = dict(info)
+    categories = {}
+    missing = dict(info.get("missing_codes", {}))
+    ranges = list(info.get("numeric_ranges", []))
+    for code, label in info.get("categories", {}).items():
+        truncated = TRUNCATED_RANGE.fullmatch(label)
+        if truncated:
+            units, lower = truncated.groups()
+            # A legacy extract retained only the parsed endpoint. Require
+            # a fresh extraction or a source-verified range for comparison.
+            ranges.append({"lower": lower, "upper": None, "units": units})
+        elif label.casefold().replace("’", "'").strip(" .") in MISSING_LABELS:
+            missing[code] = label
+        else:
+            categories[code] = label
+    info["categories"] = categories
+    if missing:
+        info["missing_codes"] = missing
+    if ranges:
+        info["numeric_ranges"] = ranges
+    return info
+
 SECTION_END = re.compile(r"^(Note:|Source:|Universe:|Total)")
 
 
@@ -54,7 +88,7 @@ def validate_codebook_metadata(variables, *, cycle=None, known_variables=(), dia
                     continue
                 label = resolution
             options[code] = label
-        cleaned[name] = {**info, "categories": options}
+        cleaned[name] = type_codebook_metadata({**info, "categories": options})
     return cleaned
 
 
@@ -96,44 +130,41 @@ def parse_codebook_lines(lines: Iterable[str], *, cycle=None, known_variables=()
     current_description = None
     codes = {}
     withheld_codes = set()
+    ranges = []
     in_answer_categories = False
+
+    def finish_variable():
+        if current_variable:
+            variables[current_variable] = {"description": current_description, "categories": codes}
+            if ranges:
+                variables[current_variable]["numeric_ranges"] = ranges
 
     for line in lines:
         if "Variable Name:" in line:
-            if current_variable:
-                variables[current_variable] = {
-                    "description": current_description,
-                    "categories": codes.copy() if codes else {}
-                }
+            finish_variable()
             field = line.split("Variable Name:", 1)[1].strip()
             current_variable = VARIABLE_DETAILS.split(field, maxsplit=1)[0].strip()
             current_description = None
             codes = {}
             withheld_codes = set()
+            ranges = []
             in_answer_categories = False
         elif "Concept:" in line:
             current_description = line.split("Concept:", 1)[1].strip()
         elif "Answer Categories" in line:
             in_answer_categories = True
-            continue
         elif in_answer_categories:
-            match = CATEGORY_ROW.match(line)
-            if match:
-                meaning = match.group(1).strip()
-                code = match.group(2).strip()
-                _add_response_code(codes, withheld_codes, code, meaning, diagnostics, cycle, current_variable)
-            elif line.strip() == "" or SECTION_END.match(line):
+            numeric = RANGE_ROW.match(line.strip())
+            match = CATEGORY_ROW.match(line.strip()) if not numeric else None
+            if numeric:
+                units, lower, upper = numeric.groups()
+                ranges.append({"lower": lower, "upper": upper, "units": units})
+            elif match:
+                label, code = match.groups()
+                _add_response_code(codes, withheld_codes, code, label, diagnostics, cycle, current_variable)
+            elif not line.strip() or SECTION_END.match(line):
                 in_answer_categories = False
-                continue
-        elif "Note:" in line or "Source:" in line or "Universe:" in line:
-            in_answer_categories = False
-            continue
-
-    if current_variable:
-        variables[current_variable] = {
-            "description": current_description,
-            "categories": codes.copy() if codes else {}
-        }
+    finish_variable()
 
     return validate_codebook_metadata(
         variables, cycle=cycle, known_variables=known_variables, diagnostics=diagnostics,

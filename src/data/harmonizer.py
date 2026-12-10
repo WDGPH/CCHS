@@ -1,6 +1,7 @@
 """Data harmonization functions for multi-cycle CCHS analysis."""
 
 import difflib
+from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
 from typing import Optional
@@ -20,6 +21,31 @@ def _category_key(value):
     if re.fullmatch(r"[+-]?\d+(?:\.0+)?", key):
         return str(int(key.partition(".")[0]))
     return key
+
+
+def resolve_response_code(value, labels, *, preserve_padding=False):
+    """Resolve exact string codes first, then unambiguous numeric aliases."""
+    if pd.isna(value):
+        return None
+    text = str(value)
+    if (preserve_padding or isinstance(value, str)) and text in labels:
+        return text
+    if preserve_padding:
+        return None
+    def numeric_code(raw):
+        try:
+            number = Decimal(str(raw))
+        except InvalidOperation:
+            return None
+        return number if number.is_finite() else None
+
+    key = numeric_code(value)
+    if key is None:
+        return text if text in labels else None
+    candidates = [code for code in labels if numeric_code(code) == key]
+    if len(candidates) == 1:
+        return candidates[0]
+    return None
 
 
 def _normalize_category_mapping(mapping, variable, cycle):
@@ -62,6 +88,38 @@ def _validated_category_mapping(mapping, variable, cycle):
     return normalized
 
 
+def numeric_ranges_compatible(infos):
+    """Require confirmed bounds and equivalent units for a numeric comparison."""
+    definitions = []
+    for info in infos:
+        ranges = info.get("numeric_ranges", [])
+        if not ranges:
+            return False
+        definition = set()
+        for row in ranges:
+            # Unit punctuation carries meaning (e.g. m/s and m s).
+            units = " ".join(unicodedata.normalize("NFKC", row.get("units") or "").casefold().split())
+            try:
+                lower = Decimal(str(row.get("lower")))
+                upper = Decimal(str(row.get("upper")))
+            except InvalidOperation:
+                return False
+            if not units or not lower.is_finite() or not upper.is_finite() or lower > upper:
+                return False
+            definition.add((lower, upper, units))
+        definitions.append(definition)
+    return bool(definitions) and all(definition == definitions[0] for definition in definitions[1:])
+
+
+def has_numeric_range(variable, cycles, crosswalk, cycle_variable_info):
+    return any(
+        cycle_variable_info.get(cycle, {}).get(
+            crosswalk.get(variable, {}).get(cycle) or variable, {}
+        ).get("numeric_ranges")
+        for cycle in cycles
+    )
+
+
 def assess_harmonized_compatibility(
     variable: str,
     cycles: list,
@@ -77,6 +135,7 @@ def assess_harmonized_compatibility(
     """
     variable_crosswalk = crosswalk.get(variable, {})
     metadata = []
+    cycle_infos = []
     for cycle_value in cycles:
         cycle = str(cycle_value)
         cycle_variable = variable_crosswalk.get(cycle)
@@ -85,6 +144,7 @@ def assess_harmonized_compatibility(
         variable_info = cycle_variable_info.get(cycle, {}).get(cycle_variable)
         if not variable_info:
             return False, f"No data-dictionary metadata for {cycle_variable} in {cycle}."
+        cycle_infos.append(variable_info)
         description = _normalize_metadata_text(variable_info.get("description"))
         if not description:
             return False, f"No description for {cycle_variable} in cycle {cycle}."
@@ -96,6 +156,11 @@ def assess_harmonized_compatibility(
             return False, str(error)
         category_labels = {_normalize_metadata_text(label) for label in mapping.values()}
         metadata.append((cycle, cycle_variable, description, category_labels))
+
+    if any(info.get("numeric_ranges") for info in cycle_infos):
+        if not numeric_ranges_compatible(cycle_infos):
+            return False, "Numeric units or range definitions differ or are unverified."
+        return False, "Numeric measures require a numeric estimator."
 
     descriptions = {item[2] for item in metadata}
     if len(descriptions) != 1:
@@ -181,7 +246,9 @@ def prepare_pooled_variable(
             variable_info = cycle_variable_info.get(cycle, {}).get(
                 cycle_variable, {}
             )
-            mappings[cycle] = variable_info.get("categories", {})
+            if variable_info.get("numeric_ranges"):
+                raise ValueError(f"{variable} in {cycle} is a numeric measure and requires a numeric estimator.")
+            mappings[cycle] = {**variable_info.get("categories", {}), **variable_info.get("missing_codes", {})}
     else:
         mappings = (
             categories.get(variable, {}).get("mappings", {})
